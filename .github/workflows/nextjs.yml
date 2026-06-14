@@ -3,6 +3,10 @@ name: Deploy Next.js site to Pages
 on:
   push:
     branches: ["main"]
+  # Napi újra-build, hogy az időzített (jövőbeli dátumú) blogposztok
+  # automatikusan megjelenjenek a publikálási napjukon.
+  schedule:
+    - cron: "10 4 * * *"
   workflow_dispatch:
 
 permissions:

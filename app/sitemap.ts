@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { SITE, NAV, SERVICES } from "@/lib/utils";
+import { getAllPosts } from "@/lib/blog";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
@@ -16,5 +17,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     changeFrequency: "monthly" as const,
     priority: 0.7,
   }));
-  return [...main, ...services];
+  const posts = getAllPosts().map((p) => ({
+    url: `${base}/blog/${p.slug}`,
+    lastModified: p.date ? new Date(p.date) : now,
+    changeFrequency: "monthly" as const,
+    priority: 0.6,
+  }));
+  return [...main, ...services, ...posts];
 }

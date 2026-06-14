@@ -58,6 +58,7 @@ export const NAV = [
   { href: "/szolgaltatasok", label: "Szolgáltatások" },
   { href: "/arkalkulator", label: "Árkalkulátor" },
   { href: "/munkaim", label: "Munkáim" },
+  { href: "/blog", label: "Blog" },
   { href: "/folyamat", label: "Folyamat" },
   { href: "/gyik", label: "GYIK" },
   { href: "/kapcsolat", label: "Kapcsolat" },
