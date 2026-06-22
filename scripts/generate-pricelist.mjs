@@ -54,16 +54,23 @@ function header() {
   doc.font("reg").fontSize(8).fillColor(MUTED).text(new Date().toLocaleDateString("hu-HU"), RIGHT - 120, y + 4, { width: 120, align: "right" });
   y += 52;
 
-  // Akció + ÁFA sáv
-  doc.roundedRect(M, y, RIGHT - M, 40, 6).fill("#ecfdf5");
-  doc.font("bold").fontSize(10).fillColor(EMER).text("MOST AKCIÓ — egyszeri díjak −20%, havidíjak −10%", M + 12, y + 7);
+  // Konstrukció + akció + ÁFA sáv
+  doc.roundedRect(M, y, RIGHT - M, 70, 6).fill("#ecfdf5");
+  doc.font("bold").fontSize(10).fillColor(EMER).text("KONSTRUKCIÓ — akár INGYENES weboldal", M + 12, y + 7);
   doc.font("reg").fontSize(8).fillColor(SLATE).text(
-    "Az alábbi árak a lista-/alapárak. Az akciós (kedvezményes) árakat a maczkoweb.hu árkalkulátora mutatja. Alanyi adómentes — az árak ÁFA-t nem tartalmaznak.",
+    "Bérlés (nálunk hostolod): a weboldal egyszeri díja INGYENES — csak a havidíjat fizeted, a fenntartást is mi végezzük.  •  Megvásárlás: az egyszeri díjat fizeted, és a weboldal a tiéd, nincs kötelező havidíj.",
     M + 12,
-    y + 22,
+    y + 21,
     { width: RIGHT - M - 24 }
   );
-  y += 52;
+  doc.font("bold").fontSize(8.5).fillColor(EMER).text("Most akció: egyszeri díjak −20%, havidíjak −10%.", M + 12, y + 44);
+  doc.font("reg").fontSize(7.5).fillColor(SLATE).text(
+    "Az alábbi árak a lista-/alapárak; az akciós árakat a maczkoweb.hu árkalkulátora mutatja. Alanyi adómentes — az árak ÁFA-t nem tartalmaznak.",
+    M + 12,
+    y + 55,
+    { width: RIGHT - M - 24 }
+  );
+  y += 82;
 }
 
 function sectionTitle(text, sub) {
@@ -129,7 +136,7 @@ function simpleTable(title, sub, rows, rightLabel) {
 // ---- TARTALOM ----
 header();
 
-table("Weboldal csomagok", "Minden csomag tartalmazza az alap SEO-t és a reszponzív, mobil-first kódolást.", [
+table("Weboldal csomagok", "Bérlésnél az „Egyszeri” díj INGYENES (csak a „Bérlés / hó” fizetendő). Megvásárlásnál az „Egyszeri” díjat fizeted, havidíj nélkül.", [
   { name: "Landing oldal — 1 oldalas céloldal, kapcsolat űrlap", once: 60000, monthly: 6000 },
   { name: "Alap bemutatkozó — bemutatkozás, szolgáltatások (max 5 oldal)", once: 110000, monthly: 9000 },
   { name: "Standard céges — több aloldal, blog, galéria, részletes SEO (max 10)", once: 190000, monthly: 12000 },

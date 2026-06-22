@@ -76,7 +76,7 @@ export function Hero() {
             className="group inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-cyan-500 to-emerald-500 px-4 py-1.5 text-sm font-semibold text-black shadow-lg shadow-emerald-500/20 hover:shadow-emerald-500/40 transition-shadow"
           >
             <BadgePercent className="size-4" />
-            Akció: egyszeri díjakra −20%, havidíjakra −10%
+            Akár ingyenes weboldalak — ha nálunk hostolod
             <ArrowRight className="size-3.5 transition group-hover:translate-x-0.5" />
           </Link>
         </motion.div>

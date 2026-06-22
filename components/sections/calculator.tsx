@@ -56,6 +56,7 @@ function priceLabel(it: PriceItem) {
 
 export function Calculator() {
   const [packageId, setPackageId] = useState<string | null>(null);
+  const [pkgMode, setPkgMode] = useState<"berles" | "vasarlas">("berles");
   const [extraPages, setExtraPages] = useState(0);
   const [selected, setSelected] = useState<Set<string>>(new Set());
   const [qty, setQty] = useState<Record<string, number>>({});
@@ -79,6 +80,7 @@ export function Calculator() {
   const industry = INDUSTRIES.find((i) => i.id === industryId)!;
   const cycle = CYCLES.find((c) => c.id === cycleId)!;
   const group = (id: string) => GROUPS.find((g) => g.id === id)!;
+  const berles = pkgMode === "berles";
 
   function toggle(id: string) {
     setSelected((prev) => {
@@ -98,14 +100,23 @@ export function Calculator() {
     let hasCustom = false;
     const lines: { name: string; price: string }[] = [];
 
+    // Konstrukció: BÉRLÉS (nálunk hostolsz) → a weboldal ingyenes, csak havidíj.
+    // MEGVÁSÁRLÁS (sajátod) → egyszeri díj, nincs kötelező havidíj a csomagra.
     if (pkg) {
-      onceSum += pkg.once || 0;
-      monthlySum += pkg.monthly || 0;
-      lines.push({ name: `Csomag: ${pkg.name}`, price: priceLabel(pkg) });
+      if (berles) {
+        monthlySum += pkg.monthly || 0;
+        lines.push({ name: `Csomag: ${pkg.name} (bérlés)`, price: `Ingyenes weboldal + ${monthlyFt(pkg.monthly || 0)} / hó` });
+      } else {
+        onceSum += pkg.once || 0;
+        lines.push({ name: `Csomag: ${pkg.name} (megvásárlás)`, price: discFt(pkg.once || 0) });
+      }
     }
     if (extraPages > 0) {
-      onceSum += extraPages * EXTRA_PAGE_PRICE;
-      lines.push({ name: `Extra aloldal × ${extraPages}`, price: formatFt(extraPages * EXTRA_PAGE_PRICE) });
+      if (!berles) onceSum += extraPages * EXTRA_PAGE_PRICE;
+      lines.push({
+        name: `Extra aloldal × ${extraPages}`,
+        price: berles ? "Ingyenes (bérlésben)" : formatFt(extraPages * EXTRA_PAGE_PRICE),
+      });
     }
     chosen.forEach((i) => {
       if (i.custom) {
@@ -165,7 +176,7 @@ export function Calculator() {
     const needsTalk = hasCustom || requestCustom;
 
     return { onceTotal, monthlyTotal, onceList, monthlyList, adFee, adBudget, mult, hasCustom, needsTalk, lines };
-  }, [packageId, extraPages, selected, qty, socialBase, socialQty, adBudget, clientType, industry, cycle, requestCustom]);
+  }, [packageId, pkgMode, extraPages, selected, qty, socialBase, socialQty, adBudget, clientType, industry, cycle, requestCustom]);
 
   function buildSummary() {
     const rows = calc.lines.map((l) => `• ${l.name} — ${l.price}`).join("\n");
@@ -237,11 +248,11 @@ export function Calculator() {
             <Info className="size-5 text-emerald-400 flex-shrink-0 mt-0.5" />
             <p className="text-sm text-neutral-300">
               <span className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-cyan-500 to-emerald-500 px-2 py-0.5 text-[11px] font-bold text-black mr-1.5 align-middle">
-                AKCIÓ: −20% / −10%
+                AKÁR INGYENES WEBOLDAL
               </span>
               Állítsd össze, mire van szükséged — a kalkulátor egy <strong>tájékoztató árat</strong> mutat.
-              Most akció: az egyszeri díjakra −20%, a havidíjakra −10% kedvezmény. A végleges ajánlatot mindig
-              személyre szabva véglegesítjük. Az árak ÁFA-mentesek.
+              <strong className="text-emerald-400"> Bérlésben a weboldal ingyenes</strong> (csak havidíj, mi hostoljuk).
+              Az akció is él: egyszeri díjakra −20%, havidíjakra −10%. Az árak ÁFA-mentesek.
             </p>
           </div>
           <a
@@ -258,6 +269,36 @@ export function Calculator() {
           <div className="space-y-10">
             {/* 1. Alapcsomag */}
             <Block title="1. Alapcsomag" subtitle="Válaszd ki a weboldal alapját (vagy hagyd üresen, ha csak optimalizálás / hirdetés / AI kell).">
+              {/* Konstrukció-választó: bérlés (ingyenes weboldal) vagy megvásárlás */}
+              <div className="grid sm:grid-cols-2 gap-3 mb-4">
+                <button
+                  type="button"
+                  onClick={() => setPkgMode("berles")}
+                  className={`text-left rounded-xl border p-4 transition ${
+                    berles ? "border-emerald-500/50 bg-emerald-500/[0.08]" : "border-white/10 bg-neutral-900/40 hover:border-white/20"
+                  }`}
+                >
+                  <div className="flex items-center justify-between mb-1">
+                    <span className="text-sm font-semibold text-white">Bérlés — ingyenes weboldal</span>
+                    {berles && <Check className="size-4 text-emerald-400" />}
+                  </div>
+                  <p className="text-xs text-neutral-400">A weboldal <strong className="text-emerald-400">ingyenes</strong> — nálunk hostolod, mi tartjuk fenn. Csak a havidíjat fizeted.</p>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setPkgMode("vasarlas")}
+                  className={`text-left rounded-xl border p-4 transition ${
+                    !berles ? "border-blue-500/50 bg-blue-500/[0.08]" : "border-white/10 bg-neutral-900/40 hover:border-white/20"
+                  }`}
+                >
+                  <div className="flex items-center justify-between mb-1">
+                    <span className="text-sm font-semibold text-white">Megvásárlás — a tiéd</span>
+                    {!berles && <Check className="size-4 text-blue-400" />}
+                  </div>
+                  <p className="text-xs text-neutral-400">Egyszeri díjért megveszed, és <strong>te viszed tovább</strong>. Nincs kötelező havidíj.</p>
+                </button>
+              </div>
+
               <div className="grid sm:grid-cols-2 gap-3">
                 {PACKAGES.map((p) => {
                   const on = packageId === p.id;
@@ -276,7 +317,16 @@ export function Calculator() {
                       </div>
                       <p className="text-xs text-neutral-400 mb-2">{p.hint}</p>
                       <p className="text-sm text-neutral-200">
-                        {discFt(p.once!)} <span className="text-neutral-500">+ {monthlyFt(p.monthly!)}/hó · {p.pages} oldal</span>
+                        {berles ? (
+                          <>
+                            <span className="text-emerald-400 font-semibold">Ingyenes</span>{" "}
+                            <span className="text-neutral-500">+ {monthlyFt(p.monthly!)}/hó · {p.pages} oldal</span>
+                          </>
+                        ) : (
+                          <>
+                            {discFt(p.once!)} <span className="text-neutral-500">egyszeri · {p.pages} oldal</span>
+                          </>
+                        )}
                       </p>
                     </button>
                   );
@@ -286,7 +336,9 @@ export function Calculator() {
                 <div className="mt-3 flex items-center justify-between rounded-xl border border-white/10 bg-neutral-900/40 p-4">
                   <div>
                     <p className="text-sm text-white font-medium">Extra aloldal</p>
-                    <p className="text-xs text-neutral-400">{discFt(EXTRA_PAGE_PRICE)} / aloldal (a csomagon felül)</p>
+                    <p className="text-xs text-neutral-400">
+                      {berles ? "Ingyenes (bérlésben)" : `${discFt(EXTRA_PAGE_PRICE)} / aloldal`} (a csomagon felül)
+                    </p>
                   </div>
                   <Stepper value={extraPages} onChange={setExtraPages} />
                 </div>

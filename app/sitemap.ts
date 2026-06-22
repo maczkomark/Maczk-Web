@@ -23,5 +23,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     changeFrequency: "monthly" as const,
     priority: 0.6,
   }));
-  return [...main, ...services, ...posts];
+  // Egyéb publikus oldalak, amelyek nincsenek a fő menüben.
+  const extra = ["/adatvedelem"].map((href) => ({
+    url: `${base}${href}`,
+    lastModified: now,
+    changeFrequency: "yearly" as const,
+    priority: 0.3,
+  }));
+  return [...main, ...services, ...posts, ...extra];
 }
