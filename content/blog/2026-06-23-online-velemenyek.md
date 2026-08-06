@@ -2,7 +2,7 @@
 title: "Hogyan szerezz több (és jobb) online véleményt?"
 date: "2026-06-23"
 excerpt: "A vélemények sokszor többet érnek minden hirdetésnél. Megnézzük, hogyan kérd őket okosan, és mit kezdj a negatívval."
-author: "Maczkó Márk"
+author: "MM Digital"
 tags: ["vélemények", "helyi SEO", "bizalom"]
 cover: "/og.png"
 ---

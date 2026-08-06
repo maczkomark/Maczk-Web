@@ -2,7 +2,7 @@
 title: "Hogyan tanítsd meg a csapatod gyorsabban dolgozni AI-val?"
 date: "2026-07-04"
 excerpt: "Nem elég előfizetni egy AI-eszközre — ha senki nem tudja jól használni, kidobott pénz. Megnézzük, hogyan vezesd be tényleg hasznosan."
-author: "Maczkó Márk"
+author: "MM Digital"
 tags: ["AI", "betanítás", "produktivitás"]
 cover: "/og.png"
 ---

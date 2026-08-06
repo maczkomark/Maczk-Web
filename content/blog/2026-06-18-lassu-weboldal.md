@@ -2,7 +2,7 @@
 title: "Miért lassú a weboldalad, és miért számít ez a Google-nek?"
 date: "2026-06-18"
 excerpt: "Ha az oldalad lassan tölt, az ügyfelek elmennek, mielőtt látnák, mit kínálsz. És a Google is hátrébb sorol. Megnézzük, mi okozza és mit lehet tenni."
-author: "Maczkó Márk"
+author: "MM Digital"
 tags: ["weboldal", "SEO", "sebesség"]
 cover: "/og.png"
 ---

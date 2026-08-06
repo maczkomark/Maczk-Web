@@ -2,7 +2,7 @@
 title: "Mennyit költs hirdetésre kisvállalkozóként?"
 date: "2026-06-28"
 excerpt: "Nem kell vagyon ahhoz, hogy hirdess — de a rosszul elköltött kis pénz is pénz. Hogyan gondolkodj a büdzséről józanul."
-author: "Maczkó Márk"
+author: "MM Digital"
 tags: ["hirdetés", "büdzsé", "kisvállalkozás"]
 cover: "/og.png"
 ---

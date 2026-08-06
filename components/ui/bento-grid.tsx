@@ -18,7 +18,7 @@ export const BentoGridItem = ({
 }) => (
   <div
     className={cn(
-      "row-span-1 rounded-2xl group/bento hover:shadow-2xl hover:shadow-blue-500/[0.08] transition-all duration-300 p-5 bg-neutral-900/60 border border-white/[0.08] hover:border-white/[0.18] backdrop-blur-sm flex flex-col space-y-4 overflow-hidden",
+      "row-span-1 rounded-2xl group/bento hover:shadow-2xl hover:shadow-sky-500/[0.1] transition-all duration-300 p-5 bg-panel-strong border border-white/[0.08] hover:border-white/[0.18] backdrop-blur-sm flex flex-col space-y-4 overflow-hidden",
       className
     )}
   >

@@ -24,11 +24,13 @@ const dmSans = DM_Sans({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
   title: {
-    default: `${SITE.name} — Weboldal készítés ${SITE.city} | ${SITE.owner}`,
+    default: `${SITE.name} — ${SITE.tagline}`,
     template: `%s | ${SITE.name}`,
   },
   description: SITE.description,
   keywords: [
+    "MM Digital",
+    "digitális ügynökség",
     "weboldal készítés",
     "webáruház készítés",
     "SEO optimalizálás",
@@ -40,12 +42,10 @@ export const metadata: Metadata = {
     "AI automatizálás",
     "AI integráció vállalkozásoknak",
     "digitális marketing Szombathely",
-    "Maczkó Márk",
-    "Maczkó Web",
     "digitális partner",
   ],
-  authors: [{ name: SITE.owner, url: SITE.url }],
-  creator: SITE.owner,
+  applicationName: SITE.name,
+  creator: SITE.name,
   publisher: SITE.name,
   alternates: { canonical: SITE.url },
   openGraph: {
@@ -72,7 +72,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0a0a0a",
+  themeColor: "#070B14",
   width: "device-width",
   initialScale: 1,
 };
@@ -81,16 +81,18 @@ const jsonLd = {
   "@context": "https://schema.org",
   "@type": "ProfessionalService",
   name: SITE.name,
-  alternateName: SITE.owner,
   description: SITE.description,
   url: SITE.url,
-  logo: `${SITE.url}/logo-wordmark.png`,
-  image: `${SITE.url}/logo-wordmark.png`,
+  logo: `${SITE.url}/og.png`,
+  image: `${SITE.url}/og.png`,
   email: SITE.email,
   telephone: SITE.phone,
-  founder: { "@type": "Person", name: SITE.owner },
-  areaServed: { "@type": "Country", name: "Magyarország" },
-  address: { "@type": "PostalAddress", addressLocality: SITE.city, addressCountry: "HU" },
+  founder: { "@type": "Person", name: SITE.founder },
+  areaServed: [
+    { "@type": "AdministrativeArea", name: SITE.region },
+    { "@type": "Country", name: SITE.country },
+  ],
+  address: { "@type": "PostalAddress", addressLocality: SITE.city, addressRegion: SITE.region, addressCountry: "HU" },
   priceRange: "Egyedi árajánlat",
   serviceType: [
     "Weboldal készítés",
@@ -114,7 +116,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className="font-sans bg-black text-white antialiased">
+      <body className="font-sans bg-base text-white antialiased">
         <Navbar />
         <main className="relative">{children}</main>
         <Footer />

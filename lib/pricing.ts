@@ -1,4 +1,4 @@
-// Árazási adatok — Maczkó Web.
+// Árazási adatok — MM Digital.
 // Minden ár forintban (HUF). Alanyi adómentes, az árak ÁFA-t nem tartalmaznak.
 
 export type PriceItem = {

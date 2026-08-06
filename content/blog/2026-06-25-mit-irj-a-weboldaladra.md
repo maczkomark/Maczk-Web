@@ -2,7 +2,7 @@
 title: "Mit írj a weboldaladra, hogy tényleg megkeressenek?"
 date: "2026-06-25"
 excerpt: "A legtöbb kisvállalkozói weboldal magáról beszél, pedig a látogatót csak egy érdekli: megoldod-e az ő gondját. Megnézzük, hogyan fordítsd ezt meg."
-author: "Maczkó Márk"
+author: "MM Digital"
 tags: ["weboldal", "szövegírás", "konverzió"]
 cover: "/og.png"
 ---

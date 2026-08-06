@@ -2,7 +2,7 @@
 title: "Hogyan kerülj fel a Google Térképre helyi vállalkozóként?"
 date: "2026-06-15"
 excerpt: "Ha valaki a környékeden keres egy szolgáltatást, te jelensz meg, vagy a konkurencia? A Google cégprofil ingyen van, mégis a legtöbben kihagyják."
-author: "Maczkó Márk"
+author: "MM Digital"
 tags: ["Google", "helyi SEO", "kisvállalkozás"]
 cover: "/og.png"
 ---

@@ -6,39 +6,44 @@ export function cn(...inputs: ClassValue[]) {
 }
 
 export const SITE = {
-  name: "Maczkó Web",
-  owner: "Maczkó Márk",
-  tagline: "Megépítjük. Megtaláltatjuk. Automatizáljuk.",
+  name: "MM Digital",
+  /** Az alapító — kizárólag a /rolunk oldal alapító-blokkjában jelenítjük meg. */
+  founder: "Maczkó Márk",
+  tagline: "Weboldal, hirdetés és AI — egy csapattól.",
   description:
-    "Segítek a vállalkozásoknak digitálisan növekedni — weboldaltól és webáruháztól a Google/Meta hirdetésig, a kereső- és AI-láthatóságig (GEO) és az AI-automatizálásig. Helyi, gyakorlati digitális partner — Maczkó Márk, Szombathely.",
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://maczkoweb.hu",
+    "Az MM Digital digitális csapat vállalkozásoknak: weboldalt és webáruházat építünk, megtaláltatunk a Google-ben és az AI-keresőkben, hirdetünk helyetted, és automatizáljuk az ismétlődő munkát. Szombathely és Vas vármegye — országosan online.",
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://mmdigital.hu",
   email: "info@maczkoweb.hu",
   phone: "+36 20 408 7765",
   city: "Szombathely",
+  region: "Vas vármegye",
   country: "Magyarország",
 };
 
 /**
- * Három pillér — az ernyő-küldetés ("segítek a cégeknek digitálisan
+ * Három pillér — az ernyő-küldetés ("segítünk a cégeknek digitálisan
  * növekedni és integrálni az AI-t") lebontása.
+ *
+ * Az `accent` kulcsok végig a projektben ugyanazt a három színcsatornát
+ * jelentik (lásd globals.css): brand = kék, reach = cián/teal, ai = indigó.
  */
 export const PILLARS = [
   {
     id: "jelenlet",
     num: "01",
-    title: "Jelenlét",
+    title: "Weboldal & webáruház",
     tagline: "Megépítjük",
-    short: "Weboldal és webáruház, ami betölt, jól néz ki és elad — a digitális alap.",
-    accent: "brand", // kék → ibolya → rózsaszín
+    short: "Gyors, mobilbarát oldal és webshop, ami nemcsak szép — hanem érdeklődőt és vásárlót hoz.",
+    accent: "brand", // kék
     services: ["weboldal-keszites", "webaruhaz"],
   },
   {
     id: "lathatosag",
     num: "02",
-    title: "Láthatóság & elérés",
-    tagline: "Megtaláltatjuk",
-    short: "SEO, AI-keresős láthatóság (GEO), Google Cégprofil és Google/Meta hirdetések — hogy rád találjanak.",
-    accent: "reach", // ibolya → rózsaszín
+    title: "SEO, GEO & hirdetés",
+    tagline: "Megtaláltatunk",
+    short: "Google-keresés, AI-keresők (ChatGPT, Gemini), Google Cégprofil és Google/Meta hirdetések — hogy rád találjanak.",
+    accent: "reach", // cián / teal
     services: ["seo", "geo-lathatosag", "hirdetes"],
   },
   {
@@ -46,20 +51,20 @@ export const PILLARS = [
     num: "03",
     title: "AI & automatizálás",
     tagline: "Automatizáljuk",
-    short: "Kész, beüzemelt automatizálások és AI-betanítás — hogy a gép dolgozzon helyetted.",
-    accent: "ai", // cián → smaragd
+    short: "Beüzemelt automatizálások és AI-betanítás — az ismétlődő munkát a gép végzi, ti a szakmátokra koncentráltok.",
+    accent: "ai", // indigó
     services: ["ai-automatizalas"],
   },
 ] as const;
 
 export const NAV = [
   { href: "/", label: "Főoldal" },
-  { href: "/rolam", label: "Rólam" },
   { href: "/szolgaltatasok", label: "Szolgáltatások" },
   { href: "/arkalkulator", label: "Árkalkulátor" },
-  { href: "/munkaim", label: "Munkáim" },
-  { href: "/blog", label: "Blog" },
+  { href: "/munkaink", label: "Munkáink" },
   { href: "/folyamat", label: "Folyamat" },
+  { href: "/rolunk", label: "Rólunk" },
+  { href: "/blog", label: "Blog" },
   { href: "/gyik", label: "GYIK" },
   { href: "/kapcsolat", label: "Kapcsolat" },
 ];
@@ -68,8 +73,8 @@ export const SERVICES = [
   {
     slug: "weboldal-keszites",
     title: "Weboldal készítés",
-    short: "Egyedi, gyors, SEO-barát weboldalak vállalkozóknak.",
-    keywords: "weboldal készítés, weboldalkészítő, webfejlesztő, prémium weboldal",
+    short: "Egyedi, gyors, SEO-barát weboldalak vállalkozásoknak.",
+    keywords: "weboldal készítés, weboldalkészítő, webfejlesztés, prémium weboldal",
     pillar: "jelenlet",
     accent: "brand",
   },
@@ -84,7 +89,7 @@ export const SERVICES = [
   {
     slug: "seo",
     title: "SEO optimalizálás",
-    short: "Technikai és tartalmi SEO — első helyre a Google találatok között.",
+    short: "Technikai és tartalmi SEO — előrébb a Google találatok között.",
     keywords: "SEO szakértő, keresőoptimalizálás, Google ranking",
     pillar: "lathatosag",
     accent: "reach",

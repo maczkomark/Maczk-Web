@@ -21,9 +21,17 @@ const config: Config = {
         card: { DEFAULT: "hsl(var(--card) / <alpha-value>)", foreground: "hsl(var(--card-foreground) / <alpha-value>)" },
         popover: { DEFAULT: "hsl(var(--popover) / <alpha-value>)", foreground: "hsl(var(--popover-foreground) / <alpha-value>)" },
         destructive: { DEFAULT: "hsl(var(--destructive) / <alpha-value>)", foreground: "hsl(var(--destructive-foreground) / <alpha-value>)" },
+        surface: {
+          DEFAULT: "hsl(var(--surface) / <alpha-value>)",
+          2: "hsl(var(--surface-2) / <alpha-value>)",
+        },
+        // MM Digital — Electric Blue
         brand: {
-          DEFAULT: "#3b82f6",
-          accent: "#8b5cf6",
+          DEFAULT: "#2563eb",
+          400: "#60a5fa",
+          500: "#3b82f6",
+          600: "#2563eb",
+          sky: "#38bdf8",
           glow: "#22d3ee",
         },
       },
@@ -89,8 +97,8 @@ const config: Config = {
           "50%": { backgroundPosition: "100% 50%" },
         },
         glow: {
-          "0%": { boxShadow: "0 0 20px rgba(59,130,246,0.3)" },
-          "100%": { boxShadow: "0 0 40px rgba(139,92,246,0.6)" },
+          "0%": { boxShadow: "0 0 20px rgba(37,99,235,0.30)" },
+          "100%": { boxShadow: "0 0 40px rgba(56,189,248,0.55)" },
         },
       },
     },

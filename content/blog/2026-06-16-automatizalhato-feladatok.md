@@ -2,7 +2,7 @@
 title: "5 ismétlődő feladat, amit ma automatizálhatsz AI-val"
 date: "2026-06-16"
 excerpt: "Nem kell programozónak lenned ahhoz, hogy a gép elvégezze helyetted a robotmunkát. Öt konkrét feladat, ami ma rabolja az idődet — és holnap már nem kell."
-author: "Maczkó Márk"
+author: "MM Digital"
 tags: ["AI", "automatizálás", "kisvállalkozás"]
 cover: "/og.png"
 ---

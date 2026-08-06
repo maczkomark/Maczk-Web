@@ -2,7 +2,7 @@
 title: "Tényleg kell weboldal, ha van Facebook-oldalad?"
 date: "2026-06-21"
 excerpt: "Sok vállalkozó azt hiszi, a Facebook-oldal elég. Megnézzük, miben más a saját weboldal, és mikor éri meg tényleg."
-author: "Maczkó Márk"
+author: "MM Digital"
 tags: ["weboldal", "Facebook", "kisvállalkozás"]
 cover: "/og.png"
 ---

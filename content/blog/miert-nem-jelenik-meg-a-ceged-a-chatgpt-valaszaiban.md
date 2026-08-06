@@ -2,7 +2,7 @@
 title: "Miért nem jelenik meg a céged a ChatGPT válaszaiban?"
 date: "2026-06-10"
 excerpt: "A keresés már nem kék linkek listája. Egyre többen kérdezik az AI-t ajánlásért — és ha a céged nincs ott a válaszban, elveszíted azokat az ügyfeleket. Megmutatom, miért, és mit lehet tenni."
-author: "Maczkó Márk"
+author: "MM Digital"
 tags: ["GEO", "AI", "láthatóság"]
 cover: "/og.png"
 ---

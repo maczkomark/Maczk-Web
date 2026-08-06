@@ -9,7 +9,7 @@ import { Check, Zap, Smartphone, Search, Shield, Code2 } from "lucide-react";
 export const metadata: Metadata = {
   title: "Weboldal készítés — egyedi, gyors, SEO-barát",
   description:
-    "Egyedi weboldal készítés vállalkozóknak. Modern Next.js stack, prémium animációk, mobil-first design, SEO alapok. Árajánlat 24 órán belül.",
+    "Egyedi weboldal készítés vállalkozásoknak. Modern Next.js stack, prémium animációk, mobil-first design, SEO alapok. Árajánlat 24 órán belül.",
   alternates: { canonical: `${SITE.url}/szolgaltatasok/weboldal-keszites` },
   keywords: ["weboldal készítés", "egyedi weboldal", "weboldalkészítő", "Next.js fejlesztő", "modern weboldal"],
 };
@@ -17,7 +17,7 @@ export const metadata: Metadata = {
 const features = [
   { icon: Code2, title: "Egyedi design", desc: "Nem template — Figma terv, pixel-perfect kódolás." },
   { icon: Zap, title: "Villámgyors", desc: "PageSpeed 90+. Csak az lassú, ami el van rontva." },
-  { icon: Smartphone, title: "Mobil-first", desc: "70% mobilon böngészik — neked is ott kell tökéletesnek lenned." },
+  { icon: Smartphone, title: "Mobil-first", desc: "A látogatók többsége mobilon böngészik — ott kell tökéletesnek lenni." },
   { icon: Search, title: "SEO-barát", desc: "Helyes HTML, gyors betöltés, strukturált adatok az első naptól." },
   { icon: Shield, title: "Biztonságos", desc: "HTTPS, biztonsági fejlécek, naprakész függőségek." },
   { icon: Check, title: "Könnyű kezelés", desc: "Egyszerű admin felület — magad is tudod szerkeszteni." },
@@ -41,9 +41,9 @@ export default function WeboldalKeszitesPage() {
       <PageHeader
         eyebrow="Szolgáltatás"
         title="Weboldal készítés"
-        subtitle="Egyedi, gyors, SEO-barát weboldalak vállalkozóknak — designtól a launch-ig."
+        subtitle="Egyedi, gyors, SEO-barát weboldalak vállalkozásoknak — tervezéstől az élesítésig."
       />
-      <section className="py-20 bg-black">
+      <section className="py-20 bg-base">
         <div className="max-w-6xl mx-auto px-4">
           <div className="grid md:grid-cols-3 gap-4">
             {features.map((f) => {
@@ -51,27 +51,27 @@ export default function WeboldalKeszitesPage() {
               return (
                 <div
                   key={f.title}
-                  className="rounded-2xl border border-white/10 bg-neutral-900/40 p-6 hover:border-white/20 transition"
+                  className="rounded-2xl border border-white/10 bg-panel p-6 hover:border-blue-400/30 transition"
                 >
                   <Icon className="size-6 text-blue-400 mb-3" />
                   <h3 className="font-display text-lg font-bold text-white mb-1">{f.title}</h3>
-                  <p className="text-sm text-neutral-400">{f.desc}</p>
+                  <p className="text-sm text-slate-400">{f.desc}</p>
                 </div>
               );
             })}
           </div>
         </div>
       </section>
-      <section className="py-20 bg-black">
+      <section className="py-20 bg-base">
         <div className="max-w-3xl mx-auto px-4">
           <h2 className="font-display text-3xl md:text-5xl font-bold text-gradient mb-8 text-center">
             Mi van benne?
           </h2>
           <ul className="space-y-3">
             {includes.map((it) => (
-              <li key={it} className="flex items-start gap-3 rounded-xl border border-white/5 bg-neutral-900/30 p-4">
-                <Check className="size-5 text-emerald-400 flex-shrink-0 mt-0.5" />
-                <span className="text-neutral-200">{it}</span>
+              <li key={it} className="flex items-start gap-3 rounded-xl border border-white/5 bg-panel p-4">
+                <Check className="size-5 text-sky-400 flex-shrink-0 mt-0.5" />
+                <span className="text-slate-200">{it}</span>
               </li>
             ))}
           </ul>

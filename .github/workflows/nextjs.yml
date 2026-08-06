@@ -35,7 +35,7 @@ jobs:
         run: npm ci
       - name: Build with Next.js
         env:
-          NEXT_PUBLIC_SITE_URL: ${{ vars.NEXT_PUBLIC_SITE_URL || 'https://maczkoweb.hu' }}
+          NEXT_PUBLIC_SITE_URL: ${{ vars.NEXT_PUBLIC_SITE_URL || 'https://mmdigital.hu' }}
           NEXT_PUBLIC_FORM_ENDPOINT: ${{ vars.NEXT_PUBLIC_FORM_ENDPOINT }}
           NEXT_PUBLIC_FORM_TOKEN: ${{ secrets.NEXT_PUBLIC_FORM_TOKEN }}
         run: npx --no-install next build

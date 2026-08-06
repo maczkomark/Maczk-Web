@@ -2,7 +2,7 @@
 title: "Miért éri meg e-mail listát építened (még ma is)?"
 date: "2026-06-29"
 excerpt: "A közösségi média jön-megy, az algoritmus szeszélyes. Az e-mail lista viszont a tiéd marad. Megnézzük, miért és hogyan kezdj hozzá."
-author: "Maczkó Márk"
+author: "MM Digital"
 tags: ["hírlevél", "marketing", "kisvállalkozás"]
 cover: "/og.png"
 ---

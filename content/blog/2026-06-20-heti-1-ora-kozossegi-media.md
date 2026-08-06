@@ -2,7 +2,7 @@
 title: "Heti 1 óra közösségi média: reális tartalomterv kisvállalkozónak"
 date: "2026-06-20"
 excerpt: "Nincs időd naponta posztolni, és nem is kell. Egy működő rendszer, amivel heti egy óra alatt összerakod az egész heti tartalmat."
-author: "Maczkó Márk"
+author: "MM Digital"
 tags: ["közösségi média", "tartalom", "kisvállalkozás"]
 cover: "/og.png"
 ---

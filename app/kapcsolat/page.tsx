@@ -7,14 +7,14 @@ import { Mail, Phone, MapPin, Clock } from "lucide-react";
 export const metadata: Metadata = {
   title: "Kapcsolat — kérj árajánlatot",
   description:
-    "Vedd fel velem a kapcsolatot — email, telefon, vagy az online űrlap. 24 órán belül válaszolok minden megkeresésre.",
+    "Vedd fel velünk a kapcsolatot — email, telefon, vagy az online űrlap. 24 órán belül válaszolunk minden megkeresésre.",
   alternates: { canonical: `${SITE.url}/kapcsolat` },
 };
 
 const contacts = [
   { icon: Mail, label: "Email", value: SITE.email, href: `mailto:${SITE.email}` },
   { icon: Phone, label: "Telefon", value: SITE.phone, href: `tel:${SITE.phone.replace(/\s/g, "")}` },
-  { icon: MapPin, label: "Helyszín", value: `${SITE.city}, ${SITE.country}` },
+  { icon: MapPin, label: "Helyszín", value: `${SITE.city}, ${SITE.region}` },
   { icon: Clock, label: "Válaszidő", value: "Átlagosan 24 órán belül" },
 ];
 
@@ -24,16 +24,16 @@ export default function KapcsolatPage() {
       <PageHeader
         eyebrow="Kapcsolat"
         title="Beszélgessünk a projektedről"
-        subtitle="24 órán belül visszajelzek minden megkeresésre. Konzultáció ingyenes."
+        subtitle="24 órán belül visszajelzünk minden megkeresésre. A konzultáció ingyenes."
       />
-      <section className="py-12 bg-black">
+      <section className="py-12 bg-base">
         <div className="max-w-4xl mx-auto px-4 grid md:grid-cols-2 lg:grid-cols-4 gap-4">
           {contacts.map((c) => {
             const Icon = c.icon;
             const inner = (
               <>
-                <Icon className="size-5 text-blue-400 mb-3" />
-                <div className="text-xs uppercase tracking-wider text-neutral-500 mb-1">{c.label}</div>
+                <Icon className="size-5 text-sky-400 mb-3" />
+                <div className="text-xs uppercase tracking-wider text-slate-500 mb-1">{c.label}</div>
                 <div className="text-white font-medium">{c.value}</div>
               </>
             );
@@ -41,12 +41,12 @@ export default function KapcsolatPage() {
               <a
                 key={c.label}
                 href={c.href}
-                className="rounded-2xl border border-white/10 bg-neutral-900/40 p-5 hover:bg-neutral-900/70 transition"
+                className="rounded-2xl border border-white/10 bg-panel p-5 transition hover:border-sky-400/25 hover:bg-panel-strong"
               >
                 {inner}
               </a>
             ) : (
-              <div key={c.label} className="rounded-2xl border border-white/10 bg-neutral-900/40 p-5">
+              <div key={c.label} className="rounded-2xl border border-white/10 bg-panel p-5">
                 {inner}
               </div>
             );

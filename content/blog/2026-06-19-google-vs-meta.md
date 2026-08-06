@@ -2,7 +2,7 @@
 title: "Google vs. Meta hirdetés: melyik kell a te cégednek?"
 date: "2026-06-19"
 excerpt: "Keresőhirdetés vagy Facebook/Instagram? Nem ugyanaz a kettő, és nem mindegy, mire költesz. Egyszerű döntési segítség kisvállalkozónak."
-author: "Maczkó Márk"
+author: "MM Digital"
 tags: ["hirdetés", "Google", "Meta"]
 cover: "/og.png"
 ---

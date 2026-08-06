@@ -17,7 +17,7 @@ export default function GyikPage() {
       <PageHeader
         eyebrow="GYIK"
         title="Gyakori kérdések"
-        subtitle="Ha másra is kíváncsi vagy, írj — egyetlen kérdés se 'túl sok'."
+        subtitle="Ha másra is kíváncsi vagy, írj — nálunk egyetlen kérdés sem 'túl sok'."
       />
       <Faq />
       <ContactCTA heading="Nincs köztük a kérdésed?" />

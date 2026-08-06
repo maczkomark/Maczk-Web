@@ -1,11 +1,11 @@
 "use client";
 import Link from "next/link";
-import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { NAV, SITE } from "@/lib/utils";
+import { Logo } from "@/components/ui/logo";
 import { cn } from "@/lib/utils";
 
 export function Navbar() {
@@ -27,13 +27,14 @@ export function Navbar() {
       <header
         className={cn(
           "fixed top-0 inset-x-0 z-50 transition-all duration-300",
-          scrolled ? "bg-black/70 backdrop-blur-xl border-b border-white/10" : "bg-transparent"
+          scrolled
+            ? "bg-[#070B14]/80 backdrop-blur-xl border-b border-sky-400/10"
+            : "bg-transparent"
         )}
       >
         <div className="max-w-7xl mx-auto px-4 md:px-8 h-16 flex items-center justify-between">
-          <Link href="/" className="font-display text-lg font-bold text-white flex items-center gap-2.5" aria-label={SITE.name}>
-            <Image src="/logo-mark.png" alt="" width={36} height={36} priority className="size-9 rounded-md" />
-            <span className="tracking-wide">{SITE.name}</span>
+          <Link href="/" aria-label={SITE.name}>
+            <Logo idPrefix="nav" />
           </Link>
           <nav className="hidden lg:flex items-center gap-1">
             {NAV.map((item) => {
@@ -44,14 +45,14 @@ export function Navbar() {
                   href={item.href}
                   className={cn(
                     "relative px-3 py-2 text-sm font-medium transition-colors",
-                    active ? "text-white" : "text-neutral-400 hover:text-white"
+                    active ? "text-white" : "text-slate-400 hover:text-white"
                   )}
                 >
                   {item.label}
                   {active && (
                     <motion.span
                       layoutId="nav-underline"
-                      className="absolute inset-x-2 -bottom-px h-px bg-gradient-to-r from-blue-500 to-violet-500"
+                      className="absolute inset-x-2 -bottom-px h-px bg-gradient-to-r from-blue-500 to-sky-400"
                     />
                   )}
                 </Link>
@@ -60,7 +61,7 @@ export function Navbar() {
           </nav>
           <Link
             href="/kapcsolat"
-            className="hidden md:inline-flex items-center gap-2 rounded-full bg-white px-5 py-2 text-sm font-medium text-black hover:bg-white/90 transition"
+            className="hidden md:inline-flex items-center gap-2 rounded-full bg-brand-gradient px-5 py-2 text-sm font-semibold text-white shadow-lg shadow-blue-500/20 transition hover:shadow-sky-400/30"
           >
             Árajánlat
           </Link>
@@ -80,7 +81,7 @@ export function Navbar() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-40 bg-black/95 backdrop-blur-2xl pt-20 px-6 lg:hidden"
+            className="fixed inset-0 z-40 bg-[#070B14]/97 backdrop-blur-2xl pt-20 px-6 lg:hidden"
           >
             <nav className="flex flex-col gap-2">
               {NAV.map((item, i) => (
@@ -100,7 +101,7 @@ export function Navbar() {
               ))}
               <Link
                 href="/kapcsolat"
-                className="mt-6 inline-flex items-center justify-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-medium text-black"
+                className="mt-6 inline-flex items-center justify-center gap-2 rounded-full bg-brand-gradient px-6 py-3 text-sm font-semibold text-white"
               >
                 Árajánlatot kérek
               </Link>

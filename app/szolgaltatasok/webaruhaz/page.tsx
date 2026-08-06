@@ -30,7 +30,7 @@ export default function WebaruhazPage() {
         title="Webáruház készítés"
         subtitle="Online értékesítés, ami tényleg konvertál — fizetéssel, szállítással, riportokkal."
       />
-      <section className="py-20 bg-black">
+      <section className="py-20 bg-base">
         <div className="max-w-6xl mx-auto px-4">
           <div className="grid md:grid-cols-3 gap-4">
             {features.map((f) => {
@@ -38,33 +38,33 @@ export default function WebaruhazPage() {
               return (
                 <div
                   key={f.title}
-                  className="rounded-2xl border border-white/10 bg-neutral-900/40 p-6 hover:border-emerald-500/30 transition"
+                  className="rounded-2xl border border-white/10 bg-panel p-6 hover:border-blue-400/30 transition"
                 >
-                  <Icon className="size-6 text-emerald-400 mb-3" />
+                  <Icon className="size-6 text-blue-400 mb-3" />
                   <h3 className="font-display text-lg font-bold text-white mb-1">{f.title}</h3>
-                  <p className="text-sm text-neutral-400">{f.desc}</p>
+                  <p className="text-sm text-slate-400">{f.desc}</p>
                 </div>
               );
             })}
           </div>
         </div>
       </section>
-      <section className="py-16 bg-neutral-950">
+      <section className="py-16 bg-surface">
         <div className="max-w-4xl mx-auto px-4 text-center">
           <h2 className="font-display text-3xl md:text-4xl font-bold text-gradient mb-4">
             Melyik platform a megfelelő?
           </h2>
-          <p className="text-neutral-400 mb-12">A vállalkozásod méretétől, igényeitől és büdzsédtől függ.</p>
+          <p className="text-slate-400 mb-12">A vállalkozásod méretétől, igényeitől és büdzsédtől függ.</p>
           <div className="grid md:grid-cols-3 gap-4 text-left">
             {[
               { name: "Shopify", desc: "Gyors setup, megbízható, havidíjas. Ideális kezdő/közepes shopnak.", best: "20–500 termék" },
               { name: "WooCommerce", desc: "WordPress alapú, rugalmasabb, olcsóbb hosting. Ideális magyar piacra.", best: "Bármilyen méret" },
               { name: "Custom (Next.js)", desc: "Maximális szabadság és sebesség. Nagyobb projektekhez.", best: "Skálázódó shop" },
             ].map((p) => (
-              <div key={p.name} className="rounded-2xl border border-white/10 bg-neutral-900/40 p-6">
+              <div key={p.name} className="rounded-2xl border border-white/10 bg-panel p-6">
                 <h3 className="font-display text-xl font-bold text-white mb-2">{p.name}</h3>
-                <p className="text-sm text-neutral-400 mb-3">{p.desc}</p>
-                <div className="text-xs uppercase tracking-wider text-emerald-400">{p.best}</div>
+                <p className="text-sm text-slate-400 mb-3">{p.desc}</p>
+                <div className="text-xs uppercase tracking-wider text-sky-400">{p.best}</div>
               </div>
             ))}
           </div>

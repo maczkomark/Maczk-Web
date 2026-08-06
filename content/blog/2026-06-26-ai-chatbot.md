@@ -2,7 +2,7 @@
 title: "Megéri AI chatbotot tenni a weboldaladra?"
 date: "2026-06-26"
 excerpt: "A chatbot lehet hasznos asszisztens vagy idegesítő akadály — minden a beállításán múlik. Megnézzük, mikor éri meg, és mikor árt."
-author: "Maczkó Márk"
+author: "MM Digital"
 tags: ["AI", "chatbot", "ügyfélszolgálat"]
 cover: "/og.png"
 ---

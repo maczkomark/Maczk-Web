@@ -13,7 +13,7 @@ export const ShimmerButton = React.forwardRef<HTMLButtonElement, ShimmerButtonPr
   (
     {
       shimmerColor = "#ffffff",
-      background = "linear-gradient(110deg,#1e293b 45%,#3b82f6 55%,#1e293b 65%)",
+      background = "linear-gradient(110deg,#1d4ed8 0%,#2563eb 45%,#38bdf8 100%)",
       className,
       children,
       ...props

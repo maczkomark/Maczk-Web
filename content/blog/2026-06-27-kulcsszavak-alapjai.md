@@ -2,7 +2,7 @@
 title: "Milyen szavakra keresnek rád? A kulcsszavak alapjai egyszerűen"
 date: "2026-06-27"
 excerpt: "Ha tudod, mit ír be az ügyfél a Google-be, fél siker. Megnézzük, hogyan találd meg a szavakat, amikkel megtalálhatnak."
-author: "Maczkó Márk"
+author: "MM Digital"
 tags: ["SEO", "kulcsszavak", "helyi SEO"]
 cover: "/og.png"
 ---

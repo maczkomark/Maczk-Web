@@ -1,5 +1,6 @@
 User-Agent: *
 Allow: /
 Disallow: /api/
+Disallow: /mw-admin
 
-Sitemap: https://maczkoweb.hu/sitemap.xml
+Sitemap: https://mmdigital.hu/sitemap.xml

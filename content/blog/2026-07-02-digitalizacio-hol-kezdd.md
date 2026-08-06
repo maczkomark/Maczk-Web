@@ -2,7 +2,7 @@
 title: "Digitalizáció: hol kezdje egy kis cég, ha minden egyszerre sok?"
 date: "2026-07-02"
 excerpt: "Weboldal, hirdetés, közösségi média, AI... könnyű elveszni benne. Egy egyszerű sorrend, amivel lépésről lépésre haladhatsz."
-author: "Maczkó Márk"
+author: "MM Digital"
 tags: ["digitalizáció", "kisvállalkozás", "stratégia"]
 cover: "/og.png"
 ---

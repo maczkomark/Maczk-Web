@@ -2,7 +2,7 @@
 title: "Weboldalt készíttetnél? Ezt kérdezd meg, mielőtt fizetsz"
 date: "2026-07-01"
 excerpt: "Sok vállalkozó fizet egy szép oldalért, aztán kiderül, hogy nem tud hozzányúlni, vagy nem hozza az ügyfeleket. Ezeket tisztázd előre."
-author: "Maczkó Márk"
+author: "MM Digital"
 tags: ["weboldal", "kisvállalkozás", "tippek"]
 cover: "/og.png"
 ---

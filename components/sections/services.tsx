@@ -17,33 +17,33 @@ export function Services() {
     },
     {
       title: "SEO optimalizálás",
-      description: "Technikai és tartalmi SEO. Első helyre a Google találatok között.",
-      icon: <Search className="h-5 w-5 text-fuchsia-400" />,
+      description: "Technikai és tartalmi SEO. Előrébb a Google találatok között.",
+      icon: <Search className="h-5 w-5 text-cyan-400" />,
     },
     {
       title: "GEO — AI-keresős láthatóság",
       description: "Hogy a céged megjelenjen a ChatGPT és a Google AI válaszaiban is. Google Cégprofil rendben tartva.",
-      icon: <Sparkles className="h-5 w-5 text-fuchsia-400" />,
+      icon: <Sparkles className="h-5 w-5 text-cyan-400" />,
     },
     {
       title: "Google & Meta hirdetések",
       description: "Célzott Google- és Facebook/Instagram-kampányok, mérhető megtérüléssel.",
-      icon: <Megaphone className="h-5 w-5 text-fuchsia-400" />,
+      icon: <Megaphone className="h-5 w-5 text-cyan-400" />,
     },
     {
       title: "AI-automatizálás",
       description: "Foglalás-visszaigazoló, e-mail- és számlakezelés, recenzió-kérő — kész, beüzemelve. A gép dolgozik helyetted.",
-      icon: <Bot className="h-5 w-5 text-emerald-400" />,
+      icon: <Bot className="h-5 w-5 text-indigo-400" />,
     },
     {
       title: "AI-használat betanítása",
-      description: "Megmutatom a csapatodnak, hogyan spórolj napi órákat AI-eszközökkel — a ti folyamataitokra szabva.",
-      icon: <GraduationCap className="h-5 w-5 text-emerald-400" />,
+      description: "Megmutatjuk a csapatodnak, hogyan spóroljatok napi órákat AI-eszközökkel — a ti folyamataitokra szabva.",
+      icon: <GraduationCap className="h-5 w-5 text-indigo-400" />,
     },
     {
       title: "Karbantartás",
       description: "Frissítések, biztonsági mentés, hibajavítás — havidíjas csomagban.",
-      icon: <Wrench className="h-5 w-5 text-neutral-300" />,
+      icon: <Wrench className="h-5 w-5 text-slate-300" />,
     },
   ];
   return (
@@ -56,14 +56,14 @@ export function Services() {
           viewport={{ once: true }}
           className="text-center mb-16 max-w-3xl mx-auto"
         >
-          <div className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs uppercase tracking-wider text-neutral-400 mb-4">
+          <div className="inline-flex items-center gap-2 rounded-full border border-sky-400/20 bg-sky-400/[0.07] px-3 py-1 text-xs uppercase tracking-wider text-sky-300 mb-4">
             <Layers className="size-3" /> Szolgáltatások
           </div>
           <h2 className="font-display text-4xl md:text-6xl font-bold text-gradient mb-4">
-            Minden, amire egy <span className="text-gradient-brand">prémium</span> oldalhoz szükség van
+            Minden, amire a <span className="text-gradient-brand">digitális jelenléthez</span> szükség van
           </h2>
-          <p className="text-neutral-400 text-base md:text-lg">
-            Designtól a launch-ig — és azon túl is. Egy emberrel beszélsz, egy emberrel dolgozol.
+          <p className="text-slate-400 text-base md:text-lg">
+            Tervezéstől az élesítésig — és azon túl is. Egy csapat, egy felelős, egy számla.
           </p>
         </motion.div>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 auto-rows-fr">
@@ -76,18 +76,18 @@ export function Services() {
               transition={{ delay: (i % 4) * 0.05 }}
               className="h-full"
             >
-              <div className="group/bento h-full flex flex-col rounded-2xl border border-white/[0.08] bg-neutral-900/60 p-6 backdrop-blur-sm transition-all duration-300 hover:border-white/[0.18] hover:shadow-2xl hover:shadow-blue-500/[0.08]">
+              <div className="group/bento h-full flex flex-col rounded-2xl border border-white/[0.08] bg-panel-strong p-6 backdrop-blur-sm transition-all duration-300 hover:border-sky-400/25 hover:shadow-2xl hover:shadow-sky-500/[0.1]">
                 <div className="mb-4 inline-flex size-11 items-center justify-center rounded-xl border border-white/10 bg-white/5 transition group-hover/bento:-translate-y-0.5">
                   {it.icon}
                 </div>
                 <h3 className="font-display text-lg font-bold text-white mb-1.5">{it.title}</h3>
-                <p className="font-sans text-sm text-neutral-400 leading-relaxed">{it.description}</p>
+                <p className="font-sans text-sm text-slate-400 leading-relaxed">{it.description}</p>
               </div>
             </motion.div>
           ))}
         </div>
         <div className="text-center mt-12">
-          <Link href="/szolgaltatasok" className="inline-flex items-center gap-2 text-sm text-neutral-300 hover:text-white">
+          <Link href="/szolgaltatasok" className="inline-flex items-center gap-2 text-sm text-slate-300 hover:text-white">
             Összes szolgáltatás megtekintése →
           </Link>
         </div>

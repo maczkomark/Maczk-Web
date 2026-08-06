@@ -2,7 +2,7 @@
 title: "Webáruházat indítanál? Ezt gondold át, mielőtt belevágsz"
 date: "2026-06-24"
 excerpt: "A webshop nem csak egy weboldal termékekkel. Pár fontos kérdés, amit érdemes tisztázni, mielőtt időt és pénzt ölsz bele."
-author: "Maczkó Márk"
+author: "MM Digital"
 tags: ["webáruház", "e-commerce", "kisvállalkozás"]
 cover: "/og.png"
 ---

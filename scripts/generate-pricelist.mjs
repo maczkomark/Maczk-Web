@@ -20,7 +20,7 @@ const money = (n) => new Intl.NumberFormat("hu-HU").format(Math.round(n)) + " Ft
 
 const doc = new PDFDocument({ size: "A4", margin: 40, bufferPages: true });
 const outDir = "public";
-const outA = path.join(outDir, "maczko-web-arlista.pdf");
+const outA = path.join(outDir, "mm-digital-arlista.pdf");
 const streamA = fs.createWriteStream(outA);
 doc.pipe(streamA);
 
@@ -49,8 +49,8 @@ function header() {
   try {
     doc.image(LOGO, M, y, { width: 38, height: 38 });
   } catch {}
-  doc.font("bold").fontSize(20).fillColor(NAVY).text("Maczkó Web", M + 50, y + 2);
-  doc.font("reg").fontSize(9).fillColor(MUTED).text("maczkoweb.hu — Szolgáltatások és árak", M + 50, y + 26);
+  doc.font("bold").fontSize(20).fillColor(NAVY).text("MM Digital", M + 50, y + 2);
+  doc.font("reg").fontSize(9).fillColor(MUTED).text("mmdigital.hu — Szolgáltatások és árak", M + 50, y + 26);
   doc.font("reg").fontSize(8).fillColor(MUTED).text(new Date().toLocaleDateString("hu-HU"), RIGHT - 120, y + 4, { width: 120, align: "right" });
   y += 52;
 
@@ -65,7 +65,7 @@ function header() {
   );
   doc.font("bold").fontSize(8.5).fillColor(EMER).text("Most akció: egyszeri díjak −20%, havidíjak −10%.", M + 12, y + 44);
   doc.font("reg").fontSize(7.5).fillColor(SLATE).text(
-    "Az alábbi árak a lista-/alapárak; az akciós árakat a maczkoweb.hu árkalkulátora mutatja. Alanyi adómentes — az árak ÁFA-t nem tartalmaznak.",
+    "Az alábbi árak a lista-/alapárak; az akciós árakat az mmdigital.hu árkalkulátora mutatja. Alanyi adómentes — az árak ÁFA-t nem tartalmaznak.",
     M + 12,
     y + 55,
     { width: RIGHT - M - 24 }
@@ -245,7 +245,7 @@ const range = doc.bufferedPageRange();
 for (let i = 0; i < range.count; i++) {
   doc.switchToPage(range.start + i);
   doc.font("reg").fontSize(7.5).fillColor(MUTED).text(
-    "Maczkó Web · maczkoweb.hu — Minden ár forintban (HUF), ÁFA-mentes. Az árak tájékoztató jellegűek; a végösszeg a szorzóktól és a számlázási ciklustól függ. Akció: egyszeri −20%, havi −10%.",
+    "MM Digital · mmdigital.hu — Minden ár forintban (HUF), ÁFA-mentes. Az árak tájékoztató jellegűek; a végösszeg a szorzóktól és a számlázási ciklustól függ. Akció: egyszeri −20%, havi −10%.",
     M,
     doc.page.height - 44,
     { width: RIGHT - M, align: "center" }

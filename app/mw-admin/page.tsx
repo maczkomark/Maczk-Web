@@ -8,7 +8,7 @@ export const metadata: Metadata = {
 
 export default function MwAdminPage() {
   return (
-    <div className="pt-24 min-h-screen bg-black">
+    <div className="pt-24 min-h-screen bg-base">
       <AdminEditor />
     </div>
   );

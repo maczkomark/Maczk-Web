@@ -38,7 +38,7 @@ function toMeta(slug: string, data: any): PostMeta {
     title: data.title ?? slug,
     date: data.date ?? "",
     excerpt: data.excerpt ?? "",
-    author: data.author ?? "Maczkó Márk",
+    author: data.author ?? "MM Digital",
     tags: Array.isArray(data.tags) ? data.tags : [],
     cover: data.cover,
   };

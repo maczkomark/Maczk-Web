@@ -1,151 +1,156 @@
 "use client";
-import { motion, AnimatePresence } from "framer-motion";
-import { ArrowRight, Sparkles, BadgePercent } from "lucide-react";
+import { motion } from "framer-motion";
+import { ArrowRight, BadgePercent, Bot, MapPin, Radar, MonitorSmartphone } from "lucide-react";
 import Link from "next/link";
-import { useEffect, useState } from "react";
 import { AuroraBackground } from "@/components/ui/aurora-background";
 import { Spotlight } from "@/components/ui/spotlight";
 import { Meteors } from "@/components/ui/meteors";
 import { ShimmerButton } from "@/components/ui/shimmer-button";
 
-const VERBS = [
-  { word: "Megépítjük", className: "text-gradient-brand" },
-  { word: "Megtaláltatjuk", className: "text-gradient-reach" },
-  { word: "Automatizáljuk", className: "text-gradient-ai" },
-];
-
-function VerbCycler() {
-  const [i, setI] = useState(0);
-  useEffect(() => {
-    const id = setInterval(() => setI((v) => (v + 1) % VERBS.length), 2200);
-    return () => clearInterval(id);
-  }, []);
-  return (
-    <span className="relative inline-block align-baseline">
-      <AnimatePresence mode="wait">
-        <motion.span
-          key={i}
-          initial={{ y: "0.4em", opacity: 0 }}
-          animate={{ y: 0, opacity: 1 }}
-          exit={{ y: "-0.4em", opacity: 0 }}
-          transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-          className={`inline-block ${VERBS[i].className}`}
-        >
-          {VERBS[i].word}
-        </motion.span>
-      </AnimatePresence>
-    </span>
-  );
-}
-
-const PILLARS = [
-  { label: "Jelenlét", dot: "bg-blue-400" },
-  { label: "Láthatóság & elérés", dot: "bg-fuchsia-400" },
-  { label: "AI & automatizálás", dot: "bg-emerald-400" },
+/**
+ * A hero egyetlen feladata: az első 3 másodpercben legyen egyértelmű,
+ * mit csinálunk és kinek. Ezért a H1 konkrét (nem szlogen), és rögtön
+ * alatta ott a három szolgáltatási kör, ikonnal, egy sorban olvashatóan.
+ */
+const WHAT_WE_DO = [
+  {
+    icon: MonitorSmartphone,
+    title: "Weboldal & webáruház",
+    desc: "Gyors, mobilbarát oldal, ami érdeklődőt hoz.",
+    ring: "group-hover:border-blue-400/50",
+    tint: "text-blue-400",
+    glow: "from-blue-500/15",
+  },
+  {
+    icon: Radar,
+    title: "SEO, GEO & hirdetés",
+    desc: "Hogy megtaláljanak — Google-ben és az AI-ban.",
+    ring: "group-hover:border-cyan-400/50",
+    tint: "text-cyan-400",
+    glow: "from-cyan-500/15",
+  },
+  {
+    icon: Bot,
+    title: "AI & automatizálás",
+    desc: "Az ismétlődő munkát a gép csinálja helyettetek.",
+    ring: "group-hover:border-indigo-400/50",
+    tint: "text-indigo-400",
+    glow: "from-indigo-500/15",
+  },
 ];
 
 export function Hero() {
   return (
     <AuroraBackground className="min-h-[100svh]">
-      <Spotlight className="-top-40 left-0 md:left-60 md:-top-20" fill="white" />
+      <Spotlight className="-top-40 left-0 md:left-60 md:-top-20" fill="#7dd3fc" />
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
-        <Meteors number={16} />
+        <Meteors number={14} />
       </div>
+
       <motion.div
-        initial={{ opacity: 0, y: 30 }}
+        initial={{ opacity: 0, y: 24 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.8, ease: "easeOut" }}
-        className="relative z-10 flex flex-col gap-7 items-center justify-center px-4 max-w-5xl text-center"
+        transition={{ duration: 0.5, ease: "easeOut" }}
+        className="relative z-10 flex w-full max-w-5xl flex-col items-center justify-center gap-6 px-4 py-28 text-center md:py-32"
       >
         <motion.div
-          initial={{ opacity: 0, scale: 0.95 }}
+          initial={{ opacity: 0, scale: 0.96 }}
           animate={{ opacity: 1, scale: 1 }}
-          transition={{ delay: 0.2 }}
-          className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-1.5 text-sm text-white/80 backdrop-blur-sm"
+          transition={{ delay: 0.08 }}
+          className="inline-flex items-center gap-2 rounded-full border border-sky-400/20 bg-sky-400/[0.07] px-4 py-1.5 text-sm text-sky-100/90 backdrop-blur-sm"
         >
-          <Sparkles className="size-3.5 text-emerald-400" /> Digitális partner vállalkozásoknak — Maczkó Márk
+          <MapPin className="size-3.5 text-sky-400" />
+          Digitális csapat vállalkozásoknak · Szombathely és országosan
         </motion.div>
 
-        <motion.div
-          initial={{ opacity: 0, scale: 0.9 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ delay: 0.35 }}
-        >
-          <Link
-            href="/arkalkulator"
-            className="group inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-cyan-500 to-emerald-500 px-4 py-1.5 text-sm font-semibold text-black shadow-lg shadow-emerald-500/20 hover:shadow-emerald-500/40 transition-shadow"
-          >
-            <BadgePercent className="size-4" />
-            Akár ingyenes weboldalak — ha nálunk hostolod
-            <ArrowRight className="size-3.5 transition group-hover:translate-x-0.5" />
-          </Link>
-        </motion.div>
-
-        <h1 className="font-display text-5xl md:text-7xl lg:text-8xl font-bold tracking-tight">
-          <span className="block min-h-[1.1em]">
-            <VerbCycler />
+        <h1 className="font-display text-[2.6rem] leading-[1.05] font-bold tracking-tight sm:text-6xl lg:text-7xl">
+          <span className="block bg-gradient-to-b from-white to-white/70 bg-clip-text text-transparent">
+            Weboldal, hirdetés és AI
           </span>
-          <span className="block bg-clip-text text-transparent bg-gradient-to-b from-white via-white to-white/50">
-            a vállalkozásod.
-          </span>
+          <span className="mt-1 block text-gradient-brand">egy csapattól.</span>
         </h1>
 
         <motion.p
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.6 }}
-          className="text-base md:text-xl text-neutral-300/90 max-w-2xl"
+          transition={{ delay: 0.16 }}
+          className="max-w-2xl text-base text-slate-300/90 md:text-lg"
         >
-          Segítek a cégeknek digitálisan növekedni — a weboldaltól és a Google/Meta
-          hirdetésektől a kereső- és AI-láthatóságig, és az AI beépítéséig a mindennapokba.
+          Megépítjük a vállalkozásod online jelenlétét, megtaláltatunk a Google-ben és az
+          AI-keresőkben, és automatizáljuk az ismétlődő munkát — egy partnerrel, érthetően, határidőre.
         </motion.p>
 
+        {/* A 3 másodperces üzenet lényege: mit kapsz, egy pillantásra. */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.75 }}
-          className="flex flex-wrap items-center justify-center gap-2"
+          transition={{ delay: 0.24 }}
+          className="mt-2 grid w-full gap-3 sm:grid-cols-3"
         >
-          {PILLARS.map((p) => (
-            <span
-              key={p.label}
-              className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-3 py-1 text-xs text-neutral-300"
-            >
-              <span className={`size-1.5 rounded-full ${p.dot}`} /> {p.label}
-            </span>
-          ))}
+          {WHAT_WE_DO.map((item) => {
+            const Icon = item.icon;
+            return (
+              <div
+                key={item.title}
+                className={`group relative overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03] p-4 text-left backdrop-blur-sm transition-colors ${item.ring}`}
+              >
+                <div
+                  className={`pointer-events-none absolute inset-0 bg-gradient-to-b ${item.glow} to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100`}
+                />
+                <Icon className={`relative z-10 mb-2.5 size-5 ${item.tint}`} />
+                <div className="relative z-10 font-display text-sm font-bold text-white">{item.title}</div>
+                <p className="relative z-10 mt-1 text-xs leading-relaxed text-slate-400">{item.desc}</p>
+              </div>
+            );
+          })}
         </motion.div>
 
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.85 }}
-          className="flex flex-col sm:flex-row gap-3 mt-2"
+          transition={{ delay: 0.32 }}
+          className="mt-3 flex flex-col gap-3 sm:flex-row"
         >
           <Link href="/kapcsolat">
             <ShimmerButton>
-              Kérek árajánlatot <ArrowRight className="size-4 transition group-hover:translate-x-0.5" />
+              Ingyenes konzultáció <ArrowRight className="size-4 transition group-hover:translate-x-0.5" />
             </ShimmerButton>
           </Link>
           <Link
-            href="/szolgaltatasok"
-            className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/5 backdrop-blur-sm px-7 py-3 text-sm font-medium text-white hover:bg-white/10 transition"
+            href="/arkalkulator"
+            className="inline-flex items-center justify-center gap-2 rounded-full border border-white/15 bg-white/5 px-7 py-3 text-sm font-medium text-white backdrop-blur-sm transition hover:border-white/25 hover:bg-white/10"
           >
-            Mit tudok nyújtani?
+            Árkalkulátor — nézd meg, mibe kerül
+          </Link>
+        </motion.div>
+
+        <motion.div
+          initial={{ opacity: 0, scale: 0.95 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ delay: 0.4 }}
+        >
+          <Link
+            href="/arkalkulator"
+            className="group inline-flex items-center gap-2 rounded-full border border-sky-400/25 bg-sky-400/[0.08] px-4 py-1.5 text-sm font-medium text-sky-200 transition hover:bg-sky-400/[0.14]"
+          >
+            <BadgePercent className="size-4" />
+            Akár ingyenes weboldal — ha nálunk hostolod
+            <ArrowRight className="size-3.5 transition group-hover:translate-x-0.5" />
           </Link>
         </motion.div>
 
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ delay: 1.4 }}
-          className="mt-10 flex items-center gap-6 text-xs text-neutral-400"
+          transition={{ delay: 0.48 }}
+          className="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs text-slate-400"
         >
           <span className="flex items-center gap-2">
-            <span className="size-2 rounded-full bg-emerald-400 animate-pulse" /> Új projekt fogadása
+            <span className="size-2 animate-pulse rounded-full bg-sky-400" /> Új projekteket fogadunk
           </span>
+          <span>24h válaszidő</span>
           <span>PageSpeed 95+</span>
-          <span className="hidden sm:inline">24h válaszidő</span>
+          <span className="hidden sm:inline">Fix ár, fix határidő</span>
         </motion.div>
       </motion.div>
     </AuroraBackground>

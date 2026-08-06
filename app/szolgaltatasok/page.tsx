@@ -10,7 +10,7 @@ import { ArrowRight } from "lucide-react";
 export const metadata: Metadata = {
   title: "Szolgáltatások — weboldal, webáruház, SEO",
   description:
-    "Egyedi weboldalak, webáruházak, SEO és karbantartás magyar vállalkozóknak. Nézd meg a teljes szolgáltatási palettát.",
+    "Egyedi weboldalak, webáruházak, SEO, GEO, Google/Meta hirdetés és AI-automatizálás magyar vállalkozásoknak. Nézd meg a teljes szolgáltatási palettát.",
   alternates: { canonical: `${SITE.url}/szolgaltatasok` },
 };
 
@@ -19,11 +19,11 @@ export default function SzolgaltatasokPage() {
     <>
       <PageHeader
         eyebrow="Szolgáltatások"
-        title="Minden, amire egy prémium oldalhoz szükség van"
-        subtitle="Designtól a launch-ig — és azon túl is. Egyedi árajánlat 24 órán belül."
+        title="Minden, amire a digitális jelenléthez szükség van"
+        subtitle="Tervezéstől az élesítésig — és azon túl is. Egyedi árajánlat 24 órán belül."
       />
       <Services />
-      <section className="py-16 bg-black">
+      <section className="py-16 bg-base">
         <div className="max-w-5xl mx-auto px-4">
           <h2 className="font-display text-2xl md:text-4xl font-bold text-gradient text-center mb-10">
             Részletes szolgáltatások
@@ -33,11 +33,11 @@ export default function SzolgaltatasokPage() {
               <Link
                 key={s.slug}
                 href={`/szolgaltatasok/${s.slug}`}
-                className="group rounded-2xl border border-white/10 bg-neutral-900/40 p-6 hover:bg-neutral-900/70 transition"
+                className="group rounded-2xl border border-white/10 bg-panel p-6 transition hover:border-sky-400/25 hover:bg-panel-strong"
               >
                 <h3 className="font-display text-xl font-bold text-white mb-2">{s.title}</h3>
-                <p className="text-sm text-neutral-400 mb-4">{s.short}</p>
-                <span className="inline-flex items-center gap-1 text-sm text-blue-400 group-hover:gap-2 transition-all">
+                <p className="text-sm text-slate-400 mb-4">{s.short}</p>
+                <span className="inline-flex items-center gap-1 text-sm text-sky-400 group-hover:gap-2 transition-all">
                   Részletek <ArrowRight className="size-4" />
                 </span>
               </Link>

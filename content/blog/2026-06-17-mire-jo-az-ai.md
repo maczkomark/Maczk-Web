@@ -2,7 +2,7 @@
 title: "Mire jó (és mire nem) az AI a kisvállalkozásodban?"
 date: "2026-06-17"
 excerpt: "Az AI nem csodaszer és nem is átverés. Őszinte kép arról, hol segít tényleg, és hol pazarlod rá az idődet."
-author: "Maczkó Márk"
+author: "MM Digital"
 tags: ["AI", "kisvállalkozás", "produktivitás"]
 cover: "/og.png"
 ---

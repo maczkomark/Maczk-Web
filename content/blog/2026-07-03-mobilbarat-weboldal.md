@@ -2,7 +2,7 @@
 title: "A látogatóid többsége telefonról jön — felkészült rá az oldalad?"
 date: "2026-07-03"
 excerpt: "Ha az oldalad csak számítógépen néz ki jól, az ügyfelek többségét elveszíted. Megnézzük, mit jelent a mobilbarát oldal, és miért nem opció."
-author: "Maczkó Márk"
+author: "MM Digital"
 tags: ["weboldal", "mobil", "SEO"]
 cover: "/og.png"
 ---

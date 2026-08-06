@@ -34,19 +34,19 @@ export default function AiAutomatizalasPage() {
       <PageHeader
         eyebrow="AI & automatizálás"
         title="AI, ami dolgozik helyetted"
-        subtitle="Nem PowerPoint és nem tanácsadás — kész, beüzemelt automatizálás. Plusz megtanítom a csapatodat is használni az AI-t a mindennapokban."
+        subtitle="Nem PowerPoint és nem tanácsadás — kész, beüzemelt automatizálás. Plusz megtanítjuk a csapatodat is használni az AI-t a mindennapokban."
       />
 
-      <section className="py-16 bg-neutral-950">
+      <section className="py-16 bg-surface">
         <div className="max-w-3xl mx-auto px-4">
-          <div className="rounded-2xl border border-emerald-500/20 bg-emerald-500/[0.05] p-6 md:p-8">
+          <div className="rounded-2xl border border-indigo-400/25 bg-indigo-400/[0.06] p-6 md:p-8">
             <div className="flex items-center gap-3 mb-3">
-              <Bot className="size-6 text-emerald-400" />
+              <Bot className="size-6 text-indigo-400" />
               <h2 className="font-display text-2xl font-bold text-white">Done-for-you, nem „csináld magad"</h2>
             </div>
-            <p className="text-neutral-300 text-sm md:text-base leading-relaxed">
+            <p className="text-slate-300 text-sm md:text-base leading-relaxed">
               A legtöbb kisvállalkozás tudja, hogy le van maradva az AI-ban — de nincs ideje és
-              tudása felzárkózni. Én a hidat adom a technológia és a hétköznapi működés között:
+              tudása felzárkózni. Mi adjuk a hidat a technológia és a hétköznapi működés között:
               kiválasztunk egy konkrét fájdalompontot, és kapsz rá egy <strong>működő megoldást</strong>,
               beüzemelve, havidíjas karbantartással. A gép dolgozik, te a szakmádra koncentrálsz.
             </p>
@@ -54,7 +54,7 @@ export default function AiAutomatizalasPage() {
         </div>
       </section>
 
-      <section className="py-20 bg-black">
+      <section className="py-20 bg-base">
         <div className="max-w-6xl mx-auto px-4">
           <h2 className="font-display text-3xl md:text-5xl font-bold text-gradient text-center mb-10">
             Mit lehet automatizálni?
@@ -65,11 +65,11 @@ export default function AiAutomatizalasPage() {
               return (
                 <div
                   key={s.title}
-                  className="rounded-2xl border border-white/10 bg-neutral-900/40 p-6 hover:border-emerald-500/30 transition"
+                  className="rounded-2xl border border-white/10 bg-panel p-6 hover:border-indigo-400/30 transition"
                 >
-                  <Icon className="size-6 text-emerald-400 mb-3" />
+                  <Icon className="size-6 text-indigo-400 mb-3" />
                   <h3 className="font-display text-lg font-bold text-white mb-1">{s.title}</h3>
-                  <p className="text-sm text-neutral-400">{s.desc}</p>
+                  <p className="text-sm text-slate-400">{s.desc}</p>
                 </div>
               );
             })}
@@ -77,18 +77,18 @@ export default function AiAutomatizalasPage() {
         </div>
       </section>
 
-      <section className="py-20 bg-neutral-950">
+      <section className="py-20 bg-surface">
         <div className="max-w-3xl mx-auto px-4">
-          <div className="rounded-2xl border border-white/10 bg-neutral-900/40 p-6 md:p-8">
+          <div className="rounded-2xl border border-white/10 bg-panel p-6 md:p-8">
             <div className="flex items-center gap-3 mb-3">
-              <GraduationCap className="size-6 text-emerald-400" />
+              <GraduationCap className="size-6 text-indigo-400" />
               <h2 className="font-display text-2xl font-bold text-white">AI-használat betanítása</h2>
             </div>
-            <p className="text-neutral-300 text-sm md:text-base leading-relaxed mb-4">
-              Nem csak megépítem — meg is mutatom. Gyakorlati, a ti folyamataitokra szabott
+            <p className="text-slate-300 text-sm md:text-base leading-relaxed mb-4">
+              Nem csak megépítjük — meg is mutatjuk. Gyakorlati, a ti folyamataitokra szabott
               tréning, hogy a csapatod magabiztosan használja az AI-eszközöket a napi munkában:
             </p>
-            <ul className="grid sm:grid-cols-2 gap-2 text-sm text-neutral-300">
+            <ul className="grid sm:grid-cols-2 gap-2 text-sm text-slate-300">
               {[
                 "Melyik feladatra melyik AI-eszköz",
                 "Jó promptok a ti szakmátokra",
@@ -98,7 +98,7 @@ export default function AiAutomatizalasPage() {
                 "Bevezetés lépésről lépésre",
               ].map((t) => (
                 <li key={t} className="flex gap-2">
-                  <Check className="size-4 text-emerald-400 flex-shrink-0 mt-0.5" /> {t}
+                  <Check className="size-4 text-indigo-400 flex-shrink-0 mt-0.5" /> {t}
                 </li>
               ))}
             </ul>
@@ -106,27 +106,27 @@ export default function AiAutomatizalasPage() {
         </div>
       </section>
 
-      <section className="py-20 bg-black">
+      <section className="py-20 bg-base">
         <div className="max-w-3xl mx-auto px-4">
           <h2 className="font-display text-3xl md:text-5xl font-bold text-gradient text-center mb-4">
             Őszintén
           </h2>
-          <p className="text-center text-neutral-400 mb-10">
-            Az AI hasznos eszköz, nem varázspálca. Ezt vállalom — és ezt nem:
+          <p className="text-center text-slate-400 mb-10">
+            Az AI hasznos eszköz, nem varázspálca. Ezt vállaljuk — és ezt nem:
           </p>
           <div className="grid md:grid-cols-2 gap-4">
             <div className="rounded-2xl border border-emerald-500/20 bg-emerald-500/5 p-6">
-              <h3 className="font-bold text-emerald-400 mb-3">Amit ígérek</h3>
-              <ul className="space-y-2 text-sm text-neutral-300">
+              <h3 className="font-bold text-emerald-400 mb-3">Amit ígérünk</h3>
+              <ul className="space-y-2 text-sm text-slate-300">
                 <li className="flex gap-2"><Check className="size-4 text-emerald-400 flex-shrink-0 mt-0.5" /> Működő, beüzemelt megoldás — nem prezentáció</li>
                 <li className="flex gap-2"><Check className="size-4 text-emerald-400 flex-shrink-0 mt-0.5" /> Mérhető időmegtakarítás (órában)</li>
                 <li className="flex gap-2"><Check className="size-4 text-emerald-400 flex-shrink-0 mt-0.5" /> Érthető magyarázat, betanítás</li>
-                <li className="flex gap-2"><Check className="size-4 text-emerald-400 flex-shrink-0 mt-0.5" /> Havidíjas karbantartás, ha elromlik, javítom</li>
+                <li className="flex gap-2"><Check className="size-4 text-emerald-400 flex-shrink-0 mt-0.5" /> Havidíjas karbantartás, ha elromlik, javítjuk</li>
               </ul>
             </div>
             <div className="rounded-2xl border border-red-500/20 bg-red-500/5 p-6">
-              <h3 className="font-bold text-red-400 mb-3">Amit NEM ígérek</h3>
-              <ul className="space-y-2 text-sm text-neutral-300">
+              <h3 className="font-bold text-red-400 mb-3">Amit NEM ígérünk</h3>
+              <ul className="space-y-2 text-sm text-slate-300">
                 <li>• Hogy az AI mindent megold ember nélkül</li>
                 <li>• Az alkalmazottaid lecserélését</li>
                 <li>• 100%-os pontosság minden esetben (ellenőrzés kell)</li>

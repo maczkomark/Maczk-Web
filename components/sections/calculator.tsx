@@ -33,16 +33,17 @@ const FORM_TOKEN = process.env.NEXT_PUBLIC_FORM_TOKEN || "";
 
 const ADS_ONCE = [AD_SETUP, GBP_SETUP];
 
+// A három pillér színcsatornája — ugyanaz, mint a lib/utils.ts `accent` mezőiben.
 const ACCENT_DOT: Record<string, string> = {
   brand: "bg-blue-400",
-  reach: "bg-fuchsia-400",
-  ai: "bg-emerald-400",
-  neutral: "bg-neutral-400",
+  reach: "bg-cyan-400",
+  ai: "bg-indigo-400",
+  neutral: "bg-slate-400",
 };
 const ACCENT_SEL: Record<string, string> = {
-  brand: "border-blue-500/50 bg-blue-500/[0.07]",
-  reach: "border-fuchsia-500/50 bg-fuchsia-500/[0.07]",
-  ai: "border-emerald-500/50 bg-emerald-500/[0.07]",
+  brand: "border-blue-400/60 bg-blue-500/[0.1]",
+  reach: "border-cyan-400/60 bg-cyan-500/[0.09]",
+  ai: "border-indigo-400/60 bg-indigo-500/[0.09]",
   neutral: "border-white/30 bg-white/[0.05]",
 };
 
@@ -158,7 +159,7 @@ export function Calculator() {
       }
     });
 
-    // Hirdetéskezelési díj (a büdzsé alapján; a büdzsét a platformnak fizeti, nem nekem).
+    // Hirdetéskezelési díj (a büdzsé alapján; a büdzsét a platformnak fizeti, nem nekünk).
     const adFee = adManagementFee(adBudget);
     if (adBudget > 0) {
       lines.push({ name: "Hirdetéskezelés (havi)", price: formatFt(adFee) + " / hó" });
@@ -240,24 +241,24 @@ export function Calculator() {
   }
 
   return (
-    <section className="relative py-16 md:py-24 bg-black">
+    <section className="relative py-16 md:py-24 bg-base">
       <div className="max-w-7xl mx-auto px-4 md:px-8">
         {/* PDF letöltés sáv */}
-        <div className="mb-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-2xl border border-white/10 bg-neutral-900/40 p-5">
+        <div className="mb-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-2xl border border-white/10 bg-panel p-5">
           <div className="flex items-start gap-3">
-            <Info className="size-5 text-emerald-400 flex-shrink-0 mt-0.5" />
-            <p className="text-sm text-neutral-300">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-cyan-500 to-emerald-500 px-2 py-0.5 text-[11px] font-bold text-black mr-1.5 align-middle">
+            <Info className="size-5 text-sky-400 flex-shrink-0 mt-0.5" />
+            <p className="text-sm text-slate-300">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-brand-gradient px-2 py-0.5 text-[11px] font-bold text-white mr-1.5 align-middle">
                 AKÁR INGYENES WEBOLDAL
               </span>
               Állítsd össze, mire van szükséged — a kalkulátor egy <strong>tájékoztató árat</strong> mutat.
-              <strong className="text-emerald-400"> Bérlésben a weboldal ingyenes</strong> (csak havidíj, mi hostoljuk).
+              <strong className="text-sky-400"> Bérlésben a weboldal ingyenes</strong> (csak havidíj, mi hostoljuk).
               Az akció is él: egyszeri díjakra −20%, havidíjakra −10%. Az árak ÁFA-mentesek.
             </p>
           </div>
           <a
-            href="/maczko-web-arlista.pdf"
-            download="Maczko-Web-arlista.pdf"
+            href="/mm-digital-arlista.pdf"
+            download="MM-Digital-arlista.pdf"
             className="inline-flex flex-shrink-0 items-center justify-center gap-2 rounded-full border border-white/15 bg-white/5 px-5 py-2.5 text-sm font-medium text-white hover:bg-white/10 transition"
           >
             <Download className="size-4" /> Teljes árlista (PDF)
@@ -275,27 +276,27 @@ export function Calculator() {
                   type="button"
                   onClick={() => setPkgMode("berles")}
                   className={`text-left rounded-xl border p-4 transition ${
-                    berles ? "border-emerald-500/50 bg-emerald-500/[0.08]" : "border-white/10 bg-neutral-900/40 hover:border-white/20"
+                    berles ? "border-sky-400/60 bg-sky-400/[0.09]" : "border-white/10 bg-panel hover:border-sky-400/25"
                   }`}
                 >
                   <div className="flex items-center justify-between mb-1">
                     <span className="text-sm font-semibold text-white">Bérlés — ingyenes weboldal</span>
-                    {berles && <Check className="size-4 text-emerald-400" />}
+                    {berles && <Check className="size-4 text-sky-400" />}
                   </div>
-                  <p className="text-xs text-neutral-400">A weboldal <strong className="text-emerald-400">ingyenes</strong> — nálunk hostolod, mi tartjuk fenn. Csak a havidíjat fizeted.</p>
+                  <p className="text-xs text-slate-400">A weboldal <strong className="text-sky-400">ingyenes</strong> — nálunk hostolod, mi tartjuk fenn. Csak a havidíjat fizeted.</p>
                 </button>
                 <button
                   type="button"
                   onClick={() => setPkgMode("vasarlas")}
                   className={`text-left rounded-xl border p-4 transition ${
-                    !berles ? "border-blue-500/50 bg-blue-500/[0.08]" : "border-white/10 bg-neutral-900/40 hover:border-white/20"
+                    !berles ? "border-blue-400/60 bg-blue-500/[0.1]" : "border-white/10 bg-panel hover:border-sky-400/25"
                   }`}
                 >
                   <div className="flex items-center justify-between mb-1">
                     <span className="text-sm font-semibold text-white">Megvásárlás — a tiéd</span>
                     {!berles && <Check className="size-4 text-blue-400" />}
                   </div>
-                  <p className="text-xs text-neutral-400">Egyszeri díjért megveszed, és <strong>te viszed tovább</strong>. Nincs kötelező havidíj.</p>
+                  <p className="text-xs text-slate-400">Egyszeri díjért megveszed, és <strong>te viszed tovább</strong>. Nincs kötelező havidíj.</p>
                 </button>
               </div>
 
@@ -308,23 +309,23 @@ export function Calculator() {
                       type="button"
                       onClick={() => setPackageId(on ? null : p.id)}
                       className={`text-left rounded-xl border p-4 transition ${
-                        on ? ACCENT_SEL.brand : "border-white/10 bg-neutral-900/40 hover:border-white/20"
+                        on ? ACCENT_SEL.brand : "border-white/10 bg-panel hover:border-sky-400/25"
                       }`}
                     >
                       <div className="flex items-center justify-between mb-1">
                         <span className="font-display font-bold text-white">{p.name}</span>
                         {on && <Check className="size-4 text-blue-400" />}
                       </div>
-                      <p className="text-xs text-neutral-400 mb-2">{p.hint}</p>
-                      <p className="text-sm text-neutral-200">
+                      <p className="text-xs text-slate-400 mb-2">{p.hint}</p>
+                      <p className="text-sm text-slate-200">
                         {berles ? (
                           <>
-                            <span className="text-emerald-400 font-semibold">Ingyenes</span>{" "}
-                            <span className="text-neutral-500">+ {monthlyFt(p.monthly!)}/hó · {p.pages} oldal</span>
+                            <span className="text-sky-400 font-semibold">Ingyenes</span>{" "}
+                            <span className="text-slate-500">+ {monthlyFt(p.monthly!)}/hó · {p.pages} oldal</span>
                           </>
                         ) : (
                           <>
-                            {discFt(p.once!)} <span className="text-neutral-500">egyszeri · {p.pages} oldal</span>
+                            {discFt(p.once!)} <span className="text-slate-500">egyszeri · {p.pages} oldal</span>
                           </>
                         )}
                       </p>
@@ -333,10 +334,10 @@ export function Calculator() {
                 })}
               </div>
               {packageId && (
-                <div className="mt-3 flex items-center justify-between rounded-xl border border-white/10 bg-neutral-900/40 p-4">
+                <div className="mt-3 flex items-center justify-between rounded-xl border border-white/10 bg-panel p-4">
                   <div>
                     <p className="text-sm text-white font-medium">Extra aloldal</p>
-                    <p className="text-xs text-neutral-400">
+                    <p className="text-xs text-slate-400">
                       {berles ? "Ingyenes (bérlésben)" : `${discFt(EXTRA_PAGE_PRICE)} / aloldal`} (a csomagon felül)
                     </p>
                   </div>
@@ -354,7 +355,7 @@ export function Calculator() {
             {/* 4. Hirdetések */}
             <Block
               title="4. Google & Meta hirdetések"
-              subtitle="A havi hirdetési büdzsét te állítod be (azt közvetlenül a platformnak fizeted). A kezelési díjam ebből számolódik."
+              subtitle="A havi hirdetési büdzsét te állítod be (azt közvetlenül a platformnak fizeted). A kezelési díjunk ebből számolódik."
             >
               <div className="grid sm:grid-cols-2 gap-3 mb-4">
                 {ADS_ONCE.map((it) => (
@@ -370,18 +371,18 @@ export function Calculator() {
                 ))}
               </div>
 
-              <div className="rounded-xl border border-white/10 bg-neutral-900/40 p-5">
+              <div className="rounded-xl border border-white/10 bg-panel p-5">
                 <div className="flex items-center gap-2 mb-1">
-                  <Megaphone className="size-4 text-fuchsia-400" />
+                  <Megaphone className="size-4 text-cyan-400" />
                   <span className="text-sm font-medium text-white">Havi hirdetési büdzsé</span>
                 </div>
-                <p className="text-xs text-neutral-500 mb-4">
-                  Ezt az összeget a hirdetésekre szánod, és közvetlenül a Google/Meta felé fizeted — nem nekem.
+                <p className="text-xs text-slate-500 mb-4">
+                  Ezt az összeget a hirdetésekre szánod, és közvetlenül a Google/Meta felé fizeted — nem nekünk.
                 </p>
 
                 <div className="flex items-center justify-between mb-2">
                   <span className="font-display text-xl font-bold text-white tabular-nums">{formatFt(adBudget)}</span>
-                  <span className="text-xs text-neutral-400">/ hó</span>
+                  <span className="text-xs text-slate-400">/ hó</span>
                 </div>
                 <input
                   type="range"
@@ -390,20 +391,20 @@ export function Calculator() {
                   step={AD_BUDGET_STEP}
                   value={adBudget}
                   onChange={(e) => setAdBudget(Number(e.target.value))}
-                  className="w-full accent-fuchsia-500 cursor-pointer"
+                  className="w-full accent-cyan-500 cursor-pointer"
                   aria-label="Havi hirdetési büdzsé"
                 />
-                <div className="flex justify-between text-[11px] text-neutral-600 mt-1">
+                <div className="flex justify-between text-[11px] text-slate-600 mt-1">
                   <span>0 Ft</span>
                   <span>{formatFt(AD_BUDGET_MAX)}+</span>
                 </div>
 
-                <div className="mt-4 flex items-center justify-between rounded-lg border border-fuchsia-500/20 bg-fuchsia-500/[0.06] px-4 py-3">
+                <div className="mt-4 flex items-center justify-between rounded-lg border border-cyan-500/20 bg-cyan-500/[0.06] px-4 py-3">
                   <div>
                     <p className="text-sm text-white font-medium">Hirdetéskezelési díj</p>
-                    <p className="text-[11px] text-neutral-400">a büdzsé {Math.round(AD_FEE_RATE * 100)}%-a, de minimum {formatFt(25000)}</p>
+                    <p className="text-[11px] text-slate-400">a büdzsé {Math.round(AD_FEE_RATE * 100)}%-a, de minimum {formatFt(25000)}</p>
                   </div>
-                  <span className="font-display text-lg font-bold text-fuchsia-300 tabular-nums">
+                  <span className="font-display text-lg font-bold text-cyan-300 tabular-nums">
                     {adBudget > 0 ? `${formatFt(calc.adFee)} / hó` : "—"}
                   </span>
                 </div>
@@ -425,22 +426,22 @@ export function Calculator() {
                 type="button"
                 onClick={() => setSocialBase((v) => !v)}
                 className={`w-full text-left rounded-xl border p-4 mb-3 transition ${
-                  socialBase ? ACCENT_SEL.reach : "border-white/10 bg-neutral-900/40 hover:border-white/20"
+                  socialBase ? ACCENT_SEL.reach : "border-white/10 bg-panel hover:border-sky-400/25"
                 }`}
               >
                 <div className="flex items-center gap-3">
                   <span
                     className={`flex size-5 flex-shrink-0 items-center justify-center rounded-md border ${
-                      socialBase ? "border-transparent bg-fuchsia-400" : "border-white/20"
+                      socialBase ? "border-transparent bg-cyan-400" : "border-white/20"
                     }`}
                   >
                     {socialBase && <Check className="size-3.5 text-black" />}
                   </span>
                   <span className="flex-1">
                     <span className="block text-sm font-medium text-white">{SOCIAL_BASE.name}</span>
-                    <span className="block text-xs text-neutral-500 mt-0.5">{SOCIAL_BASE.hint}</span>
+                    <span className="block text-xs text-slate-500 mt-0.5">{SOCIAL_BASE.hint}</span>
                   </span>
-                  <span className="text-xs text-neutral-300 whitespace-nowrap">{monthlyFt(SOCIAL_BASE.monthly || 0)} / hó</span>
+                  <span className="text-xs text-slate-300 whitespace-nowrap">{monthlyFt(SOCIAL_BASE.monthly || 0)} / hó</span>
                 </div>
               </button>
 
@@ -453,29 +454,29 @@ export function Calculator() {
                     <div
                       key={u.id}
                       className={`rounded-xl border p-4 transition ${
-                        q > 0 ? ACCENT_SEL.reach : "border-white/10 bg-neutral-900/40"
+                        q > 0 ? ACCENT_SEL.reach : "border-white/10 bg-panel"
                       }`}
                     >
                       <p className="text-sm font-medium text-white">{u.name}</p>
                       <p className="text-xs mt-0.5">
                         {disc > 0 ? (
                           <>
-                            <span className="text-neutral-500 line-through">{formatFt(u.monthly)}</span>{" "}
-                            <span className="text-emerald-400 font-medium">{formatFt(unit)}</span>
-                            <span className="text-neutral-500"> / {u.unit}</span>
+                            <span className="text-slate-500 line-through">{formatFt(u.monthly)}</span>{" "}
+                            <span className="text-sky-400 font-medium">{formatFt(unit)}</span>
+                            <span className="text-slate-500"> / {u.unit}</span>
                           </>
                         ) : (
-                          <span className="text-neutral-400">{formatFt(u.monthly)} / {u.unit}</span>
+                          <span className="text-slate-400">{formatFt(u.monthly)} / {u.unit}</span>
                         )}
                       </p>
                       <p className="text-[11px] mt-0.5 mb-3">
                         {disc > 0 ? (
-                          <span className="text-emerald-400">
+                          <span className="text-sky-400">
                             −{Math.round(disc * 100)}% mennyiségi kedvezmény
                             {disc >= u.maxDiscount ? " (max)" : ""}
                           </span>
                         ) : (
-                          <span className="text-neutral-500">2% / db, max {Math.round(u.maxDiscount * 100)}%</span>
+                          <span className="text-slate-500">2% / db, max {Math.round(u.maxDiscount * 100)}%</span>
                         )}
                       </p>
                       <Stepper value={q} onChange={(v) => setSocialQty((s) => ({ ...s, [u.id]: v }))} />
@@ -502,13 +503,13 @@ export function Calculator() {
 
           {/* JOBB: összegző + kapcsolat (sticky) */}
           <div className="lg:sticky lg:top-24 space-y-4">
-            <div className="rounded-2xl border border-white/10 bg-gradient-to-b from-neutral-900/80 to-neutral-900/40 p-6">
+            <div className="rounded-2xl border border-white/10 bg-gradient-to-b from-[#0E1526] to-[#0E1526]/60 p-6">
               <div className="flex items-center justify-between mb-4">
                 <div className="flex items-center gap-2">
-                  <CalcIcon className="size-5 text-emerald-400" />
+                  <CalcIcon className="size-5 text-sky-400" />
                   <h3 className="font-display text-lg font-bold text-white">Tájékoztató ár</h3>
                 </div>
-                <span className="rounded-full bg-gradient-to-r from-cyan-500 to-emerald-500 px-2.5 py-1 text-[11px] font-bold text-black">
+                <span className="rounded-full bg-brand-gradient px-2.5 py-1 text-[11px] font-bold text-white">
                   AKCIÓ
                 </span>
               </div>
@@ -537,14 +538,14 @@ export function Calculator() {
                 )}
               </div>
 
-              <p className="text-xs text-neutral-500 mb-4">
-                Akció: <span className="text-emerald-400 font-medium">egyszeri díjak −20%</span>,{" "}
-                <span className="text-emerald-400 font-medium">havidíjak −10%</span>. Szorzók: ügyfél ×
+              <p className="text-xs text-slate-500 mb-4">
+                Akció: <span className="text-sky-400 font-medium">egyszeri díjak −20%</span>,{" "}
+                <span className="text-sky-400 font-medium">havidíjak −10%</span>. Szorzók: ügyfél ×
                 {clientType.mult} · iparág ×{industry.mult}. Az árak ÁFA-mentesek.
               </p>
 
               {calc.needsTalk && (
-                <div className="mb-4 rounded-lg border border-emerald-500/20 bg-emerald-500/[0.06] p-3 text-xs text-emerald-200">
+                <div className="mb-4 rounded-lg border border-sky-400/25 bg-sky-400/[0.07] p-3 text-xs text-sky-200">
                   Néhány tételnél a pontos ár az igényektől függ — ezt egy rövid beszélgetésen véglegesítjük közösen.
                 </div>
               )}
@@ -554,9 +555,9 @@ export function Calculator() {
                   type="checkbox"
                   checked={requestCustom}
                   onChange={(e) => setRequestCustom(e.target.checked)}
-                  className="mt-0.5 size-4 accent-emerald-500"
+                  className="mt-0.5 size-4 accent-sky-500"
                 />
-                <span className="text-sm text-neutral-300">
+                <span className="text-sm text-slate-300">
                   Egyedi elképzelésem van — kérek <strong>személyre szabott ajánlatot</strong>.
                 </span>
               </label>
@@ -565,11 +566,11 @@ export function Calculator() {
                 <motion.div
                   initial={{ opacity: 0, scale: 0.95 }}
                   animate={{ opacity: 1, scale: 1 }}
-                  className="rounded-xl border border-emerald-500/20 bg-emerald-500/5 p-5 text-center"
+                  className="rounded-xl border border-sky-400/25 bg-sky-400/[0.06] p-5 text-center"
                 >
-                  <CheckCircle2 className="size-10 text-emerald-400 mx-auto mb-2" />
-                  <p className="font-bold text-white mb-1">Megkaptam, köszönöm!</p>
-                  <p className="text-sm text-neutral-300">24 órán belül visszajelzek a személyre szabott ajánlattal.</p>
+                  <CheckCircle2 className="size-10 text-sky-400 mx-auto mb-2" />
+                  <p className="font-bold text-white mb-1">Megkaptuk, köszönjük!</p>
+                  <p className="text-sm text-slate-300">24 órán belül visszajelzünk a személyre szabott ajánlattal.</p>
                 </motion.div>
               ) : (
                 <form onSubmit={onSubmit} className="space-y-3">
@@ -578,7 +579,7 @@ export function Calculator() {
                     onChange={(e) => setName(e.target.value)}
                     required
                     placeholder="Neved *"
-                    className="w-full rounded-lg border border-white/10 bg-neutral-900/60 px-3.5 py-2.5 text-sm text-white placeholder:text-neutral-500 focus:border-emerald-500/50 focus:outline-none focus:ring-1 focus:ring-emerald-500/30 transition"
+                    className="w-full rounded-lg border border-white/10 bg-panel-strong px-3.5 py-2.5 text-sm text-white placeholder:text-slate-500 focus:border-sky-400/60 focus:outline-none focus:ring-1 focus:ring-sky-400/30 transition"
                   />
                   <input
                     value={email}
@@ -586,24 +587,24 @@ export function Calculator() {
                     type="email"
                     required
                     placeholder="Email cím *"
-                    className="w-full rounded-lg border border-white/10 bg-neutral-900/60 px-3.5 py-2.5 text-sm text-white placeholder:text-neutral-500 focus:border-emerald-500/50 focus:outline-none focus:ring-1 focus:ring-emerald-500/30 transition"
+                    className="w-full rounded-lg border border-white/10 bg-panel-strong px-3.5 py-2.5 text-sm text-white placeholder:text-slate-500 focus:border-sky-400/60 focus:outline-none focus:ring-1 focus:ring-sky-400/30 transition"
                   />
                   <input
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                     placeholder="Telefonszám (opcionális)"
-                    className="w-full rounded-lg border border-white/10 bg-neutral-900/60 px-3.5 py-2.5 text-sm text-white placeholder:text-neutral-500 focus:border-emerald-500/50 focus:outline-none focus:ring-1 focus:ring-emerald-500/30 transition"
+                    className="w-full rounded-lg border border-white/10 bg-panel-strong px-3.5 py-2.5 text-sm text-white placeholder:text-slate-500 focus:border-sky-400/60 focus:outline-none focus:ring-1 focus:ring-sky-400/30 transition"
                   />
                   <textarea
                     value={message}
                     onChange={(e) => setMessage(e.target.value)}
                     rows={3}
                     placeholder="Megjegyzés, részletek... (opcionális)"
-                    className="w-full rounded-lg border border-white/10 bg-neutral-900/60 px-3.5 py-2.5 text-sm text-white placeholder:text-neutral-500 focus:border-emerald-500/50 focus:outline-none focus:ring-1 focus:ring-emerald-500/30 transition"
+                    className="w-full rounded-lg border border-white/10 bg-panel-strong px-3.5 py-2.5 text-sm text-white placeholder:text-slate-500 focus:border-sky-400/60 focus:outline-none focus:ring-1 focus:ring-sky-400/30 transition"
                   />
                   <button
                     disabled={loading}
-                    className="group relative w-full overflow-hidden rounded-lg bg-gradient-to-r from-cyan-500 to-emerald-500 px-5 py-3 text-sm font-semibold text-black transition hover:opacity-95 disabled:opacity-50"
+                    className="group relative w-full overflow-hidden rounded-lg bg-brand-gradient px-5 py-3 text-sm font-semibold text-white transition hover:opacity-95 disabled:opacity-50"
                   >
                     <span className="relative z-10 flex items-center justify-center gap-2">
                       <Send className="size-4" />
@@ -611,8 +612,8 @@ export function Calculator() {
                     </span>
                   </button>
                   {error && <p className="text-center text-sm text-red-400">{error}</p>}
-                  <p className="text-[11px] text-center text-neutral-500">
-                    A választásod összegzését elküldöm magamnak, és személyesen visszajelzek.
+                  <p className="text-[11px] text-center text-slate-500">
+                    A választásod összegzését elküldöd nekünk, és személyesen visszajelzünk.
                   </p>
                 </form>
               )}
@@ -623,18 +624,18 @@ export function Calculator() {
         {/* Végső összegző — amit kiválasztottál */}
         <div className="mt-12">
           <h2 className="font-display text-xl md:text-2xl font-bold text-white mb-1">Összegzés — amit kiválasztottál</h2>
-          <p className="text-sm text-neutral-400 mb-4">Az alábbi tételeket küldöd át ajánlatkérésként.</p>
+          <p className="text-sm text-slate-400 mb-4">Az alábbi tételeket küldöd át ajánlatkérésként.</p>
           {calc.lines.length === 0 ? (
-            <div className="rounded-2xl border border-white/10 bg-neutral-900/40 p-6 text-sm text-neutral-500">
+            <div className="rounded-2xl border border-white/10 bg-panel p-6 text-sm text-slate-500">
               Még nem választottál ki tételt — jelölj be fent, amire szükséged van.
             </div>
           ) : (
-            <div className="rounded-2xl border border-white/10 bg-neutral-900/40 overflow-hidden">
+            <div className="rounded-2xl border border-white/10 bg-panel overflow-hidden">
               <div className="divide-y divide-white/5">
                 {calc.lines.map((l, i) => (
                   <div key={i} className="flex items-center justify-between gap-4 px-5 py-3">
-                    <span className="text-sm text-neutral-200">{l.name}</span>
-                    <span className="text-sm text-neutral-400 tabular-nums whitespace-nowrap">{l.price}</span>
+                    <span className="text-sm text-slate-200">{l.name}</span>
+                    <span className="text-sm text-slate-400 tabular-nums whitespace-nowrap">{l.price}</span>
                   </div>
                 ))}
               </div>
@@ -643,7 +644,7 @@ export function Calculator() {
                   <span className="text-sm font-medium text-white">Egyszeri összesen</span>
                   <span className="flex items-baseline gap-2">
                     {calc.onceList > calc.onceTotal && (
-                      <span className="text-xs text-neutral-500 line-through tabular-nums">{formatFt(calc.onceList)}</span>
+                      <span className="text-xs text-slate-500 line-through tabular-nums">{formatFt(calc.onceList)}</span>
                     )}
                     <span className="font-display font-bold text-white tabular-nums">{formatFt(calc.onceTotal)}</span>
                   </span>
@@ -652,15 +653,15 @@ export function Calculator() {
                   <span className="text-sm font-medium text-white">Havidíj összesen</span>
                   <span className="flex items-baseline gap-2">
                     {calc.monthlyList > calc.monthlyTotal && (
-                      <span className="text-xs text-neutral-500 line-through tabular-nums">{formatFt(calc.monthlyList)}</span>
+                      <span className="text-xs text-slate-500 line-through tabular-nums">{formatFt(calc.monthlyList)}</span>
                     )}
                     <span className="font-display font-bold text-white tabular-nums">{formatFt(calc.monthlyTotal)} / hó</span>
                   </span>
                 </div>
                 {calc.adBudget > 0 && (
                   <div className="flex items-center justify-between px-5 py-3">
-                    <span className="text-sm text-neutral-400">+ hirdetési büdzsé (közvetlenül a platformnak)</span>
-                    <span className="text-sm text-neutral-300 tabular-nums">{formatFt(calc.adBudget)} / hó</span>
+                    <span className="text-sm text-slate-400">+ hirdetési büdzsé (közvetlenül a platformnak)</span>
+                    <span className="text-sm text-slate-300 tabular-nums">{formatFt(calc.adBudget)} / hó</span>
                   </div>
                 )}
               </div>
@@ -695,7 +696,7 @@ function ItemCard({
   return (
     <div
       className={`rounded-xl border p-4 transition ${
-        on ? ACCENT_SEL[accent] : "border-white/10 bg-neutral-900/40 hover:border-white/20"
+        on ? ACCENT_SEL[accent] : "border-white/10 bg-panel hover:border-sky-400/25"
       }`}
     >
       <button type="button" onClick={onToggle} className="w-full text-left flex items-start gap-3">
@@ -708,26 +709,26 @@ function ItemCard({
         </span>
         <span className="flex-1">
           <span className="block text-sm font-medium text-white">{it.name}</span>
-          {it.hint && <span className="block text-xs text-neutral-500 mt-0.5">{it.hint}</span>}
+          {it.hint && <span className="block text-xs text-slate-500 mt-0.5">{it.hint}</span>}
           <span className="block text-xs mt-1">
             {showVol ? (
               <>
-                <span className="text-neutral-500 line-through">{discFt(it.once || 0)}</span>{" "}
-                <span className="text-emerald-400 font-medium">{discFt(unitOnce)}</span>
-                <span className="text-neutral-500">
+                <span className="text-slate-500 line-through">{discFt(it.once || 0)}</span>{" "}
+                <span className="text-sky-400 font-medium">{discFt(unitOnce)}</span>
+                <span className="text-slate-500">
                   {" "}
                   / {it.perUnit} (−{Math.round(vdisc * 100)}%{vdisc >= (it.maxDiscount || 0) ? ", max" : ""})
                 </span>
               </>
             ) : (
-              <span className="text-neutral-400">{priceLabel(it)}</span>
+              <span className="text-slate-400">{priceLabel(it)}</span>
             )}
           </span>
         </span>
       </button>
       {on && it.perUnit && (
         <div className="mt-3 flex items-center justify-between pl-8">
-          <span className="text-xs text-neutral-400">{it.perUnit === "fő" ? "Résztvevők" : "Mennyiség"} ({it.perUnit})</span>
+          <span className="text-xs text-slate-400">{it.perUnit === "fő" ? "Résztvevők" : "Mennyiség"} ({it.perUnit})</span>
           <Stepper value={qtyVal} min={1} onChange={onQty} />
         </div>
       )}
@@ -773,7 +774,7 @@ function Block({ title, subtitle, children }: { title: string; subtitle?: string
   return (
     <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-40px" }}>
       <h2 className="font-display text-xl md:text-2xl font-bold text-white mb-1">{title}</h2>
-      {subtitle ? <p className="text-sm text-neutral-400 mb-4">{subtitle}</p> : <div className="mb-4" />}
+      {subtitle ? <p className="text-sm text-slate-400 mb-4">{subtitle}</p> : <div className="mb-4" />}
       {children}
     </motion.div>
   );
@@ -816,14 +817,14 @@ function Select({
 }) {
   return (
     <label className="block">
-      <span className="block text-xs text-neutral-400 mb-1.5">{label}</span>
+      <span className="block text-xs text-slate-400 mb-1.5">{label}</span>
       <select
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        className="w-full rounded-lg border border-white/10 bg-neutral-900/60 px-3 py-2.5 text-sm text-white focus:border-emerald-500/50 focus:outline-none focus:ring-1 focus:ring-emerald-500/30 transition"
+        className="w-full rounded-lg border border-white/10 bg-panel-strong px-3 py-2.5 text-sm text-white focus:border-sky-400/60 focus:outline-none focus:ring-1 focus:ring-sky-400/30 transition"
       >
         {options.map((o) => (
-          <option key={o.id} value={o.id} className="bg-neutral-900">
+          <option key={o.id} value={o.id} className="bg-[#0E1526]">
             {o.label}
           </option>
         ))}
@@ -835,10 +836,10 @@ function Select({
 function Row({ label, value, original, big = false }: { label: string; value: string; original?: string; big?: boolean }) {
   return (
     <div className="flex items-center justify-between">
-      <span className="text-sm text-neutral-400">{label}</span>
+      <span className="text-sm text-slate-400">{label}</span>
       <span className="flex items-baseline gap-2">
-        {original && <span className="text-xs text-neutral-500 line-through tabular-nums">{original}</span>}
-        <span className={big ? "font-display text-xl font-bold text-white tabular-nums" : "text-sm text-neutral-300 tabular-nums"}>
+        {original && <span className="text-xs text-slate-500 line-through tabular-nums">{original}</span>}
+        <span className={big ? "font-display text-xl font-bold text-white tabular-nums" : "text-sm text-slate-300 tabular-nums"}>
           {value}
         </span>
       </span>

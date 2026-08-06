@@ -38,7 +38,7 @@ export default function HirdetesPage() {
         subtitle="Célzott kampányok, amik valódi érdeklődőket hoznak — átlátható büdzsével és mérhető megtérüléssel."
       />
 
-      <section className="py-20 bg-black">
+      <section className="py-20 bg-base">
         <div className="max-w-6xl mx-auto px-4">
           <div className="grid md:grid-cols-3 gap-4">
             {services.map((s) => {
@@ -46,11 +46,11 @@ export default function HirdetesPage() {
               return (
                 <div
                   key={s.title}
-                  className="rounded-2xl border border-white/10 bg-neutral-900/40 p-6 hover:border-fuchsia-500/30 transition"
+                  className="rounded-2xl border border-white/10 bg-panel p-6 hover:border-cyan-400/30 transition"
                 >
-                  <Icon className="size-6 text-fuchsia-400 mb-3" />
+                  <Icon className="size-6 text-cyan-400 mb-3" />
                   <h3 className="font-display text-lg font-bold text-white mb-1">{s.title}</h3>
-                  <p className="text-sm text-neutral-400">{s.desc}</p>
+                  <p className="text-sm text-slate-400">{s.desc}</p>
                 </div>
               );
             })}
@@ -58,38 +58,38 @@ export default function HirdetesPage() {
         </div>
       </section>
 
-      <section className="py-20 bg-neutral-950">
+      <section className="py-20 bg-surface">
         <div className="max-w-3xl mx-auto px-4">
           <h2 className="font-display text-3xl md:text-5xl font-bold text-gradient text-center mb-10">
-            Hogyan dolgozom
+            Hogyan dolgozunk
           </h2>
           <ol className="space-y-3">
             {[
               "Megnézzük a célt: érdeklődő, foglalás, vásárlás vagy ismertség?",
-              "Beállítom a kampányt, célzást, konverziókövetést és a kreatívokat.",
+              "Beállítjuk a kampányt, célzást, konverziókövetést és a kreatívokat.",
               "Indulás után heti figyelés, havi optimalizálás a számok alapján.",
               "Átlátható havi riport — mire ment a büdzsé és mi a megtérülés.",
             ].map((step, i) => (
               <li
                 key={i}
-                className="flex items-start gap-4 rounded-xl border border-white/5 bg-neutral-900/30 p-4"
+                className="flex items-start gap-4 rounded-xl border border-white/5 bg-panel p-4"
               >
-                <span className="flex-shrink-0 font-display font-bold text-fuchsia-400 text-lg w-7">
+                <span className="flex-shrink-0 font-display font-bold text-cyan-400 text-lg w-7">
                   {String(i + 1).padStart(2, "0")}
                 </span>
-                <span className="text-neutral-200 text-sm md:text-base">{step}</span>
+                <span className="text-slate-200 text-sm md:text-base">{step}</span>
               </li>
             ))}
           </ol>
         </div>
       </section>
 
-      <section className="py-20 bg-black">
+      <section className="py-20 bg-base">
         <div className="max-w-3xl mx-auto px-4">
           <div className="grid md:grid-cols-2 gap-4">
             <div className="rounded-2xl border border-emerald-500/20 bg-emerald-500/5 p-6">
-              <h3 className="font-bold text-emerald-400 mb-3">Amit ígérek</h3>
-              <ul className="space-y-2 text-sm text-neutral-300">
+              <h3 className="font-bold text-emerald-400 mb-3">Amit ígérünk</h3>
+              <ul className="space-y-2 text-sm text-slate-300">
                 <li className="flex gap-2"><Check className="size-4 text-emerald-400 flex-shrink-0 mt-0.5" /> Korrekt beállítás és konverziókövetés</li>
                 <li className="flex gap-2"><Check className="size-4 text-emerald-400 flex-shrink-0 mt-0.5" /> Átlátható, érthető havi riport</li>
                 <li className="flex gap-2"><Check className="size-4 text-emerald-400 flex-shrink-0 mt-0.5" /> Folyamatos optimalizálás az adatok alapján</li>
@@ -97,9 +97,9 @@ export default function HirdetesPage() {
               </ul>
             </div>
             <div className="rounded-2xl border border-red-500/20 bg-red-500/5 p-6">
-              <h3 className="font-bold text-red-400 mb-3">Amit NEM ígérek</h3>
-              <ul className="space-y-2 text-sm text-neutral-300">
-                <li>• „Garantált X vásárló" — a piac dönt, nem ígérgetek</li>
+              <h3 className="font-bold text-red-400 mb-3">Amit NEM ígérünk</h3>
+              <ul className="space-y-2 text-sm text-slate-300">
+                <li>• „Garantált X vásárló" — a piac dönt, nem ígérgetünk</li>
                 <li>• Azonnali csoda az első héten</li>
                 <li>• Olcsó kattintás minden áron, rossz minőségű forgalommal</li>
                 <li>• Eltitkolt költségek és átláthatatlan számlák</li>

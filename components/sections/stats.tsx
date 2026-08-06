@@ -3,15 +3,15 @@ import { motion } from "framer-motion";
 import { Layers, Handshake, Bot, Clock } from "lucide-react";
 
 const items = [
-  { icon: Layers, label: "Egy kézből, A-tól Z-ig", desc: "Weboldal, hirdetés, láthatóság és AI — egy felelőssel" },
-  { icon: Handshake, label: "Helyi, gyakorlati partner", desc: "Nem ügynökség — érthető, kézzelfogható megoldások" },
-  { icon: Bot, label: "AI-fókusz", desc: "A céged az AI irányába, mérhető időmegtakarítással" },
-  { icon: Clock, label: "Gyors válaszidő", desc: "Átlagosan 24 órán belül visszajelzek" },
+  { icon: Layers, label: "Egy kézből, A-tól Z-ig", desc: "Weboldal, hirdetés, láthatóság és AI — egy felelőssel", tint: "text-blue-400" },
+  { icon: Handshake, label: "Helyi, gyakorlati partner", desc: "Kis csapat, érthető nyelv, kézzelfogható megoldások", tint: "text-cyan-400" },
+  { icon: Bot, label: "AI-fókusz", desc: "A céged az AI irányába, mérhető időmegtakarítással", tint: "text-indigo-400" },
+  { icon: Clock, label: "Gyors válaszidő", desc: "Átlagosan 24 órán belül visszajelzünk", tint: "text-sky-400" },
 ];
 
 export function Stats() {
   return (
-    <section className="relative py-24 bg-gradient-to-b from-black via-neutral-950 to-black border-y border-white/5">
+    <section className="relative py-24 bg-gradient-to-b from-[#070B14] via-[#0E1526] to-[#070B14] border-y border-sky-400/10">
       <div className="max-w-6xl mx-auto px-4 grid grid-cols-2 md:grid-cols-4 gap-4">
         {items.map((s, i) => {
           const Icon = s.icon;
@@ -22,11 +22,11 @@ export function Stats() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: i * 0.08 }}
-              className="rounded-2xl border border-white/10 bg-neutral-900/40 p-6 text-center hover:border-white/20 transition"
+              className="rounded-2xl border border-white/10 bg-panel p-6 text-center transition hover:border-sky-400/25"
             >
-              <Icon className="size-7 text-neutral-300 mx-auto mb-3" />
+              <Icon className={`size-7 ${s.tint} mx-auto mb-3`} />
               <div className="font-display text-lg md:text-xl font-bold text-white">{s.label}</div>
-              <p className="mt-1 text-xs md:text-sm text-neutral-400">{s.desc}</p>
+              <p className="mt-1 text-xs md:text-sm text-slate-400">{s.desc}</p>
             </motion.div>
           );
         })}
