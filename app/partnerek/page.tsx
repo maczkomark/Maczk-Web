@@ -19,9 +19,9 @@ const split = [
   {
     icon: Video,
     who: "MM Digital",
-    tint: "text-purple-400",
-    border: "border-purple-400/25",
-    bg: "bg-purple-400/[0.06]",
+    tint: "text-neutral-300",
+    border: "border-white/15",
+    bg: "bg-white/5",
     items: [
       "Minden videó: rendezvény, céges, esküvő",
       "Drón- és 360°-felvétel",
@@ -33,9 +33,9 @@ const split = [
   {
     icon: Camera,
     who: "Maczkó Fotó",
-    tint: "text-sky-400",
-    border: "border-sky-400/25",
-    bg: "bg-sky-400/[0.06]",
+    tint: "text-neutral-300",
+    border: "border-white/10",
+    bg: "bg-white/5",
     items: [
       "Minden fotó: esküvő, család, portré",
       "Céges és termékfotózás",
@@ -59,12 +59,12 @@ export default function PartnerekPage() {
         subheading="Tartós együttműködések, nem alkalmi alvállalkozók. Mindkét irányban ajánljuk egymást, és a helyszínen is összehangoljuk a munkát."
       />
 
-      <section className="py-20 bg-surface border-y border-sky-400/10">
+      <section className="py-20 bg-surface border-y border-white/10">
         <div className="max-w-5xl mx-auto px-4">
           <h2 className="font-display text-3xl md:text-4xl font-bold text-gradient text-center mb-3">
             Ki mit visz?
           </h2>
-          <p className="text-center text-slate-400 mb-10 max-w-2xl mx-auto">
+          <p className="text-center text-neutral-400 mb-10 max-w-2xl mx-auto">
             A legegyszerűbb szabály: <strong className="text-white">ami mozgókép, az az MM Digital</strong>,
             <strong className="text-white"> ami állókép, az a Maczkó Fotó</strong>. Ha mindkettő kell,
             elég egy helyre szólnod.
@@ -82,7 +82,7 @@ export default function PartnerekPage() {
                   </div>
                   <ul className="space-y-2">
                     {s.items.map((it) => (
-                      <li key={it} className="flex items-start gap-2 text-sm text-slate-300">
+                      <li key={it} className="flex items-start gap-2 text-sm text-neutral-300">
                         <span className={`mt-1.5 size-1.5 flex-shrink-0 rounded-full ${s.tint.replace("text-", "bg-")}`} />
                         {it}
                       </li>
@@ -95,7 +95,7 @@ export default function PartnerekPage() {
           <div className="mt-8 text-center">
             <Link
               href="/szolgaltatasok/video-forgatas"
-              className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-6 py-3 text-sm font-medium text-white transition hover:border-purple-400/40 hover:bg-white/10"
+              className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-6 py-3 text-sm font-medium text-white transition hover:border-white/15 hover:bg-white/10"
             >
               Nézd meg a videós szolgáltatásainkat <ArrowRight className="size-4" />
             </Link>
@@ -108,7 +108,7 @@ export default function PartnerekPage() {
           <h2 className="font-display text-2xl md:text-3xl font-bold text-white mb-3">
             Partnerek vagyunk, nem versenytársak
           </h2>
-          <p className="text-slate-400">
+          <p className="text-neutral-400">
             Ha te is olyan területen dolgozol, ami kiegészíti a miénket — hangtechnika, dekoráció,
             catering, nyomda, rendezvényhelyszín —, szívesen beszélgetünk. Nálunk a partnerség azt
             jelenti, hogy egymást ajánljuk, nem azt, hogy jutalékot számlázunk.

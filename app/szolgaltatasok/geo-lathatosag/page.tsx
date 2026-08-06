@@ -40,9 +40,9 @@ export default function GeoPage() {
 
       <section className="py-16 bg-surface">
         <div className="max-w-3xl mx-auto px-4">
-          <div className="rounded-2xl border border-cyan-400/25 bg-cyan-400/[0.06] p-6 md:p-8">
+          <div className="rounded-2xl border border-white/15 bg-white/5 p-6 md:p-8">
             <h2 className="font-display text-2xl font-bold text-white mb-3">Mi az a GEO?</h2>
-            <p className="text-slate-300 text-sm md:text-base leading-relaxed">
+            <p className="text-neutral-300 text-sm md:text-base leading-relaxed">
               A <strong>GEO (generative engine optimization)</strong> a SEO következő rétege:
               míg a SEO a Google találati listájára optimalizál, a GEO arra, hogy a
               <em> generatív AI-válaszokban</em> — ChatGPT, Google AI Overviews, Perplexity, Gemini —
@@ -62,11 +62,11 @@ export default function GeoPage() {
               return (
                 <div
                   key={s.title}
-                  className="rounded-2xl border border-white/10 bg-panel p-6 hover:border-cyan-400/30 transition"
+                  className="rounded-2xl border border-white/10 bg-panel p-6 hover:border-white/15 transition"
                 >
-                  <Icon className="size-6 text-cyan-400 mb-3" />
+                  <Icon className="size-6 text-neutral-300 mb-3" />
                   <h3 className="font-display text-lg font-bold text-white mb-1">{s.title}</h3>
-                  <p className="text-sm text-slate-400">{s.desc}</p>
+                  <p className="text-sm text-neutral-400">{s.desc}</p>
                 </div>
               );
             })}
@@ -79,13 +79,13 @@ export default function GeoPage() {
           <h2 className="font-display text-3xl md:text-5xl font-bold text-gradient text-center mb-4">
             Őszintén a GEO-ról
           </h2>
-          <p className="text-center text-slate-400 mb-10">
+          <p className="text-center text-neutral-400 mb-10">
             Ez egy korai, gyorsan változó terület. Ezt vállaljuk — és ezt nem:
           </p>
           <div className="grid md:grid-cols-2 gap-4">
             <div className="rounded-2xl border border-emerald-500/20 bg-emerald-500/5 p-6">
               <h3 className="font-bold text-emerald-400 mb-3">Amit ígérünk</h3>
-              <ul className="space-y-2 text-sm text-slate-300">
+              <ul className="space-y-2 text-sm text-neutral-300">
                 <li className="flex gap-2"><Check className="size-4 text-emerald-400 flex-shrink-0 mt-0.5" /> Teljes, naprakész Google Cégprofil</li>
                 <li className="flex gap-2"><Check className="size-4 text-emerald-400 flex-shrink-0 mt-0.5" /> AI-barát, strukturált tartalom</li>
                 <li className="flex gap-2"><Check className="size-4 text-emerald-400 flex-shrink-0 mt-0.5" /> Mérhető megjelenés (előtte-utána)</li>
@@ -95,7 +95,7 @@ export default function GeoPage() {
             </div>
             <div className="rounded-2xl border border-red-500/20 bg-red-500/5 p-6">
               <h3 className="font-bold text-red-400 mb-3">Amit NEM ígérünk</h3>
-              <ul className="space-y-2 text-sm text-slate-300">
+              <ul className="space-y-2 text-sm text-neutral-300">
                 <li>• Garantált 1. hely a ChatGPT-ben (senki sem tudja)</li>
                 <li>• Azonnali eredmény (ez is hónapok kérdése)</li>
                 <li>• Az AI-modellek belső működésének „feltörése"</li>

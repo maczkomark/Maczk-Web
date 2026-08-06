@@ -8,32 +8,32 @@ const ICONS = { jelenlet: MonitorSmartphone, lathatosag: Radar, video: Video, ai
 
 const ACCENT: Record<string, { ring: string; glow: string; text: string; dot: string; icon: string }> = {
   brand: {
-    ring: "hover:border-blue-400/40",
-    glow: "from-blue-500/12",
+    ring: "hover:border-white/15",
+    glow: "from-blue-500/10",
     text: "text-gradient-brand",
-    dot: "bg-blue-400",
-    icon: "text-blue-400",
+    dot: "bg-blue-500",
+    icon: "text-neutral-300",
   },
   reach: {
-    ring: "hover:border-cyan-400/40",
-    glow: "from-cyan-500/12",
+    ring: "hover:border-white/15",
+    glow: "from-blue-500/10",
     text: "text-gradient-reach",
-    dot: "bg-cyan-400",
-    icon: "text-cyan-400",
+    dot: "bg-blue-500",
+    icon: "text-neutral-300",
   },
   video: {
-    ring: "hover:border-purple-400/40",
-    glow: "from-purple-500/12",
+    ring: "hover:border-white/15",
+    glow: "from-blue-500/10",
     text: "text-gradient-video",
-    dot: "bg-purple-400",
-    icon: "text-purple-400",
+    dot: "bg-blue-500",
+    icon: "text-neutral-300",
   },
   ai: {
-    ring: "hover:border-indigo-400/40",
-    glow: "from-indigo-500/12",
+    ring: "hover:border-white/15",
+    glow: "from-blue-500/10",
     text: "text-gradient-ai",
-    dot: "bg-indigo-400",
-    icon: "text-indigo-400",
+    dot: "bg-blue-500",
+    icon: "text-neutral-300",
   },
 };
 
@@ -48,14 +48,14 @@ export function Pillars() {
           viewport={{ once: true }}
           className="text-center mb-16 max-w-3xl mx-auto"
         >
-          <div className="inline-flex items-center gap-2 rounded-full border border-sky-400/20 bg-sky-400/[0.07] px-3 py-1 text-xs uppercase tracking-wider text-sky-300 mb-4">
+          <div className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs uppercase tracking-wider text-neutral-400 mb-4">
             Mit csinálunk
           </div>
           <h2 className="font-display text-4xl md:text-6xl font-bold text-gradient mb-4">
             Négy terület, egy{" "}
             <span className="text-gradient-brand">csapat</span>
           </h2>
-          <p className="text-slate-400 text-base md:text-lg">
+          <p className="text-neutral-400 text-base md:text-lg">
             A cég a digitális térben akkor nő, ha mind a négy kör működik: van mit megtalálni,
             megtalálnak, jól nézel ki mozgóképen, és a háttér magától megy. Mind a négyben dolgozunk.
           </p>
@@ -82,7 +82,7 @@ export function Pillars() {
                   <span className="inline-flex size-11 items-center justify-center rounded-xl border border-white/10 bg-white/5">
                     <Icon className={`size-5 ${a.icon}`} />
                   </span>
-                  <span className="font-display text-sm font-bold text-slate-600">{p.num}</span>
+                  <span className="font-display text-sm font-bold text-neutral-600">{p.num}</span>
                 </div>
                 <span className={`relative z-10 font-display text-sm font-semibold mb-1 ${a.text}`}>
                   {p.tagline}
@@ -90,17 +90,17 @@ export function Pillars() {
                 <h3 className="relative z-10 font-display text-2xl font-bold text-white mb-2">
                   {p.title}
                 </h3>
-                <p className="relative z-10 text-sm text-slate-400 mb-5">{p.short}</p>
+                <p className="relative z-10 text-sm text-neutral-400 mb-5">{p.short}</p>
                 <ul className="relative z-10 mt-auto space-y-1.5">
                   {services.map((s) => (
                     <li key={s.slug}>
                       <Link
                         href={`/szolgaltatasok/${s.slug}`}
-                        className="group/link flex items-center gap-2 text-sm text-slate-300 hover:text-white transition-colors"
+                        className="group/link flex items-center gap-2 text-sm text-neutral-300 hover:text-white transition-colors"
                       >
                         <span className={`size-1.5 rounded-full ${a.dot}`} />
                         <span className="flex-1">{s.title}</span>
-                        <ArrowUpRight className="size-3.5 text-slate-600 transition group-hover/link:text-white group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5" />
+                        <ArrowUpRight className="size-3.5 text-neutral-600 transition group-hover/link:text-white group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5" />
                       </Link>
                     </li>
                   ))}

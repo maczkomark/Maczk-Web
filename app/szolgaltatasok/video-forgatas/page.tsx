@@ -98,12 +98,12 @@ export default function VideoForgatasPage() {
 
       <section className="py-16 bg-surface">
         <div className="max-w-3xl mx-auto px-4">
-          <div className="rounded-2xl border border-purple-400/25 bg-purple-400/[0.06] p-6 md:p-8">
+          <div className="rounded-2xl border border-white/15 bg-white/5 p-6 md:p-8">
             <div className="flex items-center gap-3 mb-3">
-              <Video className="size-6 text-purple-400" />
+              <Video className="size-6 text-neutral-300" />
               <h2 className="font-display text-2xl font-bold text-white">Minden, ami mozgókép</h2>
             </div>
-            <p className="text-slate-300 text-sm md:text-base leading-relaxed">
+            <p className="text-neutral-300 text-sm md:text-base leading-relaxed">
               A videózás nálunk nem kiegészítő szolgáltatás, hanem önálló terület: van
               technikánk, operatőrünk és utómunka-kapacitásunk hozzá. Attól, hogy weboldalt is
               építünk, még ugyanúgy kijövünk egy rendezvényre forgatni — sőt, ez éppen az előny:
@@ -121,7 +121,7 @@ export default function VideoForgatasPage() {
             <div className="max-w-6xl mx-auto px-4">
               <div className="flex items-center gap-3 mb-8">
                 <span className="inline-flex size-10 items-center justify-center rounded-xl border border-white/10 bg-white/5">
-                  <GroupIcon className="size-5 text-purple-400" />
+                  <GroupIcon className="size-5 text-neutral-300" />
                 </span>
                 <h2 className="font-display text-2xl md:text-3xl font-bold text-white">{g.title}</h2>
               </div>
@@ -131,11 +131,11 @@ export default function VideoForgatasPage() {
                   return (
                     <div
                       key={s.title}
-                      className="rounded-2xl border border-white/10 bg-panel p-6 transition hover:border-purple-400/30"
+                      className="rounded-2xl border border-white/10 bg-panel p-6 transition hover:border-white/15"
                     >
-                      <Icon className="size-6 text-purple-400 mb-3" />
+                      <Icon className="size-6 text-neutral-300 mb-3" />
                       <h3 className="font-display text-lg font-bold text-white mb-1">{s.title}</h3>
-                      <p className="text-sm text-slate-400">{s.desc}</p>
+                      <p className="text-sm text-neutral-400">{s.desc}</p>
                     </div>
                   );
                 })}
@@ -150,10 +150,10 @@ export default function VideoForgatasPage() {
         <div className="max-w-3xl mx-auto px-4">
           <div className="rounded-2xl border border-white/10 bg-panel p-6 md:p-8">
             <div className="flex items-center gap-3 mb-3">
-              <Camera className="size-6 text-purple-400" />
+              <Camera className="size-6 text-neutral-300" />
               <h2 className="font-display text-2xl font-bold text-white">És ha fotó is kell?</h2>
             </div>
-            <p className="text-slate-300 text-sm md:text-base leading-relaxed mb-4">
+            <p className="text-neutral-300 text-sm md:text-base leading-relaxed mb-4">
               A mozgókép a miénk, az állókép a partnerünké. A fotós munkát — esküvői, családi,
               céges és termékfotózást — a <strong className="text-white">Maczkó Fotó</strong> viszi.
               Ha mindkettő kell, elég egy helyre szólnod: összehangoljuk a két stábot, hogy ne
@@ -161,7 +161,7 @@ export default function VideoForgatasPage() {
             </p>
             <Link
               href="/partnerek"
-              className="inline-flex items-center gap-1.5 text-sm font-medium text-purple-300 hover:text-purple-200 transition"
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-neutral-400 hover:text-neutral-300 transition"
             >
               Partnereink <ArrowUpRight className="size-4" />
             </Link>
@@ -177,8 +177,8 @@ export default function VideoForgatasPage() {
           <ul className="space-y-3">
             {included.map((it) => (
               <li key={it} className="flex items-start gap-3 rounded-xl border border-white/5 bg-panel p-4">
-                <Check className="size-5 text-purple-400 flex-shrink-0 mt-0.5" />
-                <span className="text-slate-200">{it}</span>
+                <Check className="size-5 text-neutral-300 flex-shrink-0 mt-0.5" />
+                <span className="text-neutral-200">{it}</span>
               </li>
             ))}
           </ul>
@@ -190,13 +190,13 @@ export default function VideoForgatasPage() {
           <h2 className="font-display text-3xl md:text-5xl font-bold text-gradient text-center mb-4">
             Őszintén
           </h2>
-          <p className="text-center text-slate-400 mb-10">
+          <p className="text-center text-neutral-400 mb-10">
             A forgatás sok mindentől függ, amit nem mi irányítunk. Ezt vállaljuk — és ezt nem:
           </p>
           <div className="grid md:grid-cols-2 gap-4">
             <div className="rounded-2xl border border-emerald-500/20 bg-emerald-500/5 p-6">
               <h3 className="font-bold text-emerald-400 mb-3">Amit ígérünk</h3>
-              <ul className="space-y-2 text-sm text-slate-300">
+              <ul className="space-y-2 text-sm text-neutral-300">
                 <li className="flex gap-2"><Check className="size-4 text-emerald-400 flex-shrink-0 mt-0.5" /> Előre egyeztetett forgatókönyv és időbeosztás</li>
                 <li className="flex gap-2"><Check className="size-4 text-emerald-400 flex-shrink-0 mt-0.5" /> Tartalék technika — akkumulátor, kártya, mikroport</li>
                 <li className="flex gap-2"><Check className="size-4 text-emerald-400 flex-shrink-0 mt-0.5" /> Fix vállalt szállítási határidő az utómunkára</li>
@@ -206,7 +206,7 @@ export default function VideoForgatasPage() {
             </div>
             <div className="rounded-2xl border border-red-500/20 bg-red-500/5 p-6">
               <h3 className="font-bold text-red-400 mb-3">Amit NEM ígérünk</h3>
-              <ul className="space-y-2 text-sm text-slate-300">
+              <ul className="space-y-2 text-sm text-neutral-300">
                 <li>• Drónozást ott, ahol jogszabály vagy időjárás tiltja</li>
                 <li>• Kész anyagot másnapra (a jó vágás időbe telik)</li>
                 <li>• Csodát rossz fényviszonyokból, ha nincs mit világítani</li>

@@ -32,8 +32,8 @@ export default function KapcsolatPage() {
             const Icon = c.icon;
             const inner = (
               <>
-                <Icon className="size-5 text-sky-400 mb-3" />
-                <div className="text-xs uppercase tracking-wider text-slate-500 mb-1">{c.label}</div>
+                <Icon className="size-5 text-neutral-300 mb-3" />
+                <div className="text-xs uppercase tracking-wider text-neutral-500 mb-1">{c.label}</div>
                 <div className="text-white font-medium">{c.value}</div>
               </>
             );
@@ -41,7 +41,7 @@ export default function KapcsolatPage() {
               <a
                 key={c.label}
                 href={c.href}
-                className="rounded-2xl border border-white/10 bg-panel p-5 transition hover:border-sky-400/25 hover:bg-panel-strong"
+                className="rounded-2xl border border-white/10 bg-panel p-5 transition hover:border-white/20 hover:bg-panel-strong"
               >
                 {inner}
               </a>

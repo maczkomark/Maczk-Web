@@ -33,11 +33,11 @@ export default function SzolgaltatasokPage() {
               <Link
                 key={s.slug}
                 href={`/szolgaltatasok/${s.slug}`}
-                className="group rounded-2xl border border-white/10 bg-panel p-6 transition hover:border-sky-400/25 hover:bg-panel-strong"
+                className="group rounded-2xl border border-white/10 bg-panel p-6 transition hover:border-white/20 hover:bg-panel-strong"
               >
                 <h3 className="font-display text-xl font-bold text-white mb-2">{s.title}</h3>
-                <p className="text-sm text-slate-400 mb-4">{s.short}</p>
-                <span className="inline-flex items-center gap-1 text-sm text-sky-400 group-hover:gap-2 transition-all">
+                <p className="text-sm text-neutral-400 mb-4">{s.short}</p>
+                <span className="inline-flex items-center gap-1 text-sm text-neutral-300 group-hover:gap-2 transition-all">
                   Részletek <ArrowRight className="size-4" />
                 </span>
               </Link>

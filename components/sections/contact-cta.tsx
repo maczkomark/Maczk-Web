@@ -54,10 +54,10 @@ export function ContactCTA({ heading = "Kérj árajánlatot" }: { heading?: stri
           viewport={{ once: true }}
           className="text-center mb-8"
         >
-          <h2 className="font-display text-4xl md:text-6xl text-center bg-clip-text text-transparent bg-gradient-to-b from-slate-50 to-slate-400 font-bold">
+          <h2 className="font-display text-4xl md:text-6xl text-center bg-clip-text text-transparent bg-gradient-to-b from-neutral-50 to-neutral-400 font-bold">
             {heading}
           </h2>
-          <p className="text-slate-400 max-w-lg mx-auto my-4 text-base text-center">
+          <p className="text-neutral-400 max-w-lg mx-auto my-4 text-base text-center">
             Írd le pár sorban a projektet — 24 órán belül visszajelzünk egy konkrét árajánlattal és időtervvel.
           </p>
         </motion.div>
@@ -66,11 +66,11 @@ export function ContactCTA({ heading = "Kérj árajánlatot" }: { heading?: stri
           <motion.div
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
-            className="rounded-2xl border border-sky-400/25 bg-sky-400/[0.07] p-8 text-center"
+            className="rounded-2xl border border-white/10 bg-white/5 p-8 text-center"
           >
-            <CheckCircle2 className="size-12 text-sky-400 mx-auto mb-3" />
+            <CheckCircle2 className="size-12 text-neutral-300 mx-auto mb-3" />
             <h3 className="text-xl font-bold text-white mb-2">Köszönjük az üzenetet!</h3>
-            <p className="text-slate-300 text-sm">24 órán belül visszaírunk az árajánlattal.</p>
+            <p className="text-neutral-300 text-sm">24 órán belül visszaírunk az árajánlattal.</p>
           </motion.div>
         ) : (
           <form onSubmit={onSubmit} className="space-y-4 mt-2">
@@ -81,25 +81,25 @@ export function ContactCTA({ heading = "Kérj árajánlatot" }: { heading?: stri
                 name="name"
                 required
                 placeholder="Neved *"
-                className="w-full rounded-lg border border-white/10 bg-panel-strong px-4 py-3 text-sm text-white placeholder:text-slate-500 focus:border-sky-400/60 focus:outline-none focus:ring-1 focus:ring-sky-400/30 transition"
+                className="w-full rounded-lg border border-white/10 bg-panel-strong px-4 py-3 text-sm text-white placeholder:text-neutral-500 focus:border-blue-500/60 focus:outline-none focus:ring-1 focus:ring-blue-500/30 transition"
               />
               <input
                 name="email"
                 type="email"
                 required
                 placeholder="Email cím *"
-                className="w-full rounded-lg border border-white/10 bg-panel-strong px-4 py-3 text-sm text-white placeholder:text-slate-500 focus:border-sky-400/60 focus:outline-none focus:ring-1 focus:ring-sky-400/30 transition"
+                className="w-full rounded-lg border border-white/10 bg-panel-strong px-4 py-3 text-sm text-white placeholder:text-neutral-500 focus:border-blue-500/60 focus:outline-none focus:ring-1 focus:ring-blue-500/30 transition"
               />
             </div>
             <input
               name="phone"
               placeholder="Telefonszám (opcionális)"
-              className="w-full rounded-lg border border-white/10 bg-panel-strong px-4 py-3 text-sm text-white placeholder:text-slate-500 focus:border-sky-400/60 focus:outline-none focus:ring-1 focus:ring-sky-400/30 transition"
+              className="w-full rounded-lg border border-white/10 bg-panel-strong px-4 py-3 text-sm text-white placeholder:text-neutral-500 focus:border-blue-500/60 focus:outline-none focus:ring-1 focus:ring-blue-500/30 transition"
             />
             <select
               name="type"
               required
-              className="w-full rounded-lg border border-white/10 bg-panel-strong px-4 py-3 text-sm text-white focus:border-sky-400/60 focus:outline-none focus:ring-1 focus:ring-sky-400/30 transition"
+              className="w-full rounded-lg border border-white/10 bg-panel-strong px-4 py-3 text-sm text-white focus:border-blue-500/60 focus:outline-none focus:ring-1 focus:ring-blue-500/30 transition"
             >
               <option value="">Mire lenne szükséged? *</option>
               <option>Bemutatkozó weboldal</option>
@@ -117,7 +117,7 @@ export function ContactCTA({ heading = "Kérj árajánlatot" }: { heading?: stri
               required
               rows={5}
               placeholder="Mesélj a projektről... *"
-              className="w-full rounded-lg border border-white/10 bg-panel-strong px-4 py-3 text-sm text-white placeholder:text-slate-500 focus:border-sky-400/60 focus:outline-none focus:ring-1 focus:ring-sky-400/30 transition"
+              className="w-full rounded-lg border border-white/10 bg-panel-strong px-4 py-3 text-sm text-white placeholder:text-neutral-500 focus:border-blue-500/60 focus:outline-none focus:ring-1 focus:ring-blue-500/30 transition"
             />
             <button
               disabled={loading}
@@ -130,7 +130,7 @@ export function ContactCTA({ heading = "Kérj árajánlatot" }: { heading?: stri
               <span className="absolute inset-0 bg-[linear-gradient(110deg,transparent,rgba(255,255,255,0.4),transparent)] bg-[length:200%_100%] animate-shimmer" />
             </button>
             {error && <p className="text-center text-sm text-red-400">{error}</p>}
-            <p className="text-xs text-center text-slate-500">
+            <p className="text-xs text-center text-neutral-500">
               Az adataidat bizalmasan kezeljük, nem osztjuk meg harmadik féllel.
             </p>
           </form>

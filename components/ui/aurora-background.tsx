@@ -17,7 +17,7 @@ export const AuroraBackground = ({
     <main className="relative">
       <div
         className={cn(
-          "relative flex flex-col min-h-screen items-center justify-center bg-base text-slate-50 transition-bg overflow-hidden",
+          "relative flex flex-col min-h-screen items-center justify-center bg-base text-neutral-50 transition-bg overflow-hidden",
           className
         )}
         {...props}

@@ -37,11 +37,11 @@ export default function SeoPage() {
               return (
                 <div
                   key={s.title}
-                  className="rounded-2xl border border-white/10 bg-panel p-6 hover:border-cyan-400/30 transition"
+                  className="rounded-2xl border border-white/10 bg-panel p-6 hover:border-white/15 transition"
                 >
-                  <Icon className="size-6 text-cyan-400 mb-3" />
+                  <Icon className="size-6 text-neutral-300 mb-3" />
                   <h3 className="font-display text-lg font-bold text-white mb-1">{s.title}</h3>
-                  <p className="text-sm text-slate-400">{s.desc}</p>
+                  <p className="text-sm text-neutral-400">{s.desc}</p>
                 </div>
               );
             })}
@@ -53,13 +53,13 @@ export default function SeoPage() {
           <h2 className="font-display text-3xl md:text-5xl font-bold text-gradient text-center mb-4">
             Mit garantálunk és mit nem
           </h2>
-          <p className="text-center text-slate-400 mb-10">
+          <p className="text-center text-neutral-400 mb-10">
             Senki nem tud "garantált 1. helyet" ígérni. Akik mégis, hazudnak. Mi ezt garantáljuk:
           </p>
           <div className="grid md:grid-cols-2 gap-4">
             <div className="rounded-2xl border border-emerald-500/20 bg-emerald-500/5 p-6">
               <h3 className="font-bold text-emerald-400 mb-3">Amit ígérünk</h3>
-              <ul className="space-y-2 text-sm text-slate-300">
+              <ul className="space-y-2 text-sm text-neutral-300">
                 <li className="flex gap-2"><Check className="size-4 text-emerald-400 flex-shrink-0 mt-0.5" /> Technikailag tökéletes alap</li>
                 <li className="flex gap-2"><Check className="size-4 text-emerald-400 flex-shrink-0 mt-0.5" /> Releváns kulcsszó-stratégia</li>
                 <li className="flex gap-2"><Check className="size-4 text-emerald-400 flex-shrink-0 mt-0.5" /> 90+ PageSpeed</li>
@@ -69,7 +69,7 @@ export default function SeoPage() {
             </div>
             <div className="rounded-2xl border border-red-500/20 bg-red-500/5 p-6">
               <h3 className="font-bold text-red-400 mb-3">Amit NEM ígérünk</h3>
-              <ul className="space-y-2 text-sm text-slate-300">
+              <ul className="space-y-2 text-sm text-neutral-300">
                 <li>• "1 hét alatt 1. helyre" (lehetetlen)</li>
                 <li>• Black-hat technikák (büntetést kapsz)</li>
                 <li>• Mindenre garantált rangsor</li>

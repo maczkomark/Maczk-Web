@@ -47,10 +47,10 @@ export const BackgroundBeams = React.memo(({ className }: { className?: string }
                 delay: Math.random() * 10,
               }}
             >
-              <stop stopColor="#22D3EE" stopOpacity="0" />
-              <stop stopColor="#22D3EE" />
+              <stop stopColor="#93C5FD" stopOpacity="0" />
+              <stop stopColor="#93C5FD" />
               <stop offset="32.5%" stopColor="#3B82F6" />
-              <stop offset="100%" stopColor="#1D4ED8" stopOpacity="0" />
+              <stop offset="100%" stopColor="#1E3A8A" stopOpacity="0" />
             </motion.linearGradient>
           ))}
           <radialGradient

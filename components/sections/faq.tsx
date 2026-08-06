@@ -75,12 +75,12 @@ export function Faq() {
           viewport={{ once: true }}
           className="text-center mb-12"
         >
-          <div className="inline-flex items-center gap-2 rounded-full border border-sky-400/20 bg-sky-400/[0.07] px-3 py-1 text-xs uppercase tracking-wider text-sky-300 mb-4">
+          <div className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs uppercase tracking-wider text-neutral-400 mb-4">
             GYIK
           </div>
           <h2 className="font-display text-4xl md:text-6xl font-bold text-gradient">Gyakori kérdések</h2>
         </motion.div>
-        <Accordion type="single" collapsible className="text-slate-200">
+        <Accordion type="single" collapsible className="text-neutral-200">
           {faqs.map((f, i) => (
             <AccordionItem key={i} value={`item-${i}`}>
               <AccordionTrigger className="text-base md:text-lg">{f.q}</AccordionTrigger>

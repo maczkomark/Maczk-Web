@@ -17,40 +17,40 @@ const WHAT_WE_DO = [
     icon: MonitorSmartphone,
     title: "Weboldal & webáruház",
     desc: "Gyors, mobilbarát oldal, ami érdeklődőt hoz.",
-    ring: "group-hover:border-blue-400/50",
-    tint: "text-blue-400",
-    glow: "from-blue-500/15",
+    ring: "group-hover:border-white/15",
+    tint: "text-neutral-300",
+    glow: "from-blue-500/10",
   },
   {
     icon: Radar,
     title: "SEO, GEO & hirdetés",
     desc: "Hogy megtaláljanak — Google-ben és az AI-ban.",
-    ring: "group-hover:border-cyan-400/50",
-    tint: "text-cyan-400",
-    glow: "from-cyan-500/15",
+    ring: "group-hover:border-white/15",
+    tint: "text-neutral-300",
+    glow: "from-blue-500/10",
   },
   {
     icon: Video,
     title: "Videó & forgatás",
     desc: "Rendezvény, drón, 360° — operatőrrel, kész vágással.",
-    ring: "group-hover:border-purple-400/50",
-    tint: "text-purple-400",
-    glow: "from-purple-500/15",
+    ring: "group-hover:border-white/15",
+    tint: "text-neutral-300",
+    glow: "from-blue-500/10",
   },
   {
     icon: Bot,
     title: "AI & automatizálás",
     desc: "Az ismétlődő munkát a gép csinálja helyettetek.",
-    ring: "group-hover:border-indigo-400/50",
-    tint: "text-indigo-400",
-    glow: "from-indigo-500/15",
+    ring: "group-hover:border-white/15",
+    tint: "text-neutral-300",
+    glow: "from-blue-500/10",
   },
 ];
 
 export function Hero() {
   return (
     <AuroraBackground className="min-h-[100svh]">
-      <Spotlight className="-top-40 left-0 md:left-60 md:-top-20" fill="#7dd3fc" />
+      <Spotlight className="-top-40 left-0 md:left-60 md:-top-20" fill="#C2C6D0" />
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
         <Meteors number={14} />
       </div>
@@ -65,9 +65,9 @@ export function Hero() {
           initial={{ opacity: 0, scale: 0.96 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ delay: 0.08 }}
-          className="inline-flex items-center gap-2 rounded-full border border-sky-400/20 bg-sky-400/[0.07] px-4 py-1.5 text-sm text-sky-100/90 backdrop-blur-sm"
+          className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-1.5 text-sm text-neutral-300 backdrop-blur-sm"
         >
-          <MapPin className="size-3.5 text-sky-400" />
+          <MapPin className="size-3.5 text-neutral-300" />
           Digitális csapat vállalkozásoknak · Szombathely és országosan
         </motion.div>
 
@@ -84,7 +84,7 @@ export function Hero() {
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.16 }}
-          className="max-w-2xl text-base text-slate-300/90 md:text-lg"
+          className="max-w-2xl text-base text-neutral-300/90 md:text-lg"
         >
           Megépítjük az online jelenlétedet, megtaláltatunk a Google-ben és az AI-keresőkben,
           videóra vesszük, ami fontos, és automatizáljuk az ismétlődő munkát — egy partnerrel,
@@ -110,7 +110,7 @@ export function Hero() {
                 />
                 <Icon className={`relative z-10 mb-2.5 size-5 ${item.tint}`} />
                 <div className="relative z-10 font-display text-sm font-bold text-white">{item.title}</div>
-                <p className="relative z-10 mt-1 text-xs leading-relaxed text-slate-400">{item.desc}</p>
+                <p className="relative z-10 mt-1 text-xs leading-relaxed text-neutral-400">{item.desc}</p>
               </div>
             );
           })}
@@ -142,7 +142,7 @@ export function Hero() {
         >
           <Link
             href="/arkalkulator"
-            className="group inline-flex items-center gap-2 rounded-full border border-sky-400/25 bg-sky-400/[0.08] px-4 py-1.5 text-sm font-medium text-sky-200 transition hover:bg-sky-400/[0.14]"
+            className="group inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-1.5 text-sm font-medium text-neutral-300 transition hover:bg-white/[0.08]"
           >
             <BadgePercent className="size-4" />
             Akár ingyenes weboldal — ha nálunk hostolod
@@ -154,10 +154,10 @@ export function Hero() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 0.48 }}
-          className="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs text-slate-400"
+          className="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs text-neutral-400"
         >
           <span className="flex items-center gap-2">
-            <span className="size-2 animate-pulse rounded-full bg-sky-400" /> Új projekteket fogadunk
+            <span className="size-2 animate-pulse rounded-full bg-blue-500" /> Új projekteket fogadunk
           </span>
           <span>24h válaszidő</span>
           <span>PageSpeed 95+</span>

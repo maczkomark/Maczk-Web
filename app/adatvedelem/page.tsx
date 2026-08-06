@@ -20,9 +20,9 @@ export default function AdatvedelemPage() {
         subtitle="Átláthatóan arról, milyen adatokat és sütiket használ az oldal — és hogyan rendelkezhetsz róluk."
       />
       <section className="py-16 bg-base">
-        <div className="max-w-3xl mx-auto px-4 space-y-10 text-slate-300">
+        <div className="max-w-3xl mx-auto px-4 space-y-10 text-neutral-300">
           <div className="rounded-2xl border border-white/10 bg-panel p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <p className="text-sm text-slate-300">
+            <p className="text-sm text-neutral-300">
               Bármikor megnézheted vagy megváltoztathatod a süti-hozzájárulásodat:
             </p>
             <CookieSettingsButton />
@@ -32,7 +32,7 @@ export default function AdatvedelemPage() {
             <h2 className="font-display text-2xl font-bold text-white mb-3">Az adatkezelő</h2>
             <p className="text-sm leading-relaxed">
               {SITE.name} — {SITE.city}, {SITE.region}, {SITE.country}. Elérhetőség:{" "}
-              <a href={`mailto:${SITE.email}`} className="text-sky-400 hover:underline">{SITE.email}</a>,{" "}
+              <a href={`mailto:${SITE.email}`} className="text-neutral-300 hover:underline">{SITE.email}</a>,{" "}
               {SITE.phone}.
             </p>
           </div>
@@ -84,10 +84,10 @@ export default function AdatvedelemPage() {
             <p className="text-sm leading-relaxed">
               A GDPR alapján jogod van tájékoztatáshoz, hozzáféréshez, helyesbítéshez, törléshez és
               a hozzájárulás visszavonásához. Kérdés esetén írj a{" "}
-              <a href={`mailto:${SITE.email}`} className="text-sky-400 hover:underline">{SITE.email}</a>{" "}
+              <a href={`mailto:${SITE.email}`} className="text-neutral-300 hover:underline">{SITE.email}</a>{" "}
               címre.
             </p>
-            <p className="text-xs text-slate-500 mt-4">
+            <p className="text-xs text-neutral-500 mt-4">
               Ez a tájékoztató általános jellegű; a konkrét, teljes adatkezelési szabályzatot érdemes a
               vállalkozás adataival kiegészíteni.
             </p>

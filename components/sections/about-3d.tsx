@@ -14,7 +14,7 @@ export function About3D() {
           viewport={{ once: true }}
           className="text-center mb-12 max-w-3xl mx-auto"
         >
-          <div className="inline-flex items-center gap-2 rounded-full border border-sky-400/20 bg-sky-400/[0.07] px-3 py-1 text-xs uppercase tracking-wider text-sky-300 mb-4">
+          <div className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs uppercase tracking-wider text-neutral-400 mb-4">
             Rólunk
           </div>
           <h2 className="font-display text-4xl md:text-6xl font-bold text-gradient">
@@ -22,18 +22,18 @@ export function About3D() {
           </h2>
         </motion.div>
         <Card className="w-full h-auto md:h-[500px] bg-surface/95 relative overflow-hidden">
-          <Spotlight className="-top-40 left-0 md:left-60 md:-top-20" fill="#7dd3fc" />
+          <Spotlight className="-top-40 left-0 md:left-60 md:-top-20" fill="#C2C6D0" />
           <div className="flex h-full flex-col md:flex-row">
             <div className="flex-1 p-8 md:p-12 relative z-10 flex flex-col justify-center">
-              <h3 className="text-3xl md:text-4xl font-bold bg-clip-text text-transparent bg-gradient-to-b from-slate-50 to-slate-400 mb-4">
+              <h3 className="text-3xl md:text-4xl font-bold bg-clip-text text-transparent bg-gradient-to-b from-neutral-50 to-neutral-400 mb-4">
                 Nem „csak" weboldalt építünk.
               </h3>
-              <p className="text-slate-300 max-w-lg mb-3">
+              <p className="text-neutral-300 max-w-lg mb-3">
                 Abban segítünk, hogy a vállalkozásod belépjen és növekedjen a digitális térben:
                 weboldaltól és webáruháztól a Google/Meta hirdetésig, a kereső- és AI-láthatóságig,
                 és az AI beépítéséig a mindennapjaitokba.
               </p>
-              <p className="text-slate-400 text-sm max-w-lg">
+              <p className="text-neutral-400 text-sm max-w-lg">
                 Kis, összeszokott csapat vagyunk — egy felelős kontaktszemély, nem ügyfélszolgálati
                 sorszám. A technológiát fordítjuk le a gyakorlatra: konkrét, működő megoldások,
                 magyarul, érthetően, határidőre.

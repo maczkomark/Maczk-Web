@@ -51,11 +51,11 @@ export default function WeboldalKeszitesPage() {
               return (
                 <div
                   key={f.title}
-                  className="rounded-2xl border border-white/10 bg-panel p-6 hover:border-blue-400/30 transition"
+                  className="rounded-2xl border border-white/10 bg-panel p-6 hover:border-white/15 transition"
                 >
-                  <Icon className="size-6 text-blue-400 mb-3" />
+                  <Icon className="size-6 text-neutral-300 mb-3" />
                   <h3 className="font-display text-lg font-bold text-white mb-1">{f.title}</h3>
-                  <p className="text-sm text-slate-400">{f.desc}</p>
+                  <p className="text-sm text-neutral-400">{f.desc}</p>
                 </div>
               );
             })}
@@ -70,8 +70,8 @@ export default function WeboldalKeszitesPage() {
           <ul className="space-y-3">
             {includes.map((it) => (
               <li key={it} className="flex items-start gap-3 rounded-xl border border-white/5 bg-panel p-4">
-                <Check className="size-5 text-sky-400 flex-shrink-0 mt-0.5" />
-                <span className="text-slate-200">{it}</span>
+                <Check className="size-5 text-neutral-300 flex-shrink-0 mt-0.5" />
+                <span className="text-neutral-200">{it}</span>
               </li>
             ))}
           </ul>

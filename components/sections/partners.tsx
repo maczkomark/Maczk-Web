@@ -10,16 +10,16 @@ const ICONS: Record<string, typeof Camera> = {
 
 const ACCENT: Record<string, { ring: string; icon: string; dot: string; glow: string }> = {
   brand: {
-    ring: "hover:border-blue-400/40",
-    icon: "text-blue-400",
-    dot: "bg-blue-400",
-    glow: "from-blue-500/12",
+    ring: "hover:border-white/15",
+    icon: "text-neutral-300",
+    dot: "bg-blue-500",
+    glow: "from-blue-500/10",
   },
   video: {
-    ring: "hover:border-purple-400/40",
-    icon: "text-purple-400",
-    dot: "bg-purple-400",
-    glow: "from-purple-500/12",
+    ring: "hover:border-white/15",
+    icon: "text-neutral-300",
+    dot: "bg-blue-500",
+    glow: "from-blue-500/10",
   },
 };
 
@@ -41,11 +41,11 @@ export function Partners({
           viewport={{ once: true }}
           className="text-center mb-12 max-w-2xl mx-auto"
         >
-          <div className="inline-flex items-center gap-2 rounded-full border border-sky-400/20 bg-sky-400/[0.07] px-3 py-1 text-xs uppercase tracking-wider text-sky-300 mb-4">
+          <div className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs uppercase tracking-wider text-neutral-400 mb-4">
             <Handshake className="size-3" /> Együttműködés
           </div>
           <h2 className="font-display text-3xl md:text-5xl font-bold text-gradient mb-4">{heading}</h2>
-          <p className="text-slate-400 text-base">{subheading}</p>
+          <p className="text-neutral-400 text-base">{subheading}</p>
         </motion.div>
 
         <div className="grid md:grid-cols-2 gap-5">
@@ -71,15 +71,15 @@ export function Partners({
                   <span className="inline-flex size-11 items-center justify-center rounded-xl border border-white/10 bg-white/5">
                     <Icon className={`size-5 ${a.icon}`} />
                   </span>
-                  <span className="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs uppercase tracking-wider text-slate-400">
+                  <span className="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs uppercase tracking-wider text-neutral-400">
                     {p.role}
                   </span>
                 </div>
                 <h3 className="relative z-10 font-display text-2xl font-bold text-white mb-2">{p.name}</h3>
-                <p className="relative z-10 text-sm text-slate-400 mb-5">{p.short}</p>
+                <p className="relative z-10 text-sm text-neutral-400 mb-5">{p.short}</p>
                 <ul className="relative z-10 mb-6 space-y-1.5">
                   {p.handles.map((h) => (
-                    <li key={h} className="flex items-center gap-2 text-sm text-slate-300">
+                    <li key={h} className="flex items-center gap-2 text-sm text-neutral-300">
                       <span className={`size-1.5 rounded-full ${a.dot}`} />
                       {h}
                     </li>

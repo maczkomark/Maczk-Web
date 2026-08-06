@@ -31,13 +31,13 @@ export default function RolunkPage() {
       />
       <section className="relative py-16 bg-base">
         <div className="max-w-4xl mx-auto px-4">
-          <p className="text-lg text-slate-300 leading-relaxed">
+          <p className="text-lg text-neutral-300 leading-relaxed">
             Abban segítünk, hogy a vállalkozásod belépjen és növekedjen a digitális térben. Ez ma már
             jóval több, mint egy weboldal: hozzátartozik, hogy megtaláljanak a Google-ön és az
             AI-keresőkben, hogy a hirdetéseid valódi érdeklődőket hozzanak, és hogy az ismétlődő
             munkát a gép vegye le a válladról.
           </p>
-          <p className="text-slate-400 leading-relaxed mt-4">
+          <p className="text-neutral-400 leading-relaxed mt-4">
             Kis, összeszokott csapatként dolgozunk: nem küldünk át junior fejlesztőhöz, és nem
             outsource-olunk tengerentúlra. A célunk mindig az, hogy a digitális jelenléted ne dísz
             legyen, hanem <em>üzleti eszköz</em>: ami elad, időt szabadít fel és növeli a céged. A
@@ -55,9 +55,9 @@ export default function RolunkPage() {
           <div className="grid md:grid-cols-2 gap-6">
             {values.map((v) => (
               <div key={v.title} className="rounded-2xl border border-white/10 bg-panel p-6">
-                <Check className="size-5 text-sky-400 mb-3" />
+                <Check className="size-5 text-neutral-300 mb-3" />
                 <h3 className="font-semibold text-white text-lg mb-1">{v.title}</h3>
-                <p className="text-slate-400 text-sm">{v.desc}</p>
+                <p className="text-neutral-400 text-sm">{v.desc}</p>
               </div>
             ))}
           </div>
@@ -65,7 +65,7 @@ export default function RolunkPage() {
       </section>
 
       {/* Alapító — a személyes szál egyetlen, dedikált helye az oldalon. */}
-      <section className="relative py-20 bg-surface border-y border-sky-400/10">
+      <section className="relative py-20 bg-surface border-y border-white/10">
         <div className="max-w-3xl mx-auto px-4">
           <div className="rounded-3xl border border-white/10 bg-panel p-8 md:p-10">
             <div className="flex items-center gap-4 mb-5">
@@ -73,12 +73,12 @@ export default function RolunkPage() {
                 MM
               </span>
               <div>
-                <div className="text-xs uppercase tracking-wider text-sky-300">Alapító</div>
+                <div className="text-xs uppercase tracking-wider text-neutral-400">Alapító</div>
                 <div className="font-display text-xl font-bold text-white">{SITE.founder}</div>
               </div>
             </div>
-            <Quote className="size-5 text-sky-400/60 mb-2" />
-            <p className="text-slate-300 leading-relaxed">
+            <Quote className="size-5 text-neutral-500 mb-2" />
+            <p className="text-neutral-300 leading-relaxed">
               „Azért indítottam el az MM Digitalt, mert azt láttam, hogy a kis- és mikrovállalkozások
               vagy túl drága ügynökségekhez kerülnek, vagy magukra maradnak. Mi a kettő között
               vagyunk: érthető nyelven, valós áron, kézzelfogható eredményekkel dolgozunk — és
