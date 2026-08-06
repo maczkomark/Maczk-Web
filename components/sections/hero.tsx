@@ -1,6 +1,6 @@
 "use client";
 import { motion } from "framer-motion";
-import { ArrowRight, BadgePercent, Bot, MapPin, Radar, MonitorSmartphone } from "lucide-react";
+import { ArrowRight, BadgePercent, Bot, MapPin, Radar, MonitorSmartphone, Video } from "lucide-react";
 import Link from "next/link";
 import { AuroraBackground } from "@/components/ui/aurora-background";
 import { Spotlight } from "@/components/ui/spotlight";
@@ -28,6 +28,14 @@ const WHAT_WE_DO = [
     ring: "group-hover:border-cyan-400/50",
     tint: "text-cyan-400",
     glow: "from-cyan-500/15",
+  },
+  {
+    icon: Video,
+    title: "Videó & forgatás",
+    desc: "Rendezvény, drón, 360° — operatőrrel, kész vágással.",
+    ring: "group-hover:border-purple-400/50",
+    tint: "text-purple-400",
+    glow: "from-purple-500/15",
   },
   {
     icon: Bot,
@@ -63,11 +71,13 @@ export function Hero() {
           Digitális csapat vállalkozásoknak · Szombathely és országosan
         </motion.div>
 
-        <h1 className="font-display text-[2.6rem] leading-[1.05] font-bold tracking-tight sm:text-6xl lg:text-7xl">
+        {/* A tördelés szándékosan kézi: négy szolgáltatásnév automatikus tördeléssel
+            csúnyán szakadna szét, és pont a felismerhetőséget rontaná el. */}
+        <h1 className="font-display text-[2.5rem] leading-[1.06] font-bold tracking-tight sm:text-5xl lg:text-6xl">
           <span className="block bg-gradient-to-b from-white to-white/70 bg-clip-text text-transparent">
-            Weboldal, hirdetés és AI
+            Weboldal, videó, hirdetés
           </span>
-          <span className="mt-1 block text-gradient-brand">egy csapattól.</span>
+          <span className="mt-1 block text-gradient-brand">és AI — egy csapattól.</span>
         </h1>
 
         <motion.p
@@ -76,8 +86,9 @@ export function Hero() {
           transition={{ delay: 0.16 }}
           className="max-w-2xl text-base text-slate-300/90 md:text-lg"
         >
-          Megépítjük a vállalkozásod online jelenlétét, megtaláltatunk a Google-ben és az
-          AI-keresőkben, és automatizáljuk az ismétlődő munkát — egy partnerrel, érthetően, határidőre.
+          Megépítjük az online jelenlétedet, megtaláltatunk a Google-ben és az AI-keresőkben,
+          videóra vesszük, ami fontos, és automatizáljuk az ismétlődő munkát — egy partnerrel,
+          érthetően, határidőre.
         </motion.p>
 
         {/* A 3 másodperces üzenet lényege: mit kapsz, egy pillantásra. */}
@@ -85,7 +96,7 @@ export function Hero() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.24 }}
-          className="mt-2 grid w-full gap-3 sm:grid-cols-3"
+          className="mt-2 grid w-full gap-3 sm:grid-cols-2 lg:grid-cols-4"
         >
           {WHAT_WE_DO.map((item) => {
             const Icon = item.icon;

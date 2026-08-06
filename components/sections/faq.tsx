@@ -33,11 +33,23 @@ const faqs = [
   },
   {
     q: "Csak weboldalt készítetek, vagy mást is?",
-    a: "Sokkal többet. A céged teljes digitális fejlődésében segítünk: weboldal és webáruház, SEO és AI-keresős láthatóság (GEO), Google Cégprofil, Google és Meta (Facebook/Instagram) hirdetések, valamint AI-automatizálás és AI-betanítás. Tekints ránk a vállalkozásod digitális csapataként.",
+    a: "Sokkal többet. A céged teljes digitális fejlődésében segítünk: weboldal és webáruház, SEO és AI-keresős láthatóság (GEO), Google Cégprofil, Google és Meta (Facebook/Instagram) hirdetések, videózás és forgatás (rendezvény, céges anyag, esküvő, drón, 360°), valamint AI-automatizálás és AI-betanítás. Tekints ránk a vállalkozásod digitális csapataként.",
   },
   {
     q: "Kikkel fogok dolgozni?",
     a: "Kis, összeszokott csapat vagyunk, és minden projekthez egy felelős kontaktszemélyt rendelünk — vele beszélsz végig, nem kell újra és újra elmagyaráznod a projektet. A háttérben a megfelelő szakember dolgozik az adott feladaton (fejlesztés, hirdetés, AI).",
+  },
+  {
+    q: "Videózni is tudtok, vagy csak weboldalt csináltok?",
+    a: "Videózunk is — ez nálunk önálló terület, nem kiegészítés. Rendezvényvideó és aftermovie, céges bemutatkozó film, interjú, esküvői videó, drón- és 360°-felvétel, reklám- és termékvideó, valamint vertikális rövidvideó (Reels, TikTok, Shorts). Operatőrrel megyünk ki, és a kész vágást is mi adjuk. Az előny, hogy a kész anyag rögtön ott landol, ahol dolgozik: a weboldaladon és a hirdetéseidben.",
+  },
+  {
+    q: "Mi a különbség az MM Digital és a Maczkó Fotó között?",
+    a: "Egyszerű a szabály: ami mozgókép, az az MM Digital, ami állókép, az a Maczkó Fotó. A Maczkó Fotó a fotós partnerünk — esküvői, családi, céges és termékfotózás. Minden videós munka, az esküvői videót is beleértve, nálunk marad. Ha egy eseményre fotó és videó is kell, elég egy helyre szólnod: összehangoljuk a két stábot, hogy ne lógjanak egymás képébe a helyszínen.",
+  },
+  {
+    q: "Mennyibe kerül egy videó?",
+    a: "A videós árakat nem lehet listaárazni, mert a helyszíntől, a forgatási időtől, a kameraállások számától és a vágás hosszától függenek — egy fél napos rendezvény és egy több napos forgatás nem ugyanaz a nagyságrend. Ezért a videós tételek az árkalkulátorban egyedi árazásúak: jelöld be, ami kell, és 24 órán belül küldünk konkrét ajánlatot.",
   },
   {
     q: "Mit jelent az AI-automatizálás egy kis cégnek?",

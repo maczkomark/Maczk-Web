@@ -1,10 +1,10 @@
 "use client";
 import { motion } from "framer-motion";
 import Link from "next/link";
-import { ArrowUpRight, MonitorSmartphone, Radar, Bot } from "lucide-react";
+import { ArrowUpRight, MonitorSmartphone, Radar, Video, Bot } from "lucide-react";
 import { PILLARS, SERVICES } from "@/lib/utils";
 
-const ICONS = { jelenlet: MonitorSmartphone, lathatosag: Radar, ai: Bot } as const;
+const ICONS = { jelenlet: MonitorSmartphone, lathatosag: Radar, video: Video, ai: Bot } as const;
 
 const ACCENT: Record<string, { ring: string; glow: string; text: string; dot: string; icon: string }> = {
   brand: {
@@ -20,6 +20,13 @@ const ACCENT: Record<string, { ring: string; glow: string; text: string; dot: st
     text: "text-gradient-reach",
     dot: "bg-cyan-400",
     icon: "text-cyan-400",
+  },
+  video: {
+    ring: "hover:border-purple-400/40",
+    glow: "from-purple-500/12",
+    text: "text-gradient-video",
+    dot: "bg-purple-400",
+    icon: "text-purple-400",
   },
   ai: {
     ring: "hover:border-indigo-400/40",
@@ -45,16 +52,16 @@ export function Pillars() {
             Mit csinálunk
           </div>
           <h2 className="font-display text-4xl md:text-6xl font-bold text-gradient mb-4">
-            Három terület, egy{" "}
+            Négy terület, egy{" "}
             <span className="text-gradient-brand">csapat</span>
           </h2>
           <p className="text-slate-400 text-base md:text-lg">
-            A cég a digitális térben akkor nő, ha mindhárom kör működik: van mit
-            megtalálni, megtalálnak, és a háttér magától megy. Mindháromban dolgozunk.
+            A cég a digitális térben akkor nő, ha mind a négy kör működik: van mit megtalálni,
+            megtalálnak, jól nézel ki mozgóképen, és a háttér magától megy. Mind a négyben dolgozunk.
           </p>
         </motion.div>
 
-        <div className="grid md:grid-cols-3 gap-5">
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {PILLARS.map((p, i) => {
             const Icon = ICONS[p.id];
             const a = ACCENT[p.accent];

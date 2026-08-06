@@ -9,9 +9,9 @@ export const SITE = {
   name: "MM Digital",
   /** Az alapító — kizárólag a /rolunk oldal alapító-blokkjában jelenítjük meg. */
   founder: "Maczkó Márk",
-  tagline: "Weboldal, hirdetés és AI — egy csapattól.",
+  tagline: "Weboldal, videó, hirdetés és AI — egy csapattól.",
   description:
-    "Az MM Digital digitális csapat vállalkozásoknak: weboldalt és webáruházat építünk, megtaláltatunk a Google-ben és az AI-keresőkben, hirdetünk helyetted, és automatizáljuk az ismétlődő munkát. Szombathely és Vas vármegye — országosan online.",
+    "Az MM Digital digitális csapat vállalkozásoknak: weboldalt és webáruházat építünk, megtaláltatunk a Google-ben és az AI-keresőkben, hirdetünk helyetted, rendezvényt és céges anyagot videózunk (drón, 360°), és automatizáljuk az ismétlődő munkát. Szombathely és Vas vármegye — országosan online.",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://mmdigital.hu",
   email: "info@maczkoweb.hu",
   phone: "+36 20 408 7765",
@@ -21,11 +21,12 @@ export const SITE = {
 };
 
 /**
- * Három pillér — az ernyő-küldetés ("segítünk a cégeknek digitálisan
+ * Négy pillér — az ernyő-küldetés ("segítünk a cégeknek digitálisan
  * növekedni és integrálni az AI-t") lebontása.
  *
- * Az `accent` kulcsok végig a projektben ugyanazt a három színcsatornát
- * jelentik (lásd globals.css): brand = kék, reach = cián/teal, ai = indigó.
+ * Az `accent` kulcsok végig a projektben ugyanazt a négy színcsatornát
+ * jelentik (lásd globals.css): brand = kék, reach = cián/teal,
+ * video = ibolya/magenta, ai = indigó.
  */
 export const PILLARS = [
   {
@@ -47,8 +48,17 @@ export const PILLARS = [
     services: ["seo", "geo-lathatosag", "hirdetes"],
   },
   {
-    id: "ai",
+    id: "video",
     num: "03",
+    title: "Videó & tartalom",
+    tagline: "Megmutatjuk",
+    short: "Rendezvény- és céges videó, drón- és 360°-felvétel, reklám- és közösségimédia-tartalom — forgatástól a kész vágásig.",
+    accent: "video", // ibolya / magenta
+    services: ["video-forgatas"],
+  },
+  {
+    id: "ai",
+    num: "04",
     title: "AI & automatizálás",
     tagline: "Automatizáljuk",
     short: "Beüzemelt automatizálások és AI-betanítás — az ismétlődő munkát a gép végzi, ti a szakmátokra koncentráltok.",
@@ -62,11 +72,37 @@ export const NAV = [
   { href: "/szolgaltatasok", label: "Szolgáltatások" },
   { href: "/arkalkulator", label: "Árkalkulátor" },
   { href: "/munkaink", label: "Munkáink" },
+  { href: "/partnerek", label: "Partnereink" },
   { href: "/folyamat", label: "Folyamat" },
   { href: "/rolunk", label: "Rólunk" },
   { href: "/blog", label: "Blog" },
   { href: "/gyik", label: "GYIK" },
   { href: "/kapcsolat", label: "Kapcsolat" },
+];
+
+/**
+ * Partnerek — külön cégek/márkák, amikkel együtt dolgozunk. Szándékosan
+ * elkülönül a portfóliótól: a portfólió elkészült munka, ez tartós kapcsolat.
+ */
+export const PARTNERS = [
+  {
+    name: "Maczkó Fotó",
+    url: "https://maczkofoto.hu",
+    role: "Fotózás",
+    short:
+      "Esküvői, családi és céges fotózás. Ha a projekthez állókép is kell, a fotós munkát a Maczkó Fotó viszi — a videó és az utómunka nálunk marad.",
+    handles: ["Esküvői fotózás", "Családi és portréfotózás", "Céges és termékfotó", "Helyszíni fotózás weboldalhoz"],
+    accent: "video",
+  },
+  {
+    name: "Multipro Group",
+    url: "https://multiprogroup.hu",
+    role: "Rendezvények",
+    short:
+      "Rendezvényszervező partnerünk. Ha náluk forgatás kell, minket hívnak — így a technikai lebonyolítás és a videós anyag egy kézben marad.",
+    handles: ["Rendezvényszervezés", "Helyszíni lebonyolítás", "Közös rendezvényvideós munkák"],
+    accent: "brand",
+  },
 ];
 
 export const SERVICES = [
@@ -109,6 +145,15 @@ export const SERVICES = [
     keywords: "Google Ads, Meta Ads, Facebook hirdetés, Instagram hirdetés, PPC, online hirdetés kezelés",
     pillar: "lathatosag",
     accent: "reach",
+  },
+  {
+    slug: "video-forgatas",
+    title: "Videózás & forgatás",
+    short: "Rendezvény-, céges és esküvői videó, drón- és 360°-felvétel, reklám- és social tartalom — operatőrrel, kész vágással.",
+    keywords:
+      "videós, rendezvényvideó, céges videó, esküvői videós, drónvideó, 360 fokos videó, operatőr, aftermovie, reklámfilm, videó forgatás Szombathely",
+    pillar: "video",
+    accent: "video",
   },
   {
     slug: "ai-automatizalas",

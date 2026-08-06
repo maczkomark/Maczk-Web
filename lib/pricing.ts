@@ -15,7 +15,7 @@ export type PriceItem = {
 export type PriceGroup = {
   id: string;
   title: string;
-  accent: "brand" | "reach" | "ai" | "neutral";
+  accent: "brand" | "reach" | "video" | "ai" | "neutral";
   hint?: string;
   items: PriceItem[];
 };
@@ -40,7 +40,7 @@ export const GROUPS: PriceGroup[] = [
     accent: "brand",
     items: [
       { id: "logo", name: "Logó tervezés", once: 26300 },
-      { id: "foto", name: "Fotózás (helyszíni)", once: 60000 },
+      { id: "foto", name: "Fotózás (helyszíni)", once: 60000, hint: "Állóképes anyag a weboldalhoz — partnerünk, a Maczkó Fotó kivitelezésében" },
       { id: "blog", name: "Blog modul", once: 18800 },
       { id: "foglalas", name: "Foglalási rendszer", once: 67500, monthly: 4500 },
       { id: "hirlevel", name: "Hírlevél integráció (Mailchimp)", once: 18800, monthly: 1000 },
@@ -69,6 +69,23 @@ export const GROUPS: PriceGroup[] = [
       { id: "geo-audit", name: "GEO alap audit + beállítás (AI-keresős láthatóság)", once: 45000 },
       { id: "geo-llms", name: "llms.txt + AI-olvasható FAQ blokkok", once: 18000 },
       { id: "geo-havi", name: "Havi GEO monitoring + frissítés", monthly: 8000 },
+    ],
+  },
+  {
+    id: "video",
+    title: "Videózás & forgatás",
+    accent: "video",
+    hint: "A videós tételek ára a helyszíntől, a forgatási időtől és a vágás hosszától függ, ezért mindegyik egyedi árazású — jelöld be, ami kell, és konkrét ajánlatot küldünk 24 órán belül.",
+    items: [
+      { id: "video-rendezveny", name: "Rendezvényvideó / aftermovie", custom: true, hint: "Konferencia, gála, céges nap, fesztivál — összefoglaló vagy teljes dokumentáció" },
+      { id: "video-ceges", name: "Céges bemutatkozó film", custom: true, hint: "Imázsfilm a weboldalra és a tárgyalóba" },
+      { id: "video-interju", name: "Interjú / riport / ügyfélvélemény", custom: true, hint: "Külön mikroporttal, tiszta hanggal" },
+      { id: "video-eskuvo", name: "Esküvői videó", custom: true, hint: "Highlight-videó + hosszabb változat; a fotót partnerünk, a Maczkó Fotó viszi" },
+      { id: "video-dron", name: "Drónvideó & légifotó", custom: true, hint: "Ha a helyszín és a jogszabály engedi" },
+      { id: "video-360", name: "360° / VR videó, virtuális séta", custom: true, hint: "Weboldalba és közösségi médiába ágyazható" },
+      { id: "video-reklam", name: "Reklámfilm / termékvideó", custom: true, hint: "Rövid, hirdetésre szánt vágás" },
+      { id: "video-social", name: "Reels / TikTok / Shorts csomag", custom: true, hint: "Vertikális, feliratozott rövidvideók — havidíjas gyártásban is" },
+      { id: "video-vagas", name: "Csak utómunka (kész anyagból vágás)", custom: true, hint: "Ha a nyersanyag megvan, és csak vágás, színkorrekció, felirat kell" },
     ],
   },
   {

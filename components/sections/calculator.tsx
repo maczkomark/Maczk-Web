@@ -37,12 +37,14 @@ const ADS_ONCE = [AD_SETUP, GBP_SETUP];
 const ACCENT_DOT: Record<string, string> = {
   brand: "bg-blue-400",
   reach: "bg-cyan-400",
+  video: "bg-purple-400",
   ai: "bg-indigo-400",
   neutral: "bg-slate-400",
 };
 const ACCENT_SEL: Record<string, string> = {
   brand: "border-blue-400/60 bg-blue-500/[0.1]",
   reach: "border-cyan-400/60 bg-cyan-500/[0.09]",
+  video: "border-purple-400/60 bg-purple-500/[0.09]",
   ai: "border-indigo-400/60 bg-indigo-500/[0.09]",
   neutral: "border-white/30 bg-white/[0.05]",
 };
@@ -411,15 +413,18 @@ export function Calculator() {
               </div>
             </Block>
 
-            {/* 5. AI-automatizálás */}
-            <GroupSection g={group("ai-auto")} number={5} selected={selected} onToggle={toggle} qty={qty} setQty={setQty} />
+            {/* 5. Videózás & forgatás */}
+            <GroupSection g={group("video")} number={5} selected={selected} onToggle={toggle} qty={qty} setQty={setQty} />
 
-            {/* 6. AI-betanítás */}
-            <GroupSection g={group("ai-train")} number={6} selected={selected} onToggle={toggle} qty={qty} setQty={setQty} />
+            {/* 6. AI-automatizálás */}
+            <GroupSection g={group("ai-auto")} number={6} selected={selected} onToggle={toggle} qty={qty} setQty={setQty} />
 
-            {/* 7. Közösségimédia-kezelés */}
+            {/* 7. AI-betanítás */}
+            <GroupSection g={group("ai-train")} number={7} selected={selected} onToggle={toggle} qty={qty} setQty={setQty} />
+
+            {/* 8. Közösségimédia-kezelés */}
             <Block
-              title="7. Közösségimédia-kezelés"
+              title="8. Közösségimédia-kezelés"
               subtitle="Havi tartalomkezelés — minél többet kérsz egy típusból, annál olcsóbb darabonként (2% / db; poszt és story max −40%, reel max −30%)."
             >
               <button
@@ -487,7 +492,7 @@ export function Calculator() {
             </Block>
 
             {/* 8. Rólad */}
-            <Block title="8. Rólad" subtitle="Az ügyfél típusa, iparága és a számlázási ciklus befolyásolja a végösszeget.">
+            <Block title="9. Rólad" subtitle="Az ügyfél típusa, iparága és a számlázási ciklus befolyásolja a végösszeget.">
               <div className="grid sm:grid-cols-3 gap-4">
                 <Select label="Ügyfél típus" value={clientTypeId} onChange={setClientTypeId} options={CLIENT_TYPES} />
                 <Select label="Iparág" value={industryId} onChange={setIndustryId} options={INDUSTRIES} />

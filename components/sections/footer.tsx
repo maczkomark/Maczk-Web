@@ -13,7 +13,7 @@ export function Footer() {
             <Logo idPrefix="footer" markClassName="size-10" />
           </Link>
           <p className="text-sm text-slate-400 max-w-xs">
-            Weboldal, hirdetés és AI — egy csapattól. Megépítjük, megtaláltatunk, automatizálunk.
+            Weboldal, videó, hirdetés és AI — egy csapattól. Megépítjük, megtaláltatunk, megmutatunk, automatizálunk.
           </p>
         </div>
         <div>
@@ -36,6 +36,7 @@ export function Footer() {
             <li><Link href="/szolgaltatasok/seo" className="text-slate-400 hover:text-white">SEO optimalizálás</Link></li>
             <li><Link href="/szolgaltatasok/geo-lathatosag" className="text-slate-400 hover:text-white">GEO — AI-láthatóság</Link></li>
             <li><Link href="/szolgaltatasok/hirdetes" className="text-slate-400 hover:text-white">Google &amp; Meta hirdetés</Link></li>
+            <li><Link href="/szolgaltatasok/video-forgatas" className="text-slate-400 hover:text-white">Videózás &amp; forgatás</Link></li>
             <li><Link href="/szolgaltatasok/ai-automatizalas" className="text-slate-400 hover:text-white">AI-automatizálás</Link></li>
           </ul>
         </div>

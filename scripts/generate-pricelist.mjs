@@ -167,6 +167,22 @@ table(
   ]
 );
 
+table(
+  "Videózás & forgatás",
+  "A videós tételek ára a helyszíntől, a forgatási időtől és a vágás hosszától függ, ezért egyedi árazásúak — konkrét ajánlatot 24 órán belül küldünk.",
+  [
+    { name: "Rendezvényvideó / aftermovie", onceText: "egyedi", note: "konferencia, gála, céges nap, fesztivál" },
+    { name: "Céges bemutatkozó film", onceText: "egyedi" },
+    { name: "Interjú / riport / ügyfélvélemény", onceText: "egyedi" },
+    { name: "Esküvői videó", onceText: "egyedi", note: "a fotós munkát partnerünk, a Maczkó Fotó viszi" },
+    { name: "Drónvideó & légifotó", onceText: "egyedi", note: "ha a helyszín és a jogszabály engedi" },
+    { name: "360° / VR videó, virtuális séta", onceText: "egyedi" },
+    { name: "Reklámfilm / termékvideó", onceText: "egyedi" },
+    { name: "Reels / TikTok / Shorts csomag", onceText: "egyedi", monthlyText: "egyedi", note: "havidíjas gyártásban is kérhető" },
+    { name: "Csak utómunka (kész nyersanyagból vágás)", onceText: "egyedi" },
+  ]
+);
+
 table("AI-automatizálás", "Ismétlődő, kézi folyamatok kiváltása — kevesebb adminisztráció, gyorsabb kiszolgálás.", [
   { name: "Folyamatfelmérés + automatizálási terv", once: 25000 },
   { name: "Foglalás-visszaigazoló + emlékeztető automatizálás", once: 25000 },
@@ -202,7 +218,7 @@ table(
 
 table("Kiegészítők", null, [
   { name: "Logó tervezés", once: 26300 },
-  { name: "Fotózás (helyszíni)", once: 60000 },
+  { name: "Fotózás (helyszíni)", once: 60000, note: "partnerünk, a Maczkó Fotó kivitelezésében" },
   { name: "Blog modul", once: 18800 },
   { name: "Foglalási rendszer", once: 67500, monthly: 4500 },
   { name: "Hírlevél integráció (Mailchimp)", once: 18800, monthly: 1000 },

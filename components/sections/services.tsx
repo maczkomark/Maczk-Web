@@ -1,5 +1,5 @@
 "use client";
-import { Code2, Search, ShoppingCart, Wrench, Layers, Sparkles, Megaphone, Bot, GraduationCap } from "lucide-react";
+import { Code2, Search, ShoppingCart, Wrench, Layers, Sparkles, Megaphone, Bot, GraduationCap, Video, Plane, Smartphone } from "lucide-react";
 import { motion } from "framer-motion";
 import Link from "next/link";
 
@@ -29,6 +29,21 @@ export function Services() {
       title: "Google & Meta hirdetések",
       description: "Célzott Google- és Facebook/Instagram-kampányok, mérhető megtérüléssel.",
       icon: <Megaphone className="h-5 w-5 text-cyan-400" />,
+    },
+    {
+      title: "Rendezvény- & céges videó",
+      description: "Aftermovie, konferencia, bemutatkozó film, interjú — operatőrrel, több kamerával, kész vágással.",
+      icon: <Video className="h-5 w-5 text-purple-400" />,
+    },
+    {
+      title: "Drón & 360° felvétel",
+      description: "Légifotó és drónvideó, 360°-os körbenézhető anyag, virtuális séta ingatlanhoz és telephelyhez.",
+      icon: <Plane className="h-5 w-5 text-purple-400" />,
+    },
+    {
+      title: "Reels & rövidvideó",
+      description: "Vertikális, feliratozott tartalom TikTokra, Reelsre, Shortsra — sorozatban, havidíjas csomagban is.",
+      icon: <Smartphone className="h-5 w-5 text-purple-400" />,
     },
     {
       title: "AI-automatizálás",

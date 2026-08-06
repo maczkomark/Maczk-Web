@@ -50,9 +50,12 @@
     /* Pillér 2 — SEO, GEO & hirdetés: cián → teal */
     --p2-from: #22d3ee;
     --p2-to: #2dd4bf;
-    /* Pillér 3 — AI & automatizálás: indigó → világos ibolya */
-    --p3-from: #6366f1;
-    --p3-to: #a78bfa;
+    /* Pillér 3 — Videó & tartalom: ibolya → magenta */
+    --p3-from: #a855f7;
+    --p3-to: #e879f9;
+    /* Pillér 4 — AI & automatizálás: indigó */
+    --p4-from: #6366f1;
+    --p4-to: #818cf8;
   }
 
   * { border-color: hsl(var(--border)); }
@@ -94,9 +97,16 @@
     background-clip: text;
     color: transparent;
   }
-  /* Pillér 3 — AI & automatizálás */
-  .text-gradient-ai {
+  /* Pillér 3 — Videó & tartalom */
+  .text-gradient-video {
     background-image: linear-gradient(135deg, var(--p3-from) 0%, var(--p3-to) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  /* Pillér 4 — AI & automatizálás */
+  .text-gradient-ai {
+    background-image: linear-gradient(135deg, var(--p4-from) 0%, var(--p4-to) 100%);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
