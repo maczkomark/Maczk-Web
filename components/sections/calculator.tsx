@@ -28,8 +28,7 @@ import {
   type PriceGroup,
 } from "@/lib/pricing";
 
-const FORM_ENDPOINT = process.env.NEXT_PUBLIC_FORM_ENDPOINT || "/api/quote";
-const FORM_TOKEN = process.env.NEXT_PUBLIC_FORM_TOKEN || "";
+import { FORM_ENDPOINT, FORM_TOKEN } from "@/lib/form";
 
 const ADS_ONCE = [AD_SETUP, GBP_SETUP];
 

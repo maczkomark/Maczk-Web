@@ -4,8 +4,7 @@ import { useState } from "react";
 import { motion } from "framer-motion";
 import { CheckCircle2, Mail } from "lucide-react";
 
-const FORM_ENDPOINT = process.env.NEXT_PUBLIC_FORM_ENDPOINT || "/api/quote";
-const FORM_TOKEN = process.env.NEXT_PUBLIC_FORM_TOKEN || "";
+import { FORM_ENDPOINT, FORM_TOKEN } from "@/lib/form";
 
 export function ContactCTA({ heading = "Kérj árajánlatot" }: { heading?: string }) {
   const [sent, setSent] = useState(false);
