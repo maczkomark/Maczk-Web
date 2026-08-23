@@ -1,0 +1,18 @@
+{
+  // Az oldal Next.js "output: export" statikus build — nincs szerveroldali
+  // futásidő. Ezért NEM a Next.js/OpenNext adaptert használjuk (az kérné a
+  // 14.2.35+ verziót), hanem egyszerű statikus asset-kiszolgálást a build
+  // kimenetéből. Ez a config egyben ki is kapcsolja a wrangler
+  // framework-felismerését, ami a korábbi deployt megbuktatta.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "maczk-meb",
+  "compatibility_date": "2026-08-01",
+  "assets": {
+    "directory": "./out",
+    // A next.config.mjs trailingSlash: true beállításához igazodik:
+    // /partnerek -> /partnerek/ -> out/partnerek/index.html
+    "html_handling": "auto-trailing-slash",
+    // A statikus export out/404.html fájlját szolgálja ki ismeretlen útvonalon.
+    "not_found_handling": "404-page"
+  }
+}
