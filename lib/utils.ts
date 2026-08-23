@@ -13,7 +13,7 @@ export const SITE = {
   description:
     "Az MM Digital digitális csapat vállalkozásoknak: weboldalt és webáruházat építünk, megtaláltatunk a Google-ben és az AI-keresőkben, hirdetünk helyetted, rendezvényt és céges anyagot videózunk (drón, 360°), és automatizáljuk az ismétlődő munkát. Szombathely és Vas vármegye — országosan online.",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://mmdigital.hu",
-  email: "info@maczkoweb.hu",
+  email: "info@mmdigital.hu",
   phone: "+36 20 408 7765",
   city: "Szombathely",
   region: "Vas vármegye",
