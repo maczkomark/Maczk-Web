@@ -1,5 +1,5 @@
 "use client";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { Check, Download, Send, CheckCircle2, Calculator as CalcIcon, Info, Minus, Plus, Megaphone } from "lucide-react";
 import {
@@ -28,7 +28,7 @@ import {
   type PriceGroup,
 } from "@/lib/pricing";
 
-import { FORM_ENDPOINT, FORM_TOKEN } from "@/lib/form";
+import { FORM_ENDPOINT, GOTCHA_PROPS } from "@/lib/form";
 
 const ADS_ONCE = [AD_SETUP, GBP_SETUP];
 
@@ -77,6 +77,12 @@ export function Calculator() {
   const [loading, setLoading] = useState(false);
   const [sent, setSent] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [gotcha, setGotcha] = useState("");
+  const openedAt = useRef(0);
+
+  useEffect(() => {
+    openedAt.current = Date.now();
+  }, []);
 
   const clientType = CLIENT_TYPES.find((c) => c.id === clientTypeId)!;
   const industry = INDUSTRIES.find((i) => i.id === industryId)!;
@@ -217,7 +223,8 @@ export function Calculator() {
       phone,
       type: requestCustom || calc.hasCustom ? "Egyedi árajánlatkérés (kalkulátor)" : "Árkalkulátor ajánlatkérés",
       message: buildSummary(),
-      _token: FORM_TOKEN || undefined,
+      _gotcha: gotcha,
+      _ts: openedAt.current,
     };
     try {
       const res = await fetch(FORM_ENDPOINT, {
@@ -234,6 +241,11 @@ export function Calculator() {
         throw new Error(msg);
       }
       setSent(true);
+      setName("");
+      setEmail("");
+      setPhone("");
+      setMessage("");
+      setGotcha("");
     } catch (err: any) {
       setError(err?.message ?? "Ismeretlen hiba.");
     } finally {
@@ -578,6 +590,7 @@ export function Calculator() {
                 </motion.div>
               ) : (
                 <form onSubmit={onSubmit} className="space-y-3">
+                  <input {...GOTCHA_PROPS} value={gotcha} onChange={(e) => setGotcha(e.target.value)} />
                   <input
                     value={name}
                     onChange={(e) => setName(e.target.value)}

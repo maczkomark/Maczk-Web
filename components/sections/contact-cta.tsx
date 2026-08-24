@@ -1,22 +1,27 @@
 "use client";
 import { BackgroundBeams } from "@/components/ui/background-beams";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { CheckCircle2, Mail } from "lucide-react";
 
-import { FORM_ENDPOINT, FORM_TOKEN } from "@/lib/form";
+import { FORM_ENDPOINT, GOTCHA_PROPS } from "@/lib/form";
 
 export function ContactCTA({ heading = "Kérj árajánlatot" }: { heading?: string }) {
   const [sent, setSent] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const openedAt = useRef(0);
+
+  useEffect(() => {
+    openedAt.current = Date.now();
+  }, []);
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     setLoading(true);
     setError(null);
     const fd = new FormData(e.currentTarget);
-    const data = Object.fromEntries(fd.entries());
+    const data = { ...Object.fromEntries(fd.entries()), _ts: openedAt.current };
     try {
       const res = await fetch(FORM_ENDPOINT, {
         method: "POST",
@@ -73,8 +78,7 @@ export function ContactCTA({ heading = "Kérj árajánlatot" }: { heading?: stri
           </motion.div>
         ) : (
           <form onSubmit={onSubmit} className="space-y-4 mt-2">
-            {FORM_TOKEN && <input type="hidden" name="_token" value={FORM_TOKEN} />}
-            <input type="text" name="_honeypot" tabIndex={-1} autoComplete="off" className="absolute -left-[9999px] opacity-0 pointer-events-none" aria-hidden="true" />
+            <input {...GOTCHA_PROPS} />
             <div className="grid md:grid-cols-2 gap-4">
               <input
                 name="name"

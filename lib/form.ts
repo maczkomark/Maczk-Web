@@ -1,27 +1,35 @@
 /**
- * Az ajánlatkérő űrlap beküldési végpontja és tokenje.
+ * Az ajánlatkérő űrlapok beküldési végpontja.
  *
- * FONTOS, hogy ne legyen félreértés: ez az érték NEM titok, és nem is lehet az.
- * Az oldal statikus export (next.config.mjs: output: "export"), tehát nincs
- * szerveroldali futásidő, ami elrejthetné — a böngészőnek magának kell
- * elküldenie a tokent a POST-tal, így az bekerül a kliens kódjába és a lap
- * forrásában bárki elolvashatja. Bármilyen kódolás/darabolás csak látszat.
+ * A korábbi rendszer (api.maczkoweb.hu + aláírt `_token` rejtett mező) le lett
+ * váltva: az új Űrlapkezelő a végpont URL-jében hordozza az azonosítót, és a
+ * beküldés jogosultságát az engedélyezett domainek listája alapján dönti el
+ * (CORS + origin-ellenőrzés szerveroldalon). Ezért `_token` már NEM kell.
  *
- * A valódi védelmet a token aláírt tartalma adja, amit a VPS ellenőriz:
- *   - a címzett (info@mmdigital.hu) bele van írva, tehát nem téríthető el,
- *   - és csak a felsorolt originekről (mmdigital.hu, www.mmdigital.hu)
- *     fogadja el a beküldést.
- * Ezért egy kiszivárgott token legrosszabb esetben is csak az mmdigital.hu-ról
- * küldött levélszemétre jó — máshová nem irányítható, más domainről nem megy át.
+ * Spamszűrés két rejtett mezővel történik, mindkettőt küldjük:
+ *   _gotcha — csapdamező. Ember nem látja, robot kitölti; ha ki van töltve, dobja.
+ *   _ts     — az űrlap megnyitásának ideje (epoch ms). Ebből látszik, ha egy
+ *             beküldés emberi tempóhoz képest gyanúsan gyorsan érkezett.
  *
- * A környezeti változó továbbra is felülírja: ha a tokent cserélni kell, elég
- * a NEXT_PUBLIC_FORM_TOKEN-t beállítani, kódmódosítás nélkül.
+ * A környezeti változó felülírja, így végpontot cserélni kódmódosítás nélkül is
+ * lehet (Cloudflare → Variables and secrets).
  */
-const DEFAULT_ENDPOINT = "https://api.maczkoweb.hu/api/contact";
+export const FORM_ENDPOINT =
+  process.env.NEXT_PUBLIC_FORM_ENDPOINT || "https://form.mmdigital.hu/api/form/XStsRwNGKt1P";
 
-/** 2026-08-23-án generált token — címzett: info@mmdigital.hu */
-const DEFAULT_TOKEN =
-  "eyJzaXRlIjoiTU0gRGlnaXRhbCIsInRvIjoiaW5mb0BtbWRpZ2l0YWwuaHUiLCJvcmlnaW5zIjpbImh0dHBzOi8vbW1kaWdpdGFsLmh1IiwiaHR0cHM6Ly93d3cubW1kaWdpdGFsLmh1Il0sImZyb21OYW1lIjoiTU0gRGlnaXRhbCB3ZWJvbGRhbCIsInN1YmplY3RQcmVmaXgiOiLDmmogbWVna2VyZXPDqXMg4oCUIE1NIERpZ2l0YWwifQ.YB4rAz5ziGqWb2aev4hzI5UeDD-TXMJ4EIe6oiEH84o";
+/** A rejtett csapdamező neve — egy helyen, hogy az űrlapok ne csússzanak szét. */
+export const GOTCHA_FIELD = "_gotcha";
 
-export const FORM_ENDPOINT = process.env.NEXT_PUBLIC_FORM_ENDPOINT || DEFAULT_ENDPOINT;
-export const FORM_TOKEN = process.env.NEXT_PUBLIC_FORM_TOKEN || DEFAULT_TOKEN;
+/**
+ * A csapdamező stílusa. Nem `display:none` és nem `hidden`: azt sok bot
+ * felismeri és kihagyja. Képernyőn kívülre toljuk, és a képernyőolvasók elől
+ * is elrejtjük, hogy valódi felhasználót se zavarjon.
+ */
+export const GOTCHA_PROPS = {
+  type: "text" as const,
+  name: GOTCHA_FIELD,
+  tabIndex: -1,
+  autoComplete: "off",
+  className: "absolute -left-[9999px] opacity-0 pointer-events-none",
+  "aria-hidden": true,
+};
