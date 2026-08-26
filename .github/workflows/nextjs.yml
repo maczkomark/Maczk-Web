@@ -33,11 +33,21 @@ jobs:
         uses: actions/configure-pages@v5
       - name: Install dependencies
         run: npm ci
+      # A Web Manager (adminsite.mmdigital.hu) az árak egyetlen forrása.
+      # Itt mentjük le a lib/pricing-data.json-be, hogy a kész HTML-ben is
+      # az aktuális árak legyenek. Ha a manager épp nem elérhető, az építés
+      # a repóban lévő legutóbbi mentéssel folytatódik.
+      - name: Árlista lekérése a Web Managerből
+        env:
+          NEXT_PUBLIC_ARAK_ENDPOINT: ${{ vars.NEXT_PUBLIC_ARAK_ENDPOINT || 'https://adminsite.mmdigital.hu/api/arak' }}
+        run: node scripts/fetch-prices.mjs
+
       - name: Build with Next.js
         env:
           NEXT_PUBLIC_SITE_URL: ${{ vars.NEXT_PUBLIC_SITE_URL || 'https://mmdigital.hu' }}
           NEXT_PUBLIC_FORM_ENDPOINT: ${{ vars.NEXT_PUBLIC_FORM_ENDPOINT }}
           NEXT_PUBLIC_FORM_TOKEN: ${{ secrets.NEXT_PUBLIC_FORM_TOKEN }}
+          NEXT_PUBLIC_ARAK_ENDPOINT: ${{ vars.NEXT_PUBLIC_ARAK_ENDPOINT || 'https://adminsite.mmdigital.hu/api/arak' }}
         run: npx --no-install next build
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
@@ -54,3 +64,21 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+
+      # A mmdigital.hu Cloudflare mögött van, és a HTML-t is gyorsítótárazza.
+      # Enélkül a látogatók még órákig a régi oldalt látnák a sikeres
+      # kitelepítés után is. Ha nincs beállítva token, a lépés kimarad.
+      - name: Cloudflare gyorsítótár ürítése
+        env:
+          CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CF_ZONE: ${{ secrets.CLOUDFLARE_ZONE_ID }}
+        run: |
+          if [ -z "$CF_TOKEN" ] || [ -z "$CF_ZONE" ]; then
+            echo "Nincs Cloudflare token a repó titkai közt — a gyorsítótár ürítése kimarad."
+            echo "Beállítás: Settings > Secrets and variables > Actions >"
+            echo "  CLOUDFLARE_API_TOKEN es CLOUDFLARE_ZONE_ID"
+            exit 0
+          fi
+          curl -fsS -X POST "https://api.cloudflare.com/client/v4/zones/$CF_ZONE/purge_cache" -H "Authorization: Bearer $CF_TOKEN" -H "Content-Type: application/json" --data '{"purge_everything":true}'
+          echo ""
+          echo "Cloudflare gyorsítótár ürítve."
