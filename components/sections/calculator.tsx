@@ -1,24 +1,9 @@
 "use client";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { motion } from "framer-motion";
-import { Check, Download, Send, CheckCircle2, Calculator as CalcIcon, Info, Minus, Plus, Megaphone } from "lucide-react";
+import { Check, Send, CheckCircle2, Calculator as CalcIcon, Info, Minus, Plus, Megaphone } from "lucide-react";
 import {
-  PACKAGES,
-  GROUPS,
-  CLIENT_TYPES,
-  INDUSTRIES,
-  CYCLES,
-  EXTRA_PAGE_PRICE,
-  SOCIAL_BASE,
-  SOCIAL_UNITS,
-  AD_SETUP,
-  GBP_SETUP,
-  AD_BUDGET_MAX,
-  AD_BUDGET_STEP,
-  AD_FEE_RATE,
-  adManagementFee,
-  PRICE_FACTOR,
-  MONTHLY_FACTOR,
+  useArak,
   socialUnitDiscount,
   perUnitVolumeDiscount,
   formatFt,
@@ -29,8 +14,6 @@ import {
 } from "@/lib/pricing";
 
 import { FORM_ENDPOINT, GOTCHA_PROPS } from "@/lib/form";
-
-const ADS_ONCE = [AD_SETUP, GBP_SETUP];
 
 // A három pillér színcsatornája — ugyanaz, mint a lib/utils.ts `accent` mezőiben.
 const ACCENT_DOT: Record<string, string> = {
@@ -57,6 +40,21 @@ function priceLabel(it: PriceItem) {
 }
 
 export function Calculator() {
+  // Minden ár és minden tétel a Web Managerből jön. Építéskor lementett
+  // pillanatképpel indul, betöltés után frissül — így egy managerben átírt ár
+  // vagy egy új tétel azonnal megjelenik itt is.
+  const {
+    PACKAGES, GROUPS, CLIENT_TYPES, INDUSTRIES, CYCLES, EXTRA_PAGE_PRICE,
+    SOCIAL_BASE, SOCIAL_UNITS, ADS_ONCE, AD_BUDGET_MAX, AD_BUDGET_STEP,
+    AD_FEE_RATE, AD_FEE_MIN, PROMO_LABEL, PRICE_FACTOR, MONTHLY_FACTOR,
+    adManagementFee,
+  } = useArak();
+
+  // Bérlési modellben (minden csomag ingyenes elkészítéssel) nincs mit
+  // "megvásárolni" — ilyenkor a választó is felesleges. Ha a managerben
+  // egyszeri díjat kap egy csomag, a lehetőség magától visszajön.
+  const vasarolhato = PACKAGES.some((p) => (p.once ?? 0) > 0);
+
   const [packageId, setPackageId] = useState<string | null>(null);
   const [pkgMode, setPkgMode] = useState<"berles" | "vasarlas">("berles");
   const [extraPages, setExtraPages] = useState(0);
@@ -65,9 +63,11 @@ export function Calculator() {
   const [socialBase, setSocialBase] = useState(false);
   const [socialQty, setSocialQty] = useState<Record<string, number>>({});
   const [adBudget, setAdBudget] = useState(0);
-  const [clientTypeId, setClientTypeId] = useState("kkv");
-  const [industryId, setIndustryId] = useState("altalanos");
-  const [cycleId, setCycleId] = useState("havi");
+  // Az azonosítók a Web Managerből jönnek, ezért nem írjuk be őket kézzel:
+  // üresen indulunk, és a lista első eleme az alapértelmezés.
+  const [clientTypeId, setClientTypeId] = useState("");
+  const [industryId, setIndustryId] = useState("");
+  const [cycleId, setCycleId] = useState("");
   const [requestCustom, setRequestCustom] = useState(false);
 
   const [name, setName] = useState("");
@@ -84,11 +84,16 @@ export function Calculator() {
     openedAt.current = Date.now();
   }, []);
 
-  const clientType = CLIENT_TYPES.find((c) => c.id === clientTypeId)!;
-  const industry = INDUSTRIES.find((i) => i.id === industryId)!;
-  const cycle = CYCLES.find((c) => c.id === cycleId)!;
-  const group = (id: string) => GROUPS.find((g) => g.id === id)!;
-  const berles = pkgMode === "berles";
+  // Ha a managerben átnevezik vagy törlik az adott sort, ne szálljon el a lap:
+  // ilyenkor a lista első eleme az érvényes választás.
+  const clientType = CLIENT_TYPES.find((c) => c.id === clientTypeId) ?? CLIENT_TYPES[0];
+  const industry = INDUSTRIES.find((i) => i.id === industryId) ?? INDUSTRIES[0];
+  const cycle = CYCLES.find((c) => c.id === cycleId) ?? CYCLES[0];
+  const group = (id: string) => GROUPS.find((g) => g.id === id);
+  // Amit a managerben új kategóriaként vesz fel Márk, az a megszokott blokkok után jelenik meg.
+  const ISMERT_CSOPORTOK = ["addons", "optim", "video", "ai-auto", "ai-train"];
+  const tovabbiCsoportok = GROUPS.filter((g) => !ISMERT_CSOPORTOK.includes(g.id));
+  const berles = !vasarolhato || pkgMode === "berles";
 
   function toggle(id: string) {
     setSelected((prev) => {
@@ -188,6 +193,14 @@ export function Calculator() {
 
   function buildSummary() {
     const rows = calc.lines.map((l) => `• ${l.name} — ${l.price}`).join("\n");
+    // Az akció mértéke is a Web Managerből jön, nem beégetve
+    const kedvezmenyek = [
+      PRICE_FACTOR < 1 ? `az egyszeri díjak −${Math.round((1 - PRICE_FACTOR) * 100)}%` : "",
+      MONTHLY_FACTOR < 1 ? `a havidíjak −${Math.round((1 - MONTHLY_FACTOR) * 100)}%` : "",
+    ].filter(Boolean);
+    const akcioSzoveg = kedvezmenyek.length
+      ? `${PROMO_LABEL}: ${kedvezmenyek.join(", ")} kedvezménnyel.`
+      : "";
     return [
       "ÁRKALKULÁTOR — ajánlatkérés",
       "",
@@ -198,7 +211,7 @@ export function Calculator() {
       `Iparág: ${industry.label} (×${industry.mult})`,
       `Számlázási ciklus: ${cycle.label}${cycle.discount ? ` (−${cycle.discount * 100}%)` : ""}`,
       "",
-      "Akció: az egyszeri díjak −20%, a havidíjak −10% kedvezménnyel.",
+      akcioSzoveg,
       `Tájékoztató egyszeri díj: ${formatFt(calc.onceTotal)}`,
       `Tájékoztató havidíj (kezeléssel): ${formatFt(calc.monthlyTotal)} / hó`,
       calc.adBudget > 0 ? `Ebből hirdetési büdzsé a platformnak: ${formatFt(calc.adBudget)} / hó` : "",
@@ -256,8 +269,8 @@ export function Calculator() {
   return (
     <section className="relative py-16 md:py-24 bg-base">
       <div className="max-w-7xl mx-auto px-4 md:px-8">
-        {/* PDF letöltés sáv */}
-        <div className="mb-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-2xl border border-white/10 bg-panel p-5">
+        {/* Tájékoztató sáv — az árak a Web Managerből frissülnek */}
+        <div className="mb-8 rounded-2xl border border-white/10 bg-panel p-5">
           <div className="flex items-start gap-3">
             <Info className="size-5 text-neutral-300 flex-shrink-0 mt-0.5" />
             <p className="text-sm text-neutral-300">
@@ -266,16 +279,18 @@ export function Calculator() {
               </span>
               Állítsd össze, mire van szükséged — a kalkulátor egy <strong>tájékoztató árat</strong> mutat.
               <strong className="text-neutral-300"> Bérlésben a weboldal ingyenes</strong> (csak havidíj, mi hostoljuk).
-              Az akció is él: egyszeri díjakra −20%, havidíjakra −10%. Az árak ÁFA-mentesek.
+              {(PRICE_FACTOR < 1 || MONTHLY_FACTOR < 1) && (
+                <>
+                  {" "}
+                  {PROMO_LABEL} is él:
+                  {PRICE_FACTOR < 1 && <> egyszeri díjakra −{Math.round((1 - PRICE_FACTOR) * 100)}%</>}
+                  {PRICE_FACTOR < 1 && MONTHLY_FACTOR < 1 && ","}
+                  {MONTHLY_FACTOR < 1 && <> havidíjakra −{Math.round((1 - MONTHLY_FACTOR) * 100)}%</>}.
+                </>
+              )}
+              {" "}Az árak ÁFA-mentesek.
             </p>
           </div>
-          <a
-            href="/mm-digital-arlista.pdf"
-            download="MM-Digital-arlista.pdf"
-            className="inline-flex flex-shrink-0 items-center justify-center gap-2 rounded-full border border-white/15 bg-white/5 px-5 py-2.5 text-sm font-medium text-white hover:bg-white/10 transition"
-          >
-            <Download className="size-4" /> Teljes árlista (PDF)
-          </a>
         </div>
 
         <div className="grid lg:grid-cols-[1fr_380px] gap-8 items-start">
@@ -284,7 +299,7 @@ export function Calculator() {
             {/* 1. Alapcsomag */}
             <Block title="1. Alapcsomag" subtitle="Válaszd ki a weboldal alapját (vagy hagyd üresen, ha csak optimalizálás / hirdetés / AI kell).">
               {/* Konstrukció-választó: bérlés (ingyenes weboldal) vagy megvásárlás */}
-              <div className="grid sm:grid-cols-2 gap-3 mb-4">
+              <div className={`grid sm:grid-cols-2 gap-3 mb-4 ${vasarolhato ? "" : "hidden"}`}>
                 <button
                   type="button"
                   onClick={() => setPkgMode("berles")}
@@ -433,6 +448,11 @@ export function Calculator() {
             {/* 7. AI-betanítás */}
             <GroupSection g={group("ai-train")} number={7} selected={selected} onToggle={toggle} qty={qty} setQty={setQty} />
 
+            {/* A managerben felvett további kategóriák */}
+            {tovabbiCsoportok.map((g, i) => (
+              <GroupSection key={g.id} g={g} number={7 + i + 1} selected={selected} onToggle={toggle} qty={qty} setQty={setQty} />
+            ))}
+
             {/* 8. Közösségimédia-kezelés */}
             <Block
               title="8. Közösségimédia-kezelés"
@@ -505,11 +525,11 @@ export function Calculator() {
             {/* 8. Rólad */}
             <Block title="9. Rólad" subtitle="Az ügyfél típusa, iparága és a számlázási ciklus befolyásolja a végösszeget.">
               <div className="grid sm:grid-cols-3 gap-4">
-                <Select label="Ügyfél típus" value={clientTypeId} onChange={setClientTypeId} options={CLIENT_TYPES} />
-                <Select label="Iparág" value={industryId} onChange={setIndustryId} options={INDUSTRIES} />
+                <Select label="Ügyfél típus" value={clientType.id} onChange={setClientTypeId} options={CLIENT_TYPES} />
+                <Select label="Iparág" value={industry.id} onChange={setIndustryId} options={INDUSTRIES} />
                 <Select
                   label="Számlázási ciklus (bérlés)"
-                  value={cycleId}
+                  value={cycle.id}
                   onChange={setCycleId}
                   options={CYCLES.map((c) => ({ id: c.id, label: c.discount ? `${c.label} (−${c.discount * 100}%)` : c.label }))}
                 />
@@ -546,18 +566,33 @@ export function Calculator() {
                 {calc.adBudget > 0 && (
                   <Row label="+ hirdetési büdzsé (platformnak)" value={`${formatFt(calc.adBudget)} / hó`} />
                 )}
-                {cycleId !== "havi" && calc.monthlyTotal > 0 && (
+                {cycle.discount > 0 && calc.monthlyTotal > 0 && (
                   <Row
-                    label={cycleId === "eves" ? "Éves szinten" : "Negyedévente"}
-                    value={formatFt(calc.monthlyTotal * (cycleId === "eves" ? 12 : 3))}
+                    label={cycle.id === "eves" ? "Éves szinten" : "Negyedévente"}
+                    value={formatFt(calc.monthlyTotal * (cycle.id === "eves" ? 12 : 3))}
                   />
                 )}
               </div>
 
               <p className="text-xs text-neutral-500 mb-4">
-                Akció: <span className="text-neutral-300 font-medium">egyszeri díjak −20%</span>,{" "}
-                <span className="text-neutral-300 font-medium">havidíjak −10%</span>. Szorzók: ügyfél ×
-                {clientType.mult} · iparág ×{industry.mult}. Az árak ÁFA-mentesek.
+                {(PRICE_FACTOR < 1 || MONTHLY_FACTOR < 1) && (
+                  <>
+                    {PROMO_LABEL}:{" "}
+                    {PRICE_FACTOR < 1 && (
+                      <span className="text-neutral-300 font-medium">
+                        egyszeri díjak −{Math.round((1 - PRICE_FACTOR) * 100)}%
+                      </span>
+                    )}
+                    {PRICE_FACTOR < 1 && MONTHLY_FACTOR < 1 && ", "}
+                    {MONTHLY_FACTOR < 1 && (
+                      <span className="text-neutral-300 font-medium">
+                        havidíjak −{Math.round((1 - MONTHLY_FACTOR) * 100)}%
+                      </span>
+                    )}
+                    {". "}
+                  </>
+                )}
+                Szorzók: ügyfél ×{clientType.mult} · iparág ×{industry.mult}. Az árak ÁFA-mentesek.
               </p>
 
               {calc.needsTalk && (
@@ -761,13 +796,15 @@ function GroupSection({
   qty,
   setQty,
 }: {
-  g: PriceGroup;
+  g?: PriceGroup;
   number: number;
   selected: Set<string>;
   onToggle: (id: string) => void;
   qty: Record<string, number>;
   setQty: React.Dispatch<React.SetStateAction<Record<string, number>>>;
 }) {
+  // A managerben törölhető egy egész kategória — ilyenkor a blokk kimarad.
+  if (!g || g.items.length === 0) return null;
   return (
     <Block title={`${number}. ${g.title}`} subtitle={g.hint}>
       <div className="grid sm:grid-cols-2 gap-3">

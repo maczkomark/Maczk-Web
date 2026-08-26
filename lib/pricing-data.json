@@ -1,0 +1,366 @@
+{
+  "verzio": 1,
+  "frissitve": "2026-08-26T19:26:35.363Z",
+  "forras": "MM Digital Web Manager",
+  "csomagok": [
+    {
+      "id": "landing",
+      "name": "Landing oldal",
+      "once": 0,
+      "monthly": 5400,
+      "pages": 1,
+      "hint": "1 oldalas céloldal, kapcsolat űrlap, alap SEO"
+    },
+    {
+      "id": "alap",
+      "name": "Alap bemutatkozó",
+      "once": 0,
+      "monthly": 8100,
+      "pages": 5,
+      "hint": "Bemutatkozás, szolgáltatások, kapcsolat (max 5 oldal)"
+    },
+    {
+      "id": "standard",
+      "name": "Standard céges",
+      "once": 0,
+      "monthly": 10800,
+      "pages": 10,
+      "hint": "Több aloldal, blog, galéria, részletes SEO"
+    },
+    {
+      "id": "pro",
+      "name": "Pro / egyedi",
+      "once": 0,
+      "monthly": 16200,
+      "pages": 15,
+      "hint": "Egyedi design, animációk, integrációk"
+    },
+    {
+      "id": "shop",
+      "name": "Webshop",
+      "once": 0,
+      "monthly": 22500,
+      "pages": 20,
+      "hint": "E-commerce, fizetés, készletkezelés"
+    }
+  ],
+  "extraOldalDij": 18000,
+  "oradij": 10000,
+  "csoportok": [
+    {
+      "id": "addons",
+      "title": "Kiegészítők",
+      "accent": "brand",
+      "items": [
+        {
+          "id": "logo",
+          "name": "Logó tervezés",
+          "once": 5000
+        },
+        {
+          "id": "photo",
+          "name": "Fotózás (helyszíni)",
+          "once": 20000
+        },
+        {
+          "id": "multilang",
+          "name": "Többnyelvűség (per nyelv)",
+          "monthly": 500
+        },
+        {
+          "id": "blog",
+          "name": "Blog modul",
+          "once": 8000
+        },
+        {
+          "id": "booking",
+          "name": "Időpontfoglaló rendszer",
+          "monthly": 4050,
+          "hint": "Webes foglalás, automata visszaigazolás, emlékeztető. Nincs beállítási díj — csak havidíj."
+        },
+        {
+          "id": "newsletter",
+          "name": "Hírlevél integráció",
+          "monthly": 2000
+        }
+      ]
+    },
+    {
+      "id": "optim",
+      "title": "Optimalizálás — SEO / GEO / sebesség",
+      "accent": "reach",
+      "hint": "Hogy gyors legyen az oldal, és megtaláljanak a Google-ben és az AI-keresőkben is. Pontosan azt válaszd ki, amire szükséged van.",
+      "items": [
+        {
+          "id": "seo_audit",
+          "name": "SEO audit",
+          "once": 20000,
+          "hint": "Jelenlegi állapot felmérése, hibalista, prioritások"
+        },
+        {
+          "id": "seo_basic",
+          "name": "SEO alap (kulcsszavak, meta, sitemap)",
+          "once": 24000
+        },
+        {
+          "id": "seo_onpage",
+          "name": "On-page SEO finomhangolás",
+          "once": 16000
+        },
+        {
+          "id": "speed",
+          "name": "Sebesség optimalizálás (Core Web Vitals)",
+          "once": 14400
+        },
+        {
+          "id": "seo_monthly",
+          "name": "Havi SEO karbantartás",
+          "monthly": 7200
+        },
+        {
+          "id": "geo_setup",
+          "name": "GEO audit + beállítás",
+          "once": 36000,
+          "hint": "Láthatóság AI keresőkben (ChatGPT, Google AI)"
+        },
+        {
+          "id": "geo_llms",
+          "name": "llms.txt + AI-barát GYIK",
+          "once": 9900
+        },
+        {
+          "id": "geo_monthly",
+          "name": "Havi GEO monitoring",
+          "monthly": 3500
+        }
+      ]
+    },
+    {
+      "id": "video",
+      "title": "Videózás & forgatás",
+      "accent": "video",
+      "hint": "A videós tételek ára a helyszíntől, a forgatási időtől és a vágás hosszától függ, ezért mindegyik egyedi árazású — jelöld be, ami kell, és konkrét ajánlatot küldünk 24 órán belül.",
+      "items": [
+        {
+          "id": "vid_event",
+          "name": "Rendezvény videó",
+          "custom": true
+        },
+        {
+          "id": "vid_corporate",
+          "name": "Céges imázsfilm",
+          "custom": true
+        },
+        {
+          "id": "vid_interview",
+          "name": "Interjú / riport",
+          "custom": true
+        },
+        {
+          "id": "vid_wedding",
+          "name": "Esküvői videó",
+          "custom": true
+        },
+        {
+          "id": "vid_drone",
+          "name": "Drónfelvétel",
+          "custom": true
+        },
+        {
+          "id": "vid_360",
+          "name": "360° / VR videó",
+          "custom": true
+        },
+        {
+          "id": "vid_ad",
+          "name": "Reklámvideó",
+          "custom": true
+        },
+        {
+          "id": "vid_reels",
+          "name": "Reels / TikTok rövidvideó",
+          "custom": true
+        },
+        {
+          "id": "vid_post",
+          "name": "Utómunka / vágás",
+          "custom": true
+        }
+      ]
+    },
+    {
+      "id": "ai-auto",
+      "title": "AI-automatizálás",
+      "accent": "ai",
+      "hint": "Ismétlődő, kézi folyamatok kiváltása — kevesebb adminisztráció, gyorsabb kiszolgálás. Válaszd ki, mit automatizáljunk.",
+      "items": [
+        {
+          "id": "ai_assess",
+          "name": "Folyamat felmérés + terv",
+          "once": 20000
+        },
+        {
+          "id": "ai_reviews",
+          "name": "Automatikus értékeléskérés",
+          "once": 12000
+        },
+        {
+          "id": "ai_dashboard",
+          "name": "Vállalkozói dashboard",
+          "monthly": 4600
+        }
+      ]
+    },
+    {
+      "id": "ai-train",
+      "title": "AI-használat betanítása",
+      "accent": "ai",
+      "hint": "A csapatod megtanul gyorsabban dolgozni AI-eszközökkel — valós, céges feladatokon. Minden tétel külön kérhető.",
+      "items": [
+        {
+          "id": "ai_workshop",
+          "name": "AI workshop (fő/alkalom)",
+          "once": 5000,
+          "perUnit": "fő"
+        },
+        {
+          "id": "ai_prompts",
+          "name": "Egyedi prompt-könyvtár",
+          "once": 20000
+        },
+        {
+          "id": "ai_materials",
+          "name": "Oktatási anyag + Q&A",
+          "once": 12000
+        }
+      ]
+    }
+  ],
+  "ugyfelTipusok": [
+    {
+      "id": "person",
+      "label": "Magánszemély",
+      "mult": 1
+    },
+    {
+      "id": "small",
+      "label": "Kisvállalkozás (egyéni / KKV)",
+      "mult": 1
+    },
+    {
+      "id": "medium",
+      "label": "Közepes cég",
+      "mult": 1.3
+    },
+    {
+      "id": "large",
+      "label": "Nagyobb cég / hálózat",
+      "mult": 1.6
+    }
+  ],
+  "iparagak": [
+    {
+      "id": "general",
+      "label": "Általános",
+      "mult": 1
+    },
+    {
+      "id": "service",
+      "label": "Szolgáltatás (szépség, étterem, fodrász)",
+      "mult": 1
+    },
+    {
+      "id": "tech",
+      "label": "IT / tech",
+      "mult": 1.1
+    },
+    {
+      "id": "ecom",
+      "label": "E-commerce / kereskedelem",
+      "mult": 1.2
+    },
+    {
+      "id": "health",
+      "label": "Egészségügy / pénzügy / jogi",
+      "mult": 1.3
+    },
+    {
+      "id": "industry",
+      "label": "Ipari / B2B",
+      "mult": 1.2
+    }
+  ],
+  "ciklusok": [
+    {
+      "id": "havi",
+      "label": "Havi",
+      "discount": 0
+    },
+    {
+      "id": "negyedeves",
+      "label": "Negyedéves",
+      "discount": 0.1
+    },
+    {
+      "id": "eves",
+      "label": "Éves",
+      "discount": 0.2
+    }
+  ],
+  "social": {
+    "alap": {
+      "id": "social-base",
+      "name": "Közösségimédia alapdíj",
+      "monthly": 22500,
+      "hint": "Stratégia, ütemezés, közösségkezelés, válaszolás, havi riport"
+    },
+    "egysegek": [
+      {
+        "id": "post",
+        "name": "Poszt",
+        "monthly": 4500,
+        "unit": "db / hó",
+        "maxDiscount": 0.4,
+        "fullAt": 20
+      },
+      {
+        "id": "story",
+        "name": "Story",
+        "monthly": 2000,
+        "unit": "db / hó",
+        "maxDiscount": 0.4,
+        "fullAt": 30
+      },
+      {
+        "id": "reel",
+        "name": "Reel / rövidvideó",
+        "monthly": 10000,
+        "unit": "db / hó",
+        "maxDiscount": 0.3,
+        "fullAt": 12
+      }
+    ]
+  },
+  "hirdetes": {
+    "budzseMax": 1000000,
+    "budzseLepes": 25000,
+    "dijSzazalek": 0.15,
+    "dijMin": 5000,
+    "beallitas": {
+      "id": "ads_setup",
+      "name": "Hirdetés beállítás (fiók, mérés, kampányok)",
+      "once": 12000,
+      "hint": "Google Ads / Meta Ads indítás"
+    },
+    "cegprofil": {
+      "id": "gbp_setup",
+      "name": "Google Cégprofil beállítás",
+      "once": 15000
+    }
+  },
+  "akcio": {
+    "cimke": "Aktuális akció",
+    "egyszeriSzazalek": 20,
+    "haviSzazalek": 10
+  }
+}
