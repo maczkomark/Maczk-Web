@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import Script from "next/script";
 import { Space_Grotesk, DM_Sans } from "next/font/google";
 import "./globals.css";
 import { Navbar } from "@/components/sections/navbar";
@@ -134,6 +135,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Footer />
         <CookieBanner />
         <GoogleAnalytics gaId={GA_ID} />
+        {/* MM Digital látogatásmérő. Süti nélkül mér, ezért nincs hozzájárulás-kezeléshez
+            kötve. A body végén, afterInteractive stratégiával, hogy ne lassítsa a betöltést. */}
+        <Script
+          src="https://adminsite.mmdigital.hu/analitika.js"
+          data-kulcs="WU3oUpFgxmEY"
+          strategy="afterInteractive"
+        />
       </body>
     </html>
   );
