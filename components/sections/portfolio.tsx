@@ -4,26 +4,41 @@ import Image from "next/image";
 import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 
+// A képek az oldalak főoldaláról készültek, ahogy megnyitva látszanak (1440×900, első képernyő) — public/referenciak/.
 const projects = [
   {
-    title: "MM Digital",
-    desc: "A saját oldalunk — Next.js, Aurora hero, Spline 3D, prémium animációk.",
-    tag: "Ügynökség",
-    img: "https://images.unsplash.com/photo-1559028012-481c04fa702d?w=1200&q=80",
-    url: "https://mmdigital.hu",
+    title: "Motion Auto",
+    desc: "Autóközvetítő oldal — eladó autók, autókeresés és behozatal, árakkal és gyors ajánlatkéréssel.",
+    tag: "Autókereskedés",
+    img: "/referenciak/motionauto.webp",
+    url: "https://motionauto.hu",
   },
   {
     title: "Maczkó Fotó",
-    desc: "Partnerünk fotós oldala — galéria, lightbox, SEO. Az állóképes munkát ők viszik, a videót mi.",
-    tag: "Partner · Portfólió",
-    img: "https://images.unsplash.com/photo-1542038784456-1ea8e935640e?w=1200&q=80",
+    desc: "Fotós partnerünk oldala — esküvő, rendezvény, buli és sport. Az állóképet ők viszik, a videót mi.",
+    tag: "Partner · Fotó",
+    img: "/referenciak/maczkofoto.webp",
     url: "https://maczkofoto.hu",
   },
   {
+    title: "MM Digital",
+    desc: "A saját oldalunk — szolgáltatások, árkalkulátor, blog és ajánlatkérés egy helyen.",
+    tag: "Saját oldal",
+    img: "/referenciak/mmdigital.webp",
+    url: "https://mmdigital.hu",
+  },
+  {
+    title: "Esküszöm",
+    desc: "Esküvői weboldal és rendszer pároknak — vendéglista, QR-kódos visszajelzés, ültetésrend, saját oldal minden párnak.",
+    tag: "Saját termék",
+    img: "/referenciak/eskuszom.webp",
+    url: "https://eskuszom.hu",
+  },
+  {
     title: "Multipro Group",
-    desc: "Rendezvényszervező partnerünk céloldala — kontakt form, szolgáltatás-katalógus, landing optimalizálás.",
-    tag: "Partner · Vállalati",
-    img: "https://images.unsplash.com/photo-1551434678-e076c223a692?w=1200&q=80",
+    desc: "Villanyszerelés, hangosítás és ezermester munkák Szombathelyen — szolgáltatások, folyamat, árajánlatkérés.",
+    tag: "Partner · Szolgáltató",
+    img: "/referenciak/multiprogroup.webp",
     url: "https://multiprogroup.hu",
   },
 ];
@@ -65,10 +80,10 @@ export function Portfolio({ limit }: { limit?: number }) {
                 <CardItem translateZ="100" className="w-full mt-4">
                   <Image
                     src={p.img}
-                    height={1000}
-                    width={1000}
-                    className="h-60 w-full object-cover rounded-xl group-hover/card:shadow-xl"
-                    alt={p.title}
+                    width={1440}
+                    height={900}
+                    className="h-60 w-full object-cover object-top rounded-xl group-hover/card:shadow-xl"
+                    alt={`${p.title} — a főoldal`}
                   />
                 </CardItem>
                 <div className="flex justify-between items-center mt-6">
