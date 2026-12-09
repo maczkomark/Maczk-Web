@@ -1,13 +1,13 @@
 {
   "verzio": 1,
-  "frissitve": "2026-08-26T19:26:35.363Z",
+  "frissitve": "2026-12-09T12:16:12.847Z",
   "forras": "MM Digital Web Manager",
   "csomagok": [
     {
       "id": "landing",
       "name": "Landing oldal",
       "once": 0,
-      "monthly": 5400,
+      "monthly": 7990,
       "pages": 1,
       "hint": "1 oldalas céloldal, kapcsolat űrlap, alap SEO"
     },
@@ -15,7 +15,7 @@
       "id": "alap",
       "name": "Alap bemutatkozó",
       "once": 0,
-      "monthly": 8100,
+      "monthly": 11990,
       "pages": 5,
       "hint": "Bemutatkozás, szolgáltatások, kapcsolat (max 5 oldal)"
     },
@@ -23,7 +23,7 @@
       "id": "standard",
       "name": "Standard céges",
       "once": 0,
-      "monthly": 10800,
+      "monthly": 15990,
       "pages": 10,
       "hint": "Több aloldal, blog, galéria, részletes SEO"
     },
@@ -31,7 +31,7 @@
       "id": "pro",
       "name": "Pro / egyedi",
       "once": 0,
-      "monthly": 16200,
+      "monthly": 24990,
       "pages": 15,
       "hint": "Egyedi design, animációk, integrációk"
     },
@@ -39,7 +39,7 @@
       "id": "shop",
       "name": "Webshop",
       "once": 0,
-      "monthly": 22500,
+      "monthly": 29990,
       "pages": 20,
       "hint": "E-commerce, fizetés, készletkezelés"
     }
@@ -75,13 +75,19 @@
         {
           "id": "booking",
           "name": "Időpontfoglaló rendszer",
-          "monthly": 4050,
+          "monthly": 6990,
           "hint": "Webes foglalás, automata visszaigazolás, emlékeztető. Nincs beállítási díj — csak havidíj."
         },
         {
           "id": "newsletter",
           "name": "Hírlevél integráció",
           "monthly": 2000
+        },
+        {
+          "id": "portal",
+          "name": "Ügyfélportál",
+          "monthly": 550,
+          "hint": "Saját belépés: látogatottság, számlák, módosítási kérések egy helyen"
         }
       ]
     },
@@ -299,12 +305,12 @@
     {
       "id": "negyedeves",
       "label": "Negyedéves",
-      "discount": 0.1
+      "discount": 0.05
     },
     {
       "id": "eves",
       "label": "Éves",
-      "discount": 0.2
+      "discount": 0.1
     }
   ],
   "social": {
@@ -360,7 +366,7 @@
   },
   "akcio": {
     "cimke": "Aktuális akció",
-    "egyszeriSzazalek": 20,
-    "haviSzazalek": 10
+    "egyszeriSzazalek": 0,
+    "haviSzazalek": 0
   }
 }
