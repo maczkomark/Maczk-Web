@@ -15,7 +15,7 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
   const post = getPostBySlug(params.slug);
   if (!post) return { title: "Bejegyzés nem található" };
   return {
-    title: post.title,
+    title: post.metaCim || post.title,
     description: post.excerpt,
     alternates: { canonical: `${SITE.url}/blog/${post.slug}` },
     openGraph: {
@@ -45,9 +45,12 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
     image: post.cover ? `${SITE.url}${post.cover}` : undefined,
   };
 
+  // A blog-robot cikkei saját strukturált adattal jönnek (cikk + GYIK); a „<” már escape-elve van
+  const jsonLdSzoveg = post.jsonld || JSON.stringify(jsonLd);
+
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdSzoveg }} />
       <section className="relative pt-32 pb-12 md:pt-40 md:pb-16 bg-base overflow-hidden">
         <Spotlight className="-top-40 left-0 md:left-60 md:-top-20" fill="#C2C6D0" />
         <div className="bg-grid absolute inset-0 [mask-image:radial-gradient(ellipse_at_top,black_30%,transparent_70%)] -z-0" />
