@@ -1,0 +1,46 @@
+name: Blog-robot cikkek frissitese
+
+# A Web Manager SEO blog-robotjának új cikkeit lementi a content/blog-robot.json-be.
+# Ha változott, commitol a main-re; erre a Cloudflare (Workers Builds „maczk-meb”)
+# újraépíti és kiteszi az mmdigital.hu-t. A robot reggel 8:15 körül ír (Budapest).
+on:
+  schedule:
+    - cron: "20 6-20 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: "blog-robot"
+  cancel-in-progress: false
+
+jobs:
+  frissites:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Cikkek lekérése a Web Managerből
+        env:
+          BLOG_ROBOT_API: ${{ secrets.BLOG_ROBOT_API }}
+        run: node scripts/fetch-blog-robot.mjs
+
+      - name: Commit, ha van új cikk
+        run: |
+          if git diff --quiet -- content/blog-robot.json; then
+            echo "Nincs új cikk."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add content/blog-robot.json
+          git commit -m "blog-robot: friss cikkek"
+          git pull --rebase origin main
+          git push origin HEAD:main
