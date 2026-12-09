@@ -50,7 +50,7 @@ export type ArakValasz = {
   frissitve?: string;
   csomagok: Array<{
     id: string; name: string; once: number; monthly: number; pages: number; hint?: string;
-    /** Havidíj, ha a látogatónak már van saját domainje és tárhelye (most csak az Alapnál). */
+    /** Havidíj, ha a látogatónak már van saját domainje és tárhelye (most csak a Landingnál). */
     sajatTarhelyHavi?: number;
   }>;
   extraOldalDij: number;

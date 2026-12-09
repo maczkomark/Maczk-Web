@@ -58,7 +58,7 @@ export function Calculator() {
   const [packageId, setPackageId] = useState<string | null>(null);
   const [pkgMode, setPkgMode] = useState<"berles" | "vasarlas">("berles");
   // Már van saját domainje és tárhelye — csak annál a csomagnál számít,
-  // amelyiknek a Web Managerben van ilyen ára (most: Alap).
+  // amelyiknek a Web Managerben van ilyen ára (most: Landing).
   const [sajatTarhely, setSajatTarhely] = useState(false);
   const [extraPages, setExtraPages] = useState(0);
   const [selected, setSelected] = useState<Set<string>>(new Set());

@@ -1,6 +1,6 @@
 {
   "verzio": 1,
-  "frissitve": "2026-12-09T12:29:23.950Z",
+  "frissitve": "2026-12-09T12:41:05.889Z",
   "forras": "MM Digital Web Manager",
   "csomagok": [
     {
@@ -9,7 +9,8 @@
       "once": 0,
       "monthly": 7990,
       "pages": 1,
-      "hint": "1 oldalas céloldal, kapcsolat űrlap, alap SEO"
+      "hint": "1 oldalas céloldal, kapcsolat űrlap, alap SEO",
+      "sajatTarhelyHavi": 5400
     },
     {
       "id": "alap",
@@ -17,8 +18,7 @@
       "once": 0,
       "monthly": 11990,
       "pages": 5,
-      "hint": "Bemutatkozás, szolgáltatások, kapcsolat (max 5 oldal)",
-      "sajatTarhelyHavi": 5400
+      "hint": "Bemutatkozás, szolgáltatások, kapcsolat (max 5 oldal)"
     },
     {
       "id": "standard",
