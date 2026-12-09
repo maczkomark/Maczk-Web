@@ -1,6 +1,6 @@
 {
   "verzio": 1,
-  "frissitve": "2026-12-09T12:16:12.847Z",
+  "frissitve": "2026-12-09T12:29:23.950Z",
   "forras": "MM Digital Web Manager",
   "csomagok": [
     {
@@ -17,7 +17,8 @@
       "once": 0,
       "monthly": 11990,
       "pages": 5,
-      "hint": "Bemutatkozás, szolgáltatások, kapcsolat (max 5 oldal)"
+      "hint": "Bemutatkozás, szolgáltatások, kapcsolat (max 5 oldal)",
+      "sajatTarhelyHavi": 5400
     },
     {
       "id": "standard",

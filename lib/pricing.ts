@@ -48,7 +48,11 @@ export type SocialUnit = {
 export type ArakValasz = {
   verzio: number;
   frissitve?: string;
-  csomagok: Array<{ id: string; name: string; once: number; monthly: number; pages: number; hint?: string }>;
+  csomagok: Array<{
+    id: string; name: string; once: number; monthly: number; pages: number; hint?: string;
+    /** Havidíj, ha a látogatónak már van saját domainje és tárhelye (most csak az Alapnál). */
+    sajatTarhelyHavi?: number;
+  }>;
   extraOldalDij: number;
   oradij: number;
   csoportok: Array<{ id: string; title: string; accent: string; hint?: string; items: PriceItem[] }>;
@@ -68,7 +72,7 @@ export type ArakValasz = {
 
 /** Amit a kalkulátor használ — a fenti válaszból képezve. */
 export type Arazas = {
-  PACKAGES: (PriceItem & { pages: number })[];
+  PACKAGES: (PriceItem & { pages: number; sajatTarhelyHavi?: number })[];
   GROUPS: PriceGroup[];
   CLIENT_TYPES: { id: string; label: string; mult: number }[];
   INDUSTRIES: { id: string; label: string; mult: number }[];
@@ -105,6 +109,7 @@ function alakit(a: ArakValasz): Arazas {
     PACKAGES: a.csomagok.map((p) => ({
       id: p.id, name: p.name, once: p.once || undefined, monthly: p.monthly || undefined,
       pages: p.pages, hint: p.hint,
+      sajatTarhelyHavi: p.sajatTarhelyHavi && p.sajatTarhelyHavi > 0 ? p.sajatTarhelyHavi : undefined,
     })),
     GROUPS: a.csoportok.map((g) => ({
       id: g.id,
@@ -153,7 +158,8 @@ let AKTUALIS_PRICE_FACTOR = BEEPITETT.PRICE_FACTOR;
 let AKTUALIS_MONTHLY_FACTOR = BEEPITETT.MONTHLY_FACTOR;
 
 export function formatFt(n: number): string {
-  return new Intl.NumberFormat("hu-HU").format(Math.round(n)) + " Ft";
+  // A négyjegyűt is tagoljuk („5 400 Ft”, ahogy a hirdetésekben) — az Intl hu-HU csak ötjegyűtől tagol
+  return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " Ft";
 }
 
 /** Akciós egyszeri ár, formázva. */

@@ -57,6 +57,9 @@ export function Calculator() {
 
   const [packageId, setPackageId] = useState<string | null>(null);
   const [pkgMode, setPkgMode] = useState<"berles" | "vasarlas">("berles");
+  // Már van saját domainje és tárhelye — csak annál a csomagnál számít,
+  // amelyiknek a Web Managerben van ilyen ára (most: Alap).
+  const [sajatTarhely, setSajatTarhely] = useState(false);
   const [extraPages, setExtraPages] = useState(0);
   const [selected, setSelected] = useState<Set<string>>(new Set());
   const [qty, setQty] = useState<Record<string, number>>({});
@@ -117,8 +120,15 @@ export function Calculator() {
     // MEGVÁSÁRLÁS (sajátod) → egyszeri díj, nincs kötelező havidíj a csomagra.
     if (pkg) {
       if (berles) {
-        monthlySum += pkg.monthly || 0;
-        lines.push({ name: `Csomag: ${pkg.name} (bérlés)`, price: `Ingyenes weboldal + ${monthlyFt(pkg.monthly || 0)} / hó` });
+        const sajat = sajatTarhely && pkg.sajatTarhelyHavi ? pkg.sajatTarhelyHavi : 0;
+        const havi = sajat || pkg.monthly || 0;
+        monthlySum += havi;
+        lines.push({
+          name: sajat
+            ? `Csomag: ${pkg.name} (bérlés, saját domainnel és tárhellyel)`
+            : `Csomag: ${pkg.name} (bérlés)`,
+          price: `Ingyenes weboldal + ${monthlyFt(havi)} / hó`,
+        });
       } else {
         onceSum += pkg.once || 0;
         lines.push({ name: `Csomag: ${pkg.name} (megvásárlás)`, price: discFt(pkg.once || 0) });
@@ -189,7 +199,7 @@ export function Calculator() {
     const needsTalk = hasCustom || requestCustom;
 
     return { onceTotal, monthlyTotal, onceList, monthlyList, adFee, adBudget, mult, hasCustom, needsTalk, lines };
-  }, [packageId, pkgMode, extraPages, selected, qty, socialBase, socialQty, adBudget, clientType, industry, cycle, requestCustom]);
+  }, [packageId, pkgMode, sajatTarhely, extraPages, selected, qty, socialBase, socialQty, adBudget, clientType, industry, cycle, requestCustom]);
 
   function buildSummary() {
     const rows = calc.lines.map((l) => `• ${l.name} — ${l.price}`).join("\n");
@@ -357,10 +367,39 @@ export function Calculator() {
                           </>
                         )}
                       </p>
+                      {berles && p.sajatTarhelyHavi ? (
+                        <p className="text-xs text-neutral-400 mt-1">
+                          Ha már van domained és tárhelyed: <span className="text-neutral-200 font-semibold">{monthlyFt(p.sajatTarhelyHavi)}/hó</span>
+                        </p>
+                      ) : null}
                     </button>
                   );
                 })}
               </div>
+              {(() => {
+                const kivalasztott = PACKAGES.find((p) => p.id === packageId);
+                if (!berles || !kivalasztott?.sajatTarhelyHavi) return null;
+                return (
+                  <button
+                    type="button"
+                    onClick={() => setSajatTarhely((v) => !v)}
+                    aria-pressed={sajatTarhely}
+                    className={`mt-3 w-full text-left rounded-xl border p-4 transition ${
+                      sajatTarhely ? ACCENT_SEL.brand : "border-white/10 bg-panel hover:border-white/20"
+                    }`}
+                  >
+                    <div className="flex items-center justify-between mb-1">
+                      <span className="text-sm font-semibold text-white">Már van saját domainem és tárhelyem</span>
+                      {sajatTarhely && <Check className="size-4 text-neutral-300" />}
+                    </div>
+                    <p className="text-xs text-neutral-400">
+                      Ilyenkor ez a csomag havi{" "}
+                      <strong className="text-neutral-200">{monthlyFt(kivalasztott.sajatTarhelyHavi)}</strong>{" "}
+                      a {monthlyFt(kivalasztott.monthly || 0)} helyett. A domaint és a tárhelyet továbbra is te fizeted.
+                    </p>
+                  </button>
+                );
+              })()}
               {packageId && (
                 <div className="mt-3 flex items-center justify-between rounded-xl border border-white/10 bg-panel p-4">
                   <div>
