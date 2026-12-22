@@ -14,6 +14,20 @@ const projects = [
     url: "https://motionauto.hu",
   },
   {
+    title: "Marco's Barberhouse",
+    desc: "Barbershop Szombathelyen — árak, borbélyok, munkák, és éjjel-nappal működő online időpontfoglalás az okos naptárunkkal.",
+    tag: "Barbershop · Online foglalás",
+    img: "/referenciak/marcosbarberhouse.webp",
+    url: "https://marcosbarberhouse.hu",
+  },
+  {
+    title: "Domenico Cinque",
+    desc: "Olasz tolmács és fordító Budapesten — ötnyelvű oldal (olasz, magyar, angol, spanyol, francia), szolgáltatások és ajánlatkérés.",
+    tag: "Tolmács · Ötnyelvű oldal",
+    img: "/referenciak/domenicocinque.webp",
+    url: "https://domenicocinque.com",
+  },
+  {
     title: "Maczkó Fotó",
     desc: "Fotós partnerünk oldala — esküvő, rendezvény, buli és sport. Az állóképet ők viszik, a videót mi.",
     tag: "Partner · Fotó",
