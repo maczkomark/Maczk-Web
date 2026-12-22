@@ -1,6 +1,6 @@
 {
   "verzio": 1,
-  "frissitve": "2026-12-09T12:41:05.889Z",
+  "frissitve": "2026-12-22T11:12:29.693Z",
   "forras": "MM Digital Web Manager",
   "csomagok": [
     {
@@ -10,7 +10,9 @@
       "monthly": 7990,
       "pages": 1,
       "hint": "1 oldalas céloldal, kapcsolat űrlap, alap SEO",
-      "sajatTarhelyHavi": 5400
+      "sajatTarhelyHavi": 5400,
+      "vetel": 191760,
+      "uzemeltetesHavi": 2990
     },
     {
       "id": "alap",
@@ -18,7 +20,9 @@
       "once": 0,
       "monthly": 11990,
       "pages": 5,
-      "hint": "Bemutatkozás, szolgáltatások, kapcsolat (max 5 oldal)"
+      "hint": "Bemutatkozás, szolgáltatások, kapcsolat (max 5 oldal)",
+      "vetel": 287760,
+      "uzemeltetesHavi": 2990
     },
     {
       "id": "standard",
@@ -26,7 +30,9 @@
       "once": 0,
       "monthly": 15990,
       "pages": 10,
-      "hint": "Több aloldal, blog, galéria, részletes SEO"
+      "hint": "Több aloldal, blog, galéria, részletes SEO",
+      "vetel": 383760,
+      "uzemeltetesHavi": 2990
     },
     {
       "id": "pro",
@@ -34,7 +40,9 @@
       "once": 0,
       "monthly": 24990,
       "pages": 15,
-      "hint": "Egyedi design, animációk, integrációk"
+      "hint": "Egyedi design, animációk, integrációk",
+      "vetel": 599760,
+      "uzemeltetesHavi": 3990
     },
     {
       "id": "shop",
@@ -42,11 +50,14 @@
       "once": 0,
       "monthly": 29990,
       "pages": 20,
-      "hint": "E-commerce, fizetés, készletkezelés"
+      "hint": "E-commerce, fizetés, készletkezelés",
+      "vetel": 719760,
+      "uzemeltetesHavi": 5990
     }
   ],
+  "vetelHonap": 24,
   "extraOldalDij": 18000,
-  "oradij": 10000,
+  "oradij": 12000,
   "csoportok": [
     {
       "id": "addons",
@@ -76,7 +87,7 @@
         {
           "id": "booking",
           "name": "Időpontfoglaló rendszer",
-          "monthly": 6990,
+          "monthly": 3990,
           "hint": "Webes foglalás, automata visszaigazolás, emlékeztető. Nincs beállítási díj — csak havidíj."
         },
         {

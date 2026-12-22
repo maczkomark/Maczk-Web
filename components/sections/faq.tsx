@@ -8,6 +8,10 @@ const faqs = [
     a: "Az ár a projekt méretétől és a funkcióktól függ. Minden oldalra egyedi árajánlatot készítünk 24 órán belül egy rövid egyeztetés után — így pontosan azt fizeted, amire szükséged van, sem többet, sem kevesebbet. Az árkalkulátorunkban azonnal láthatsz egy tájékoztató árat.",
   },
   {
+    q: "Meg is vehetem az oldalt, vagy csak bérelni lehet?",
+    a: "Meg is veheted. Alapból bérlés van: az elkészítés ingyenes, és csak havidíjat fizetsz, hűségidő nélkül. Ha inkább a sajátodnak szeretnéd, egyszeri áron megveheted, és utána csak az üzemeltetési díj marad (domain, tárhely, biztonsági frissítések), amit havonta, negyedévente vagy évente fizethetsz. A megvett oldalon a módosítást és a karbantartást óradíjban számoljuk, minden megkezdett óra után. Mindkét változat pontos árát az árkalkulátorban látod.",
+  },
+  {
     q: "Mennyi ideig tart az elkészítés?",
     a: "Egy bemutatkozó oldal általában 2–3 hét, egy webáruház 4–8 hét. A pontos határidőt a tervezési fázisban véglegesítjük, és tartjuk is.",
   },
@@ -17,7 +21,7 @@ const faqs = [
   },
   {
     q: "Domain és tárhely benne van az árban?",
-    a: "Az első év domain regisztráció és prémium hosting az árajánlat része. A második évtől átlátható havi/éves díj, vagy átveheted te is.",
+    a: "Igen. Bérlésnél a havidíjban benne van a domain, a tárhely és az SSL-tanúsítvány. Ha megveszed az oldalt, ezeket az üzemeltetési díj fedezi.",
   },
   {
     q: "Mi van, ha valami elromlik később?",

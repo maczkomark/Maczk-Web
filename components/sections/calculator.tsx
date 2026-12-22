@@ -47,13 +47,13 @@ export function Calculator() {
     PACKAGES, GROUPS, CLIENT_TYPES, INDUSTRIES, CYCLES, EXTRA_PAGE_PRICE,
     SOCIAL_BASE, SOCIAL_UNITS, ADS_ONCE, AD_BUDGET_MAX, AD_BUDGET_STEP,
     AD_FEE_RATE, AD_FEE_MIN, PROMO_LABEL, PRICE_FACTOR, MONTHLY_FACTOR,
-    adManagementFee,
+    adManagementFee, HOURLY_RATE,
   } = useArak();
 
   // Bérlési modellben (minden csomag ingyenes elkészítéssel) nincs mit
   // "megvásárolni" — ilyenkor a választó is felesleges. Ha a managerben
   // egyszeri díjat kap egy csomag, a lehetőség magától visszajön.
-  const vasarolhato = PACKAGES.some((p) => (p.once ?? 0) > 0);
+  const vasarolhato = PACKAGES.some((p) => (p.vetel ?? 0) > 0);
 
   const [packageId, setPackageId] = useState<string | null>(null);
   const [pkgMode, setPkgMode] = useState<"berles" | "vasarlas">("berles");
@@ -117,7 +117,7 @@ export function Calculator() {
     const lines: { name: string; price: string }[] = [];
 
     // Konstrukció: BÉRLÉS (nálunk hostolsz) → a weboldal ingyenes, csak havidíj.
-    // MEGVÁSÁRLÁS (sajátod) → egyszeri díj, nincs kötelező havidíj a csomagra.
+    // MEGVÁSÁRLÁS (sajátod) → egyszeri vételár, utána csak a havi üzemeltetési díj.
     if (pkg) {
       if (berles) {
         const sajat = sajatTarhely && pkg.sajatTarhelyHavi ? pkg.sajatTarhelyHavi : 0;
@@ -129,9 +129,17 @@ export function Calculator() {
             : `Csomag: ${pkg.name} (bérlés)`,
           price: `Ingyenes weboldal + ${monthlyFt(havi)} / hó`,
         });
+      } else if (pkg.vetel) {
+        onceSum += pkg.vetel;
+        lines.push({ name: `Csomag: ${pkg.name} (megvásárlás)`, price: discFt(pkg.vetel) });
+        if (pkg.uzemeltetesHavi) {
+          monthlySum += pkg.uzemeltetesHavi;
+          lines.push({ name: "Üzemeltetés (domain, tárhely, frissítések)", price: `${monthlyFt(pkg.uzemeltetesHavi)} / hó` });
+        }
       } else {
-        onceSum += pkg.once || 0;
-        lines.push({ name: `Csomag: ${pkg.name} (megvásárlás)`, price: discFt(pkg.once || 0) });
+        // Ennél a csomagnál nincs vételár: marad a bérlés
+        monthlySum += pkg.monthly || 0;
+        lines.push({ name: `Csomag: ${pkg.name} (bérlés)`, price: `Ingyenes weboldal + ${monthlyFt(pkg.monthly || 0)} / hó` });
       }
     }
     if (extraPages > 0) {
@@ -334,7 +342,7 @@ export function Calculator() {
                     <span className="text-sm font-semibold text-white">Megvásárlás — a tiéd</span>
                     {!berles && <Check className="size-4 text-neutral-300" />}
                   </div>
-                  <p className="text-xs text-neutral-400">Egyszeri díjért megveszed, és <strong>te viszed tovább</strong>. Nincs kötelező havidíj.</p>
+                  <p className="text-xs text-neutral-400">Egyszeri áron megveszed, az oldal <strong>a tiéd</strong>. Utána csak az üzemeltetés marad (domain, tárhely, frissítések), havonta, negyedévente vagy évente.</p>
                 </button>
               </div>
 
@@ -362,9 +370,17 @@ export function Calculator() {
                             <span className="text-neutral-500">+ {monthlyFt(p.monthly!)}/hó · {p.pages} oldal</span>
                           </>
                         ) : (
-                          <>
-                            {discFt(p.once!)} <span className="text-neutral-500">egyszeri · {p.pages} oldal</span>
-                          </>
+                          p.vetel ? (
+                            <>
+                              {discFt(p.vetel)} <span className="text-neutral-500">egyszeri · {p.pages} oldal</span>
+                              <span className="block text-xs text-neutral-500">utána {monthlyFt(p.uzemeltetesHavi || 0)}/hó üzemeltetés</span>
+                            </>
+                          ) : (
+                            <>
+                              <span className="text-neutral-300 font-semibold">Csak bérelhető</span>{" "}
+                              <span className="text-neutral-500">+ {monthlyFt(p.monthly!)}/hó · {p.pages} oldal</span>
+                            </>
+                          )
                         )}
                       </p>
                       {berles && p.sajatTarhelyHavi ? (
@@ -400,6 +416,12 @@ export function Calculator() {
                   </button>
                 );
               })()}
+              {!berles && (
+                <p className="mt-3 text-xs text-neutral-400">
+                  Ha a megvett oldalon később módosítani kell valamit, vagy karbantartást kérsz: {formatFt(HOURLY_RATE)} minden megkezdett óra.
+                  Bérlésnél a kisebb módosítások benne vannak a havidíjban.
+                </p>
+              )}
               {packageId && (
                 <div className="mt-3 flex items-center justify-between rounded-xl border border-white/10 bg-panel p-4">
                   <div>

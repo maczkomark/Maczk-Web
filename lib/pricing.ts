@@ -52,7 +52,12 @@ export type ArakValasz = {
     id: string; name: string; once: number; monthly: number; pages: number; hint?: string;
     /** Havidíj, ha a látogatónak már van saját domainje és tárhelye (most csak a Landingnál). */
     sajatTarhelyHavi?: number;
+    /** Megvásárlás: egyszeri vételár (a havidíj többszöröse), és utána a havi üzemeltetési díj. */
+    vetel?: number;
+    uzemeltetesHavi?: number;
   }>;
+  /** A vételár hány havidíj (0 = nem lehet megvenni). */
+  vetelHonap?: number;
   extraOldalDij: number;
   oradij: number;
   csoportok: Array<{ id: string; title: string; accent: string; hint?: string; items: PriceItem[] }>;
@@ -72,7 +77,8 @@ export type ArakValasz = {
 
 /** Amit a kalkulátor használ — a fenti válaszból képezve. */
 export type Arazas = {
-  PACKAGES: (PriceItem & { pages: number; sajatTarhelyHavi?: number })[];
+  PACKAGES: (PriceItem & { pages: number; sajatTarhelyHavi?: number; vetel?: number; uzemeltetesHavi?: number })[];
+  BUYOUT_MONTHS: number;
   GROUPS: PriceGroup[];
   CLIENT_TYPES: { id: string; label: string; mult: number }[];
   INDUSTRIES: { id: string; label: string; mult: number }[];
@@ -110,7 +116,10 @@ function alakit(a: ArakValasz): Arazas {
       id: p.id, name: p.name, once: p.once || undefined, monthly: p.monthly || undefined,
       pages: p.pages, hint: p.hint,
       sajatTarhelyHavi: p.sajatTarhelyHavi && p.sajatTarhelyHavi > 0 ? p.sajatTarhelyHavi : undefined,
+      vetel: p.vetel && p.vetel > 0 ? p.vetel : undefined,
+      uzemeltetesHavi: p.vetel && p.vetel > 0 ? (p.uzemeltetesHavi ?? 0) : undefined,
     })),
+    BUYOUT_MONTHS: a.vetelHonap ?? 0,
     GROUPS: a.csoportok.map((g) => ({
       id: g.id,
       title: g.title,
