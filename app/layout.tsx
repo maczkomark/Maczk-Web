@@ -54,7 +54,7 @@ export const metadata: Metadata = {
   applicationName: SITE.name,
   creator: SITE.name,
   publisher: SITE.name,
-  alternates: { canonical: SITE.url },
+  alternates: { canonical: SITE.url, types: { "application/rss+xml": `${SITE.url.replace(/\/$/, "")}/blog/feed.xml` } },
   openGraph: {
     type: "website",
     locale: "hu_HU",
