@@ -14,6 +14,13 @@ const projects = [
     url: "https://motionauto.hu",
   },
   {
+    title: "Maxxx Club",
+    desc: "Rendezvényhely Szombathelyen — három bérelhető terem 600 főig, saját bulik, galériák és ajánlatkérés 24 órán belüli válasszal.",
+    tag: "Rendezvényhely · Terembérlés",
+    img: "/referenciak/maxxx.webp",
+    url: "https://maxxx.hu",
+  },
+  {
     title: "Marco's Barberhouse",
     desc: "Barbershop Szombathelyen — árak, borbélyok, munkák, és éjjel-nappal működő online időpontfoglalás az okos naptárunkkal.",
     tag: "Barbershop · Online foglalás",
