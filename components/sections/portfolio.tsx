@@ -15,7 +15,7 @@ const projects = [
   },
   {
     title: "Maxxx Club",
-    desc: "Rendezvényhely Szombathelyen — három bérelhető terem 600 főig, saját bulik, galériák és ajánlatkérés 24 órán belüli válasszal.",
+    desc: "Rendezvényhely Szombathelyen — három bérelhető terem, saját bulik, galériák és ajánlatkérés 24 órán belüli válasszal.",
     tag: "Rendezvényhely · Terembérlés",
     img: "/referenciak/maxxx.webp",
     url: "https://maxxx.hu",
